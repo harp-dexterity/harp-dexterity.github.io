@@ -1,0 +1,1218 @@
+[
+  {
+    "id": "newton-cuboid-16-0",
+    "task": "hero",
+    "title": "A five-millimetre plate",
+    "description": "From goal 1 to goal 7 of 10, the object turns 119° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-cuboid-16-0.mp4",
+    "poster": "media/showcase/reposing/newton-cuboid-16-0.jpg",
+    "duration": 9.333333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 5.9,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 7.066667,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 7.866667,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 8.4,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 8.933333,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-capsule-32-1",
+    "task": "reposing",
+    "title": "Ten capsule poses in eight seconds",
+    "description": "From goal 1 to goal 9 of 10, the object turns 121° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-capsule-32-1.mp4",
+    "poster": "media/showcase/reposing/newton-capsule-32-1.jpg",
+    "duration": 7.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.533333,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 1.8,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 2.433333,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 3.366667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 5.366667,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-cylinder-48-1",
+    "task": "cylinder",
+    "title": "A sweep with a long cylinder",
+    "description": "From goal 1 to goal 2 of 10, the object turns 138° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-cylinder-48-1.mp4",
+    "poster": "media/showcase/reposing/newton-cylinder-48-1.jpg",
+    "duration": 10.333333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 2.066667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 4.533333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 5.3,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 8.033333,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 9.8,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-cylinder-113-0",
+    "task": "cylinder",
+    "title": "A flat disc rises from the table",
+    "description": "From goal 1 to goal 5 of 10, the object turns 82° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-cylinder-113-0.mp4",
+    "poster": "media/showcase/reposing/newton-cylinder-113-0.jpg",
+    "duration": 14.1,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 4.0,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 8.0,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 9.433333,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 10.833333,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 13.633333,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-sphere-80-1",
+    "task": "reposing",
+    "title": "A small sphere on a long diagonal",
+    "description": "From goal 1 to goal 9 of 10, the object turns 91° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-sphere-80-1.mp4",
+    "poster": "media/showcase/reposing/newton-sphere-80-1.jpg",
+    "duration": 27.666667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 3.8,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 4.766667,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 5.766667,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 15.666667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 26.866667,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "plate-locked",
+    "task": "hero",
+    "title": "Four turns with the arm locked",
+    "description": "The arm locks after the first target. The fingers turn a 16 mm plate through the remaining four. October 2026 · Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/plate-locked.mp4",
+    "poster": "media/showcase/reposing/plate-locked.jpg",
+    "duration": 6.866667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 2.233333,
+        "label": "Arm lock"
+      },
+      {
+        "time": 2.8,
+        "label": "Goal 2"
+      },
+      {
+        "time": 3.7,
+        "label": "Goal 3"
+      },
+      {
+        "time": 4.966667,
+        "label": "Goal 4"
+      }
+    ]
+  },
+  {
+    "id": "obstacles-cone-216",
+    "task": "reposing",
+    "title": "Cone on a crowded table",
+    "description": "A cone, six blocks and a pedestal. All 10 targets reached in this example. October 2026 · Rizon–Sharpa u13200.",
+    "src": "media/showcase/reposing/obstacles-cone-216.mp4",
+    "poster": "media/showcase/reposing/obstacles-cone-216.jpg",
+    "duration": 31.6,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 4.8,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 7.733333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 13.7,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 16.466667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 23.033333,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "carry-pingpong-3-1",
+    "task": "reposing",
+    "title": "Turn twice at each stop",
+    "description": "Five lateral carries with in-place turns at each end. 13.9 mm, one-step gate. November 2026 replay · October Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/carry-pingpong-3-1.mp4",
+    "poster": "media/showcase/reposing/carry-pingpong-3-1.jpg",
+    "duration": 25.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 2.566667,
+        "label": "Carry 1"
+      },
+      {
+        "time": 5.566667,
+        "label": "Carry 2"
+      },
+      {
+        "time": 13.466667,
+        "label": "Carry 3"
+      },
+      {
+        "time": 16.633333,
+        "label": "Carry 4"
+      },
+      {
+        "time": 19.2,
+        "label": "Carry 5"
+      }
+    ]
+  },
+  {
+    "id": "fifty-cuboid-70",
+    "task": "reposing",
+    "title": "Fifty poses with a cuboid",
+    "description": "A 54-second sequence with a narrow cuboid. All 50 targets reached in this example. October 2026 · Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/fifty-cuboid-70.mp4",
+    "poster": "media/showcase/reposing/fifty-cuboid-70.jpg",
+    "duration": 54.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 12.4,
+        "label": "10 of 50 reached"
+      },
+      {
+        "time": 25.566667,
+        "label": "20 of 50 reached"
+      },
+      {
+        "time": 37.166667,
+        "label": "30 of 50 reached"
+      },
+      {
+        "time": 46.866667,
+        "label": "40 of 50 reached"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-15",
+    "task": "galbot",
+    "title": "Lifting two narrow cones",
+    "description": "Two narrow cones rise together from the table. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-15.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-15.jpg",
+    "duration": 3.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.066667,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.733333,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-right-turns",
+    "task": "galbot",
+    "title": "Four clockwise turns",
+    "description": "Four clockwise quarter-turn targets for a capsule held in the right hand. October 2026 · Galbot u6000.",
+    "src": "media/showcase/reposing/galbot-right-turns.mp4",
+    "poster": "media/showcase/reposing/galbot-right-turns.jpg",
+    "duration": 10.166667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 2.7,
+        "label": "Turn 1"
+      },
+      {
+        "time": 3.866667,
+        "label": "Turn 2"
+      },
+      {
+        "time": 5.366667,
+        "label": "Turn 3"
+      },
+      {
+        "time": 7.133333,
+        "label": "Turn 4"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-12",
+    "task": "galbot",
+    "title": "Long capsules in tandem",
+    "description": "The central section of each capsule is 20 cm long. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-12.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-12.jpg",
+    "duration": 3.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.633333,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.0,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "newton-capsule-32-0",
+    "task": "reposing",
+    "title": "Drawing a capsule inward",
+    "description": "From goal 1 to goal 6 of 10, the object turns 86° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-capsule-32-0.mp4",
+    "poster": "media/showcase/reposing/newton-capsule-32-0.jpg",
+    "duration": 25.033333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 3.266667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 10.133333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 14.366667,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 20.5,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 24.8,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-capsule-96-0",
+    "task": "reposing",
+    "title": "A long reach with a thin rod",
+    "description": "From goal 1 to goal 6 of 10, the object turns 92° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-capsule-96-0.mp4",
+    "poster": "media/showcase/reposing/newton-capsule-96-0.jpg",
+    "duration": 14.5,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 6.133333,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 8.433333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 12.433333,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 13.466667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 14.3,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-capsule-96-1",
+    "task": "reposing",
+    "title": "Turning a 12 mm rod",
+    "description": "From goal 1 to goal 4 of 10, the object turns 97° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-capsule-96-1.mp4",
+    "poster": "media/showcase/reposing/newton-capsule-96-1.jpg",
+    "duration": 14.2,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 3.333333,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 3.7,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 7.3,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 7.766667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 13.766667,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-cuboid-0-1",
+    "task": "reposing",
+    "title": "A high lift and ten block poses",
+    "description": "From goal 1 to goal 5 of 10, the object turns 122° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-cuboid-0-1.mp4",
+    "poster": "media/showcase/reposing/newton-cuboid-0-1.jpg",
+    "duration": 22.6,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 5.2,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 6.433333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 9.833333,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 11.833333,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 13.0,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-cylinder-48-0",
+    "task": "cylinder",
+    "title": "A thin cylinder turns in the grasp",
+    "description": "From goal 1 to goal 6 of 10, the object turns 87° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-cylinder-48-0.mp4",
+    "poster": "media/showcase/reposing/newton-cylinder-48-0.jpg",
+    "duration": 25.2,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 3.766667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 11.5,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 18.966667,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 22.8,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 24.333333,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "newton-sphere-80-0",
+    "task": "reposing",
+    "title": "A sphere just 27 mm across",
+    "description": "From goal 1 to goal 7 of 10, the object turns 70° relative to the palm. December 2026 · Newton u4800, ADR 10 · pose replay.",
+    "src": "media/showcase/reposing/newton-sphere-80-0.mp4",
+    "poster": "media/showcase/reposing/newton-sphere-80-0.jpg",
+    "duration": 16.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 6.466667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 9.1,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 13.166667,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 13.766667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 15.833333,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "carry-fastpp-0-1",
+    "task": "reposing",
+    "title": "Twelve cross-table carries",
+    "description": "The target orientation changes with each crossing. 13.9 mm, one-step gate. November 2026 replay · October Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/carry-fastpp-0-1.mp4",
+    "poster": "media/showcase/reposing/carry-fastpp-0-1.jpg",
+    "duration": 49.9,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 13.0,
+        "label": "Carry 1"
+      },
+      {
+        "time": 19.633333,
+        "label": "Carry 3"
+      },
+      {
+        "time": 28.4,
+        "label": "Carry 5"
+      },
+      {
+        "time": 32.933333,
+        "label": "Carry 7"
+      },
+      {
+        "time": 40.233333,
+        "label": "Carry 9"
+      },
+      {
+        "time": 46.866667,
+        "label": "Carry 11"
+      }
+    ]
+  },
+  {
+    "id": "carry-fastpp-7-1",
+    "task": "reposing",
+    "title": "A wide plate, twelve crossings",
+    "description": "A flat plate travels from side to side as the grasp changes. 20 mm, one-step gate. November 2026 replay · October Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/carry-fastpp-7-1.mp4",
+    "poster": "media/showcase/reposing/carry-fastpp-7-1.jpg",
+    "duration": 60.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 4.566667,
+        "label": "Carry 1"
+      },
+      {
+        "time": 19.433333,
+        "label": "Carry 3"
+      },
+      {
+        "time": 24.533333,
+        "label": "Carry 5"
+      },
+      {
+        "time": 30.2,
+        "label": "Carry 7"
+      },
+      {
+        "time": 45.1,
+        "label": "Carry 9"
+      },
+      {
+        "time": 49.566667,
+        "label": "Carry 11"
+      }
+    ]
+  },
+  {
+    "id": "carry-pingpong-0-28",
+    "task": "reposing",
+    "title": "Eighteen targets with a hold",
+    "description": "Each pose must be held for 28 control steps, including the turns at each end. 13.9 mm tolerance. November 2026 replay · October Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/carry-pingpong-0-28.mp4",
+    "poster": "media/showcase/reposing/carry-pingpong-0-28.jpg",
+    "duration": 89.066667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 21.3,
+        "label": "Carry 1"
+      },
+      {
+        "time": 34.0,
+        "label": "Carry 2"
+      },
+      {
+        "time": 44.366667,
+        "label": "Carry 3"
+      },
+      {
+        "time": 52.9,
+        "label": "Carry 4"
+      },
+      {
+        "time": 60.0,
+        "label": "Carry 5"
+      }
+    ]
+  },
+  {
+    "id": "fifty-sphere-22",
+    "task": "reposing",
+    "title": "Fifty poses in forty seconds",
+    "description": "The colored axes show the sphere turning through a continuous chain. All 50 targets reached in this example. October 2026 · Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/fifty-sphere-22.mp4",
+    "poster": "media/showcase/reposing/fifty-sphere-22.jpg",
+    "duration": 40.033333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 8.6,
+        "label": "10 of 50 reached"
+      },
+      {
+        "time": 14.233333,
+        "label": "20 of 50 reached"
+      },
+      {
+        "time": 21.866667,
+        "label": "30 of 50 reached"
+      },
+      {
+        "time": 27.4,
+        "label": "40 of 50 reached"
+      }
+    ]
+  },
+  {
+    "id": "fifty-sphere-78",
+    "task": "reposing",
+    "title": "A second fifty-pose sphere run",
+    "description": "Another sphere and a different sequence of targets. All 50 targets reached in this example. October 2026 · Rizon–Sharpa u13800.",
+    "src": "media/showcase/reposing/fifty-sphere-78.mp4",
+    "poster": "media/showcase/reposing/fifty-sphere-78.jpg",
+    "duration": 40.9,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 7.9,
+        "label": "10 of 50 reached"
+      },
+      {
+        "time": 15.066667,
+        "label": "20 of 50 reached"
+      },
+      {
+        "time": 24.233333,
+        "label": "30 of 50 reached"
+      },
+      {
+        "time": 31.733333,
+        "label": "40 of 50 reached"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-00",
+    "task": "galbot",
+    "title": "Two broad blocks",
+    "description": "Galbot grasps a block in each hand and lifts both together. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-00.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-00.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.566667,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 3.566667,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-01",
+    "task": "galbot",
+    "title": "Two square bars",
+    "description": "Each hand lifts a 10 cm bar toward a different target. October 2026 · Galbot u4200.",
+    "src": "media/showcase/reposing/galbot-pair-01.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-01.jpg",
+    "duration": 3.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.866667,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.266667,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-02",
+    "task": "galbot",
+    "title": "Turning a pair of slabs",
+    "description": "Two broad slabs start flat on the table. October 2026 · Galbot u4200.",
+    "src": "media/showcase/reposing/galbot-pair-02.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-02.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.4,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 3.233333,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-03",
+    "task": "galbot",
+    "title": "Blocks at different heights",
+    "description": "The two hands carry rectangular blocks to separate poses. October 2026 · Galbot u4200.",
+    "src": "media/showcase/reposing/galbot-pair-03.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-03.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.266667,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 2.166667,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-04",
+    "task": "galbot",
+    "title": "Slender square rods",
+    "description": "Each hand holds a 25 mm wide rod. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-04.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-04.jpg",
+    "duration": 3.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.9,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.3,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-06",
+    "task": "galbot",
+    "title": "Two large spheres",
+    "description": "Both hands lift spheres 10 cm across. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-06.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-06.jpg",
+    "duration": 3.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.833333,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 3.033333,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-07",
+    "task": "galbot",
+    "title": "Small spheres in both palms",
+    "description": "Two smaller spheres travel to separate positions. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-07.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-07.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.866667,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.4,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-08",
+    "task": "galbot",
+    "title": "Twin rounded blocks",
+    "description": "Each hand must wrap around a short, wide capsule. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-08.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-08.jpg",
+    "duration": 3.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.633333,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.4,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-10",
+    "task": "galbot",
+    "title": "Two thick capsules",
+    "description": "The hands reposition a pair of rounded cylinders. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-10.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-10.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.8,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.0,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-13",
+    "task": "galbot",
+    "title": "A slender rod in each hand",
+    "description": "Two long capsules just 2 cm across turn in separate grasps. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-13.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-13.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.3,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 2.8,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-pair-14",
+    "task": "galbot",
+    "title": "Wide cones, separate goals",
+    "description": "The fingers close around a pair of tapered objects. October 2026 · Galbot u2800.",
+    "src": "media/showcase/reposing/galbot-pair-14.mp4",
+    "poster": "media/showcase/reposing/galbot-pair-14.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 0.7,
+        "label": "Both up 4 cm"
+      },
+      {
+        "time": 1.233333,
+        "label": "Centers within 2 cm"
+      }
+    ]
+  },
+  {
+    "id": "galbot-right-block",
+    "task": "galbot",
+    "title": "Right-hand pickup, close up",
+    "description": "The right hand closes around a broad block. October 2026 · Galbot training episode, updates 5991–5998.",
+    "src": "media/showcase/reposing/galbot-right-block.mp4",
+    "poster": "media/showcase/reposing/galbot-right-block.jpg",
+    "duration": 4.0,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Pickup"
+      },
+      {
+        "time": 1.466667,
+        "label": "Block up 10 cm"
+      }
+    ]
+  },
+  {
+    "id": "obstacles-capsule-152",
+    "task": "reposing",
+    "title": "Capsule in a field of four",
+    "description": "A capsule surrounded by four blocks. All 10 targets reached in this example. October 2026 · Rizon–Sharpa u13200.",
+    "src": "media/showcase/reposing/obstacles-capsule-152.mp4",
+    "poster": "media/showcase/reposing/obstacles-capsule-152.jpg",
+    "duration": 24.166667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 9.666667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 14.6,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 17.1,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 19.1,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 22.0,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "obstacles-cuboid-0",
+    "task": "reposing",
+    "title": "Two blocks beside the pickup",
+    "description": "A cuboid between two other blocks. All 10 targets reached in this example. October 2026 · Rizon–Sharpa u13200.",
+    "src": "media/showcase/reposing/obstacles-cuboid-0.mp4",
+    "poster": "media/showcase/reposing/obstacles-cuboid-0.jpg",
+    "duration": 16.1,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 5.666667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 9.066667,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 11.2,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 12.866667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 15.2,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "obstacles-cuboid-184",
+    "task": "reposing",
+    "title": "A narrow block in clutter",
+    "description": "A slim cuboid among eight blocks. All 10 targets reached in this example. October 2026 · Rizon–Sharpa u13200.",
+    "src": "media/showcase/reposing/obstacles-cuboid-184.mp4",
+    "poster": "media/showcase/reposing/obstacles-cuboid-184.jpg",
+    "duration": 16.9,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 2.566667,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 8.266667,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 10.733333,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 13.633333,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 15.3,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "obstacles-cylinder-336",
+    "task": "cylinder",
+    "title": "Cylinder between blocks",
+    "description": "A cylinder and eight blocks, one fixed. All 10 targets reached in this example. October 2026 · Rizon–Sharpa u13200.",
+    "src": "media/showcase/reposing/obstacles-cylinder-336.mp4",
+    "poster": "media/showcase/reposing/obstacles-cylinder-336.jpg",
+    "duration": 23.4,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 1.833333,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 12.133333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 15.433333,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 17.5,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 22.3,
+        "label": "9 of 10 reached"
+      }
+    ]
+  },
+  {
+    "id": "obstacles-sphere-248",
+    "task": "reposing",
+    "title": "Sphere among nine obstacles",
+    "description": "A sphere with eight movable blocks and one fixed obstacle. All 10 targets reached in this example. October 2026 · Rizon–Sharpa u13200.",
+    "src": "media/showcase/reposing/obstacles-sphere-248.mp4",
+    "poster": "media/showcase/reposing/obstacles-sphere-248.jpg",
+    "duration": 37.333333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "First target"
+      },
+      {
+        "time": 2.6,
+        "label": "1 of 10 reached"
+      },
+      {
+        "time": 12.333333,
+        "label": "3 of 10 reached"
+      },
+      {
+        "time": 19.5,
+        "label": "5 of 10 reached"
+      },
+      {
+        "time": 23.566667,
+        "label": "7 of 10 reached"
+      },
+      {
+        "time": 36.133333,
+        "label": "9 of 10 reached"
+      }
+    ]
+  }
+]

@@ -1,0 +1,19 @@
+:root { --panel: rgba(16, 22, 30, 0.78); --fg: #e9edf2; --dim: #9aa7b4; --arm: #5b98ff; --hand: #ff6a4d; --goal: #9dffc8; }
+html, body { margin: 0; height: 100%; background: #10131a; color: var(--fg); font: 13px/1.45 system-ui, -apple-system, sans-serif; overflow: hidden; }
+.panes { position: fixed; inset: 0; display: grid; gap: 2px; }
+.panes.two { grid-template-columns: 1fr 1fr; }
+.pane { position: relative; min-width: 0; min-height: 0; }
+.pane .view { position: absolute; inset: 0; }
+.card { position: absolute; left: 10px; top: 10px; background: var(--panel); backdrop-filter: blur(6px); border-radius: 10px; padding: 9px 12px;
+  box-shadow: 0 4px 18px rgba(0,0,0,.35); font-variant-numeric: tabular-nums; pointer-events: none; max-width: calc(100% - 44px); }
+.card h2 { font-size: 14px; margin: 0 0 2px; }
+.card .dim { color: var(--dim); }
+.card b { font-size: 15px; }
+.bar { position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); background: var(--panel); backdrop-filter: blur(6px); border-radius: 999px;
+  padding: 7px 14px; display: flex; gap: 12px; align-items: center; white-space: nowrap; max-width: calc(100vw - 24px); }
+.bar select { font: inherit; color: var(--fg); background: #233142; border: 1px solid #34465b; border-radius: 999px; padding: 4px 8px; max-width: 46vw; }
+.bar button { font: inherit; color: var(--fg); background: #233142; border: 1px solid #34465b; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.bar input[type=range] { width: min(260px, 36vw); accent-color: var(--arm); }
+#err { position: fixed; left: 12px; right: 12px; bottom: 60px; color: #ffb4a8; white-space: pre-wrap; display: none; max-height: 40vh; overflow: auto;
+  background: var(--panel); border-radius: 10px; padding: 10px 12px; margin: 0; }
+@media (max-width: 760px) { .panes.two { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }

@@ -1,0 +1,2539 @@
+[
+  {
+    "id": "pegs-motion-01",
+    "task": "pegs",
+    "title": "Nine pegs · 01",
+    "description": "The teacher starts with the arch peg and finishes with the three-lobe peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-01.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-01.jpg",
+    "duration": 35.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 5.416667,
+        "label": "1 · Arch"
+      },
+      {
+        "time": 9.666667,
+        "label": "2 · Double bar"
+      },
+      {
+        "time": 12.3,
+        "label": "3 · Rectangle"
+      },
+      {
+        "time": 16.7,
+        "label": "4 · Star"
+      },
+      {
+        "time": 20.666667,
+        "label": "5 · Round"
+      },
+      {
+        "time": 23.5,
+        "label": "6 · Hexagon"
+      },
+      {
+        "time": 26.45,
+        "label": "7 · Oval"
+      },
+      {
+        "time": 29.916667,
+        "label": "8 · Keyed"
+      },
+      {
+        "time": 35.183333,
+        "label": "9 · Three-lobe"
+      }
+    ]
+  },
+  {
+    "id": "pegs-motion-02",
+    "task": "pegs",
+    "title": "Nine pegs · 02",
+    "description": "The teacher starts with the oval peg and finishes with the rectangle peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-02.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-02.jpg",
+    "duration": 29.933333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 3.383333,
+        "label": "1 · Oval"
+      },
+      {
+        "time": 5.4,
+        "label": "2 · Round"
+      },
+      {
+        "time": 8.833333,
+        "label": "3 · Double bar"
+      },
+      {
+        "time": 16.433333,
+        "label": "4 · Three-lobe"
+      },
+      {
+        "time": 18.466667,
+        "label": "5 · Star"
+      },
+      {
+        "time": 21.233333,
+        "label": "6 · Hexagon"
+      },
+      {
+        "time": 23.566667,
+        "label": "7 · Arch"
+      },
+      {
+        "time": 26.216667,
+        "label": "8 · Keyed"
+      },
+      {
+        "time": 29.866667,
+        "label": "9 · Rectangle"
+      }
+    ]
+  },
+  {
+    "id": "pegs-motion-03",
+    "task": "pegs",
+    "title": "Nine pegs · 03",
+    "description": "The teacher starts with the hexagon peg and finishes with the star peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-03.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-03.jpg",
+    "duration": 33.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 4.3,
+        "label": "1 · Hexagon"
+      },
+      {
+        "time": 7.283333,
+        "label": "2 · Oval"
+      },
+      {
+        "time": 10.85,
+        "label": "3 · Round"
+      },
+      {
+        "time": 14.633333,
+        "label": "4 · Arch"
+      },
+      {
+        "time": 18.866667,
+        "label": "5 · Double bar"
+      },
+      {
+        "time": 24.7,
+        "label": "6 · Three-lobe"
+      },
+      {
+        "time": 28.066667,
+        "label": "7 · Keyed"
+      },
+      {
+        "time": 30.8,
+        "label": "8 · Rectangle"
+      },
+      {
+        "time": 33.3,
+        "label": "9 · Star"
+      }
+    ]
+  },
+  {
+    "id": "pegs-motion-04",
+    "task": "pegs",
+    "title": "Nine pegs · 04",
+    "description": "The teacher starts with the arch peg and finishes with the hexagon peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-04.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-04.jpg",
+    "duration": 43.7,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 3.283333,
+        "label": "1 · Arch"
+      },
+      {
+        "time": 7.016667,
+        "label": "2 · Rectangle"
+      },
+      {
+        "time": 9.566667,
+        "label": "3 · Round"
+      },
+      {
+        "time": 14.016667,
+        "label": "4 · Oval"
+      },
+      {
+        "time": 20.766667,
+        "label": "5 · Star"
+      },
+      {
+        "time": 27.433333,
+        "label": "6 · Keyed"
+      },
+      {
+        "time": 32.65,
+        "label": "7 · Three-lobe"
+      },
+      {
+        "time": 38.45,
+        "label": "8 · Double bar"
+      },
+      {
+        "time": 42.683333,
+        "label": "9 · Hexagon"
+      }
+    ]
+  },
+  {
+    "id": "pegs-motion-05",
+    "task": "pegs",
+    "title": "Nine pegs · 05",
+    "description": "The teacher starts with the arch peg and finishes with the oval peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-05.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-05.jpg",
+    "duration": 36.766667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 3.866667,
+        "label": "1 · Arch"
+      },
+      {
+        "time": 7.3,
+        "label": "2 · Hexagon"
+      },
+      {
+        "time": 9.7,
+        "label": "3 · Keyed"
+      },
+      {
+        "time": 14.333333,
+        "label": "4 · Double bar"
+      },
+      {
+        "time": 21.783333,
+        "label": "5 · Rectangle"
+      },
+      {
+        "time": 24.483333,
+        "label": "6 · Round"
+      },
+      {
+        "time": 28.416667,
+        "label": "7 · Three-lobe"
+      },
+      {
+        "time": 32.15,
+        "label": "8 · Star"
+      },
+      {
+        "time": 36.583333,
+        "label": "9 · Oval"
+      }
+    ]
+  },
+  {
+    "id": "pegs-motion-06",
+    "task": "pegs",
+    "title": "Nine pegs · 06",
+    "description": "The teacher starts with the arch peg and finishes with the hexagon peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-06.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-06.jpg",
+    "duration": 38.566667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 4.7,
+        "label": "1 · Arch"
+      },
+      {
+        "time": 10.766667,
+        "label": "2 · Double bar"
+      },
+      {
+        "time": 13.4,
+        "label": "3 · Round"
+      },
+      {
+        "time": 17.083333,
+        "label": "4 · Rectangle"
+      },
+      {
+        "time": 22.733333,
+        "label": "5 · Three-lobe"
+      },
+      {
+        "time": 27.616667,
+        "label": "6 · Star"
+      },
+      {
+        "time": 31.5,
+        "label": "7 · Oval"
+      },
+      {
+        "time": 34.833333,
+        "label": "8 · Keyed"
+      },
+      {
+        "time": 38.45,
+        "label": "9 · Hexagon"
+      }
+    ]
+  },
+  {
+    "id": "pegs-motion-07",
+    "task": "pegs",
+    "title": "Nine pegs · 07",
+    "description": "The teacher starts with the three-lobe peg and finishes with the round peg. All nine are seated at the end.",
+    "src": "media/showcase/downstream/pegs-motion-07.mp4",
+    "poster": "media/showcase/downstream/pegs-motion-07.jpg",
+    "duration": 45.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nine loose pegs"
+      },
+      {
+        "time": 5.183333,
+        "label": "1 · Three-lobe"
+      },
+      {
+        "time": 9.866667,
+        "label": "2 · Rectangle"
+      },
+      {
+        "time": 15.15,
+        "label": "3 · Hexagon"
+      },
+      {
+        "time": 20.9,
+        "label": "4 · Arch"
+      },
+      {
+        "time": 25.1,
+        "label": "5 · Star"
+      },
+      {
+        "time": 33.966667,
+        "label": "6 · Double bar"
+      },
+      {
+        "time": 37.516667,
+        "label": "7 · Keyed"
+      },
+      {
+        "time": 41.35,
+        "label": "8 · Oval"
+      },
+      {
+        "time": 45.7,
+        "label": "9 · Round"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-02",
+    "task": "assembly",
+    "title": "Four legs and a flip · 02",
+    "description": "The teacher threads four loose legs into the tabletop in 22.4 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-02.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-02.jpg",
+    "duration": 26.433333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 3.2,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 6.133333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 7.95,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 10.683333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 13.583333,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 17.033333,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 19.2,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 22.433333,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 23.2,
+        "label": "Halfway over"
+      },
+      {
+        "time": 24.15,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-03",
+    "task": "assembly",
+    "title": "Four legs and a flip · Student 03",
+    "description": "The student fits all four legs, rolls the table onto its feet and retracts. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-03.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-03.jpg",
+    "duration": 40.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 5.966667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 16.066667,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 26.616667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 32.816667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 35.95,
+        "label": "Halfway over"
+      },
+      {
+        "time": 36.833333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-01",
+    "task": "assembly",
+    "title": "Four legs and a flip · 01",
+    "description": "The teacher threads four loose legs into the tabletop in 23.6 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-01.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-01.jpg",
+    "duration": 29.566667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 4.033333,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 7.0,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 8.7,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 11.866667,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 14.416667,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 17.716667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 20.366667,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 23.6,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 24.516667,
+        "label": "Halfway over"
+      },
+      {
+        "time": 25.366667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-03",
+    "task": "assembly",
+    "title": "Four legs and a flip · 03",
+    "description": "The teacher threads four loose legs into the tabletop in 24.3 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-03.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-03.jpg",
+    "duration": 26.7,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 2.483333,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 5.716667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 9.25,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 12.683333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 14.666667,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 18.033333,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 20.783333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 24.3,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 25.183333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 26.05,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-04",
+    "task": "assembly",
+    "title": "Four legs and a flip · 04",
+    "description": "The teacher threads four loose legs into the tabletop in 24.5 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-04.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-04.jpg",
+    "duration": 26.7,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 3.533333,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 7.383333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 10.466667,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 13.483333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 15.7,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 18.95,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 21.733333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 24.483333,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 25.3,
+        "label": "Halfway over"
+      },
+      {
+        "time": 26.166667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-05",
+    "task": "assembly",
+    "title": "Four legs and a flip · 05",
+    "description": "The teacher threads four loose legs into the tabletop in 27.7 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-05.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-05.jpg",
+    "duration": 30.133333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 2.35,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 6.116667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 7.716667,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 10.85,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 13.083333,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 16.45,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 24.383333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 27.666667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 28.516667,
+        "label": "Halfway over"
+      },
+      {
+        "time": 29.45,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-06",
+    "task": "assembly",
+    "title": "Four legs and a flip · 06",
+    "description": "The teacher threads four loose legs into the tabletop in 24.9 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-06.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-06.jpg",
+    "duration": 27.866667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 4.016667,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 7.05,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 9.45,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 12.833333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 15.433333,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 19.0,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 21.216667,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 24.933333,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 25.983333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 26.983333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-07",
+    "task": "assembly",
+    "title": "Four legs and a flip · 07",
+    "description": "The teacher threads four loose legs into the tabletop in 27.3 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-07.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-07.jpg",
+    "duration": 29.733333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 2.616667,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 6.116667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 11.016667,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 14.183333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 16.016667,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 19.233333,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 22.983333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 27.266667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 28.166667,
+        "label": "Halfway over"
+      },
+      {
+        "time": 29.066667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-08",
+    "task": "assembly",
+    "title": "Four legs and a flip · 08",
+    "description": "The teacher threads four loose legs into the tabletop in 31.1 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-08.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-08.jpg",
+    "duration": 33.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 1.983333,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 5.816667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 10.1,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 15.416667,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 17.916667,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 20.716667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 22.533333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 31.066667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 31.883333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 32.733333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-09",
+    "task": "assembly",
+    "title": "Four legs and a flip · 09",
+    "description": "The teacher threads four loose legs into the tabletop in 27.6 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-09.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-09.jpg",
+    "duration": 30.2,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 2.066667,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 4.883333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 7.2,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 10.05,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 17.533333,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 20.9,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 24.45,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 27.55,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 28.4,
+        "label": "Halfway over"
+      },
+      {
+        "time": 29.366667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-10",
+    "task": "assembly",
+    "title": "Four legs and a flip · 10",
+    "description": "The teacher threads four loose legs into the tabletop in 22.7 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-10.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-10.jpg",
+    "duration": 26.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 1.866667,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 4.683333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 7.783333,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 11.083333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 14.566667,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 17.233333,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 19.633333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 22.716667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 23.683333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 24.45,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-motion-11",
+    "task": "assembly",
+    "title": "Four legs and a flip · 11",
+    "description": "The teacher threads four loose legs into the tabletop in 29.5 seconds, then turns the table upright and withdraws its hand.",
+    "src": "media/showcase/downstream/assembly-motion-11.mp4",
+    "poster": "media/showcase/downstream/assembly-motion-11.jpg",
+    "duration": 33.1,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 2.083333,
+        "label": "Thread leg 1"
+      },
+      {
+        "time": 5.066667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 14.233333,
+        "label": "Thread leg 2"
+      },
+      {
+        "time": 17.183333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 21.266667,
+        "label": "Thread leg 3"
+      },
+      {
+        "time": 24.116667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 26.483333,
+        "label": "Thread leg 4"
+      },
+      {
+        "time": 29.533333,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 30.5,
+        "label": "Halfway over"
+      },
+      {
+        "time": 31.483333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-01",
+    "task": "assembly",
+    "title": "Four legs and a flip · Student 01",
+    "description": "The student fits all four legs, rolls the table onto its feet and retracts. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-01.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-01.jpg",
+    "duration": 36.9,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 6.433333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 12.35,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 17.166667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 33.833333,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 35.116667,
+        "label": "Halfway over"
+      },
+      {
+        "time": 35.916667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-02",
+    "task": "assembly",
+    "title": "Four legs and a flip · Student 02",
+    "description": "The student fits all four legs, rolls the table onto its feet and retracts. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-02.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-02.jpg",
+    "duration": 37.766667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 6.116667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 17.1,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 25.883333,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 33.816667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 36.166667,
+        "label": "Halfway over"
+      },
+      {
+        "time": 37.083333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-04",
+    "task": "assembly",
+    "title": "Four legs and a flip · Student 04",
+    "description": "The student fits all four legs, rolls the table onto its feet and retracts. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-04.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-04.jpg",
+    "duration": 42.9,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 7.55,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 15.0,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 24.466667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 40.233333,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 41.183333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 42.016667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-05",
+    "task": "assembly",
+    "title": "Four legs and a flip · Student 05",
+    "description": "The student fits all four legs, rolls the table onto its feet and retracts. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-05.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-05.jpg",
+    "duration": 57.466667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 15.583333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 38.1,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 46.516667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 53.316667,
+        "label": "Leg 4 seated"
+      },
+      {
+        "time": 55.85,
+        "label": "Halfway over"
+      },
+      {
+        "time": 56.65,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-06",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 06",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-06.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-06.jpg",
+    "duration": 44.333333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 12.8,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 22.133333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 33.1,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 43.483333,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-07",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 07",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-07.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-07.jpg",
+    "duration": 65.5,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 5.866667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 15.1,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 27.016667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 62.616667,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-08",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 08",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-08.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-08.jpg",
+    "duration": 59.066667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 6.983333,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 25.183333,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 33.85,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 56.183333,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-09",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 09",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-09.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-09.jpg",
+    "duration": 40.5,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 7.766667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 16.75,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 27.516667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 37.516667,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-10",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 10",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-10.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-10.jpg",
+    "duration": 50.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 5.716667,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 19.316667,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 33.266667,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 49.15,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-11",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 11",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-11.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-11.jpg",
+    "duration": 42.133333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 8.15,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 19.45,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 27.45,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 39.583333,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "assembly-camera-12",
+    "task": "assembly",
+    "title": "Four-leg assembly · Student 12",
+    "description": "The student fits four loose legs. This task ends with the tabletop upside down. The inset shows the wrist camera at the same instant.",
+    "src": "media/showcase/downstream/assembly-camera-12.mp4",
+    "poster": "media/showcase/downstream/assembly-camera-12.jpg",
+    "duration": 48.733333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Four loose legs"
+      },
+      {
+        "time": 10.0,
+        "label": "Leg 1 seated"
+      },
+      {
+        "time": 17.25,
+        "label": "Leg 2 seated"
+      },
+      {
+        "time": 31.0,
+        "label": "Leg 3 seated"
+      },
+      {
+        "time": 47.216667,
+        "label": "Leg 4 seated"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-02",
+    "task": "lateral",
+    "title": "Side insertion · 02",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-02.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-02.jpg",
+    "duration": 6.7,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.8,
+        "label": "Lift"
+      },
+      {
+        "time": 5.133333,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 5.85,
+        "label": "Into the slot"
+      },
+      {
+        "time": 6.016667,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-01",
+    "task": "lateral",
+    "title": "Side insertion · 01",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-01.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-01.jpg",
+    "duration": 4.233333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.666667,
+        "label": "Lift"
+      },
+      {
+        "time": 2.8,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 3.383333,
+        "label": "Into the slot"
+      },
+      {
+        "time": 3.716667,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-03",
+    "task": "lateral",
+    "title": "Side insertion · 03",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-03.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-03.jpg",
+    "duration": 8.266667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 1.066667,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 7.516667,
+        "label": "Into the slot"
+      },
+      {
+        "time": 7.65,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-04",
+    "task": "lateral",
+    "title": "Side insertion · 04",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 67 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-04.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-04.jpg",
+    "duration": 8.866667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.85,
+        "label": "Lift"
+      },
+      {
+        "time": 2.5,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 4.25,
+        "label": "Into the slot"
+      },
+      {
+        "time": 4.4,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-05",
+    "task": "lateral",
+    "title": "Side insertion · 05",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 67 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-05.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-05.jpg",
+    "duration": 8.666667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 1.233333,
+        "label": "Lift"
+      },
+      {
+        "time": 2.8,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 3.366667,
+        "label": "Into the slot"
+      },
+      {
+        "time": 3.533333,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-06",
+    "task": "lateral",
+    "title": "Side insertion · 06",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-06.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-06.jpg",
+    "duration": 3.366667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.733333,
+        "label": "Lift"
+      },
+      {
+        "time": 1.65,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 2.166667,
+        "label": "Into the slot"
+      },
+      {
+        "time": 2.533333,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-07",
+    "task": "lateral",
+    "title": "Side insertion · 07",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 67 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-07.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-07.jpg",
+    "duration": 9.4,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.716667,
+        "label": "Lift"
+      },
+      {
+        "time": 2.316667,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 7.416667,
+        "label": "Into the slot"
+      },
+      {
+        "time": 7.7,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-08",
+    "task": "lateral",
+    "title": "Side insertion · 08",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-08.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-08.jpg",
+    "duration": 4.033333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.833333,
+        "label": "Lift"
+      },
+      {
+        "time": 1.433333,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 3.0,
+        "label": "Into the slot"
+      },
+      {
+        "time": 3.166667,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-09",
+    "task": "lateral",
+    "title": "Side insertion · 09",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-09.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-09.jpg",
+    "duration": 5.433333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 0.716667,
+        "label": "Lift"
+      },
+      {
+        "time": 2.6,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 4.65,
+        "label": "Into the slot"
+      },
+      {
+        "time": 4.9,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "lateral-motion-10",
+    "task": "lateral",
+    "title": "Side insertion · 10",
+    "description": "The teacher turns a loose peg to face the side opening. The tip finishes 68 mm inside the slot.",
+    "src": "media/showcase/downstream/lateral-motion-10.mp4",
+    "poster": "media/showcase/downstream/lateral-motion-10.jpg",
+    "duration": 2.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Loose peg"
+      },
+      {
+        "time": 1.05,
+        "label": "Approach aligned"
+      },
+      {
+        "time": 2.2,
+        "label": "Into the slot"
+      },
+      {
+        "time": 2.45,
+        "label": "At depth"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-01",
+    "task": "nut",
+    "title": "Nut threading · 01",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.3 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-01.mp4",
+    "poster": "media/showcase/downstream/nut-motion-01.jpg",
+    "duration": 15.866667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.733333,
+        "label": "Lift"
+      },
+      {
+        "time": 1.466667,
+        "label": "Post entry"
+      },
+      {
+        "time": 4.1,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 9.3,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 14.116667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 15.4,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-02",
+    "task": "nut",
+    "title": "Nut threading · 02",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.3 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-02.mp4",
+    "poster": "media/showcase/downstream/nut-motion-02.jpg",
+    "duration": 16.1,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.716667,
+        "label": "Lift"
+      },
+      {
+        "time": 1.716667,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.683333,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 8.983333,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 13.916667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 15.7,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-03",
+    "task": "nut",
+    "title": "Nut threading · 03",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.2 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-03.mp4",
+    "poster": "media/showcase/downstream/nut-motion-03.jpg",
+    "duration": 16.4,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.683333,
+        "label": "Lift"
+      },
+      {
+        "time": 1.55,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.35,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 8.216667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 12.733333,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 15.933333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-04",
+    "task": "nut",
+    "title": "Nut threading · 04",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.2 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-04.mp4",
+    "poster": "media/showcase/downstream/nut-motion-04.jpg",
+    "duration": 16.4,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.716667,
+        "label": "Lift"
+      },
+      {
+        "time": 1.583333,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.9,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 8.616667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 13.366667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 15.65,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-05",
+    "task": "nut",
+    "title": "Nut threading · 05",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.3 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-05.mp4",
+    "poster": "media/showcase/downstream/nut-motion-05.jpg",
+    "duration": 16.6,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.7,
+        "label": "Lift"
+      },
+      {
+        "time": 1.65,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.216667,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 7.933333,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 13.333333,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 16.5,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-06",
+    "task": "nut",
+    "title": "Nut threading · 06",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.2 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-06.mp4",
+    "poster": "media/showcase/downstream/nut-motion-06.jpg",
+    "duration": 17.033333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.7,
+        "label": "Lift"
+      },
+      {
+        "time": 1.333333,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.25,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 7.45,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 12.616667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 16.65,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-07",
+    "task": "nut",
+    "title": "Nut threading · 07",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.4 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-07.mp4",
+    "poster": "media/showcase/downstream/nut-motion-07.jpg",
+    "duration": 17.633333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.75,
+        "label": "Lift"
+      },
+      {
+        "time": 1.75,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.816667,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 9.766667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 15.866667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 17.233333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-08",
+    "task": "nut",
+    "title": "Nut threading · 08",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.3 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-08.mp4",
+    "poster": "media/showcase/downstream/nut-motion-08.jpg",
+    "duration": 17.7,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.7,
+        "label": "Lift"
+      },
+      {
+        "time": 1.533333,
+        "label": "Post entry"
+      },
+      {
+        "time": 6.516667,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 12.316667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 16.816667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 17.283333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-09",
+    "task": "nut",
+    "title": "Nut threading · 09",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.3 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-09.mp4",
+    "poster": "media/showcase/downstream/nut-motion-09.jpg",
+    "duration": 17.966667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.75,
+        "label": "Lift"
+      },
+      {
+        "time": 1.733333,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.816667,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 10.2,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 16.066667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 17.533333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-10",
+    "task": "nut",
+    "title": "Nut threading · 10",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.1 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-10.mp4",
+    "poster": "media/showcase/downstream/nut-motion-10.jpg",
+    "duration": 18.266667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.733333,
+        "label": "Lift"
+      },
+      {
+        "time": 2.1,
+        "label": "Post entry"
+      },
+      {
+        "time": 5.0,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 9.816667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 15.016667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 17.833333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-11",
+    "task": "nut",
+    "title": "Nut threading · 11",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.2 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-11.mp4",
+    "poster": "media/showcase/downstream/nut-motion-11.jpg",
+    "duration": 18.933333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.766667,
+        "label": "Lift"
+      },
+      {
+        "time": 1.583333,
+        "label": "Post entry"
+      },
+      {
+        "time": 3.816667,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 9.516667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 14.883333,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 18.533333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-12",
+    "task": "nut",
+    "title": "Nut threading · 12",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.4 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-12.mp4",
+    "poster": "media/showcase/downstream/nut-motion-12.jpg",
+    "duration": 19.066667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.716667,
+        "label": "Lift"
+      },
+      {
+        "time": 1.666667,
+        "label": "Post entry"
+      },
+      {
+        "time": 5.216667,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 11.016667,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 16.8,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 18.683333,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "nut-motion-13",
+    "task": "nut",
+    "title": "Nut threading · 13",
+    "description": "The teacher lifts a loose nut onto the post. The nut turns 7.2 revolutions relative to the post before reaching the shoulder.",
+    "src": "media/showcase/downstream/nut-motion-13.mp4",
+    "poster": "media/showcase/downstream/nut-motion-13.jpg",
+    "duration": 24.366667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Nut on table"
+      },
+      {
+        "time": 0.75,
+        "label": "Lift"
+      },
+      {
+        "time": 2.6,
+        "label": "Post entry"
+      },
+      {
+        "time": 6.35,
+        "label": "1 certified turn"
+      },
+      {
+        "time": 16.783333,
+        "label": "3 certified turns"
+      },
+      {
+        "time": 23.066667,
+        "label": "5 certified turns"
+      },
+      {
+        "time": 23.9,
+        "label": "Seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-01",
+    "task": "thread",
+    "title": "The fourth leg · 01",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-01.mp4",
+    "poster": "media/showcase/downstream/thread-motion-01.jpg",
+    "duration": 4.566667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 1.516667,
+        "label": "Thread entry"
+      },
+      {
+        "time": 2.683333,
+        "label": "First turn"
+      },
+      {
+        "time": 4.483333,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-02",
+    "task": "thread",
+    "title": "The fourth leg · 02",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-02.mp4",
+    "poster": "media/showcase/downstream/thread-motion-02.jpg",
+    "duration": 5.133333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 1.716667,
+        "label": "Thread entry"
+      },
+      {
+        "time": 3.083333,
+        "label": "First turn"
+      },
+      {
+        "time": 5.05,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-03",
+    "task": "thread",
+    "title": "The fourth leg · 03",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-03.mp4",
+    "poster": "media/showcase/downstream/thread-motion-03.jpg",
+    "duration": 4.766667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 1.75,
+        "label": "Thread entry"
+      },
+      {
+        "time": 2.866667,
+        "label": "First turn"
+      },
+      {
+        "time": 4.683333,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-04",
+    "task": "thread",
+    "title": "The fourth leg · 04",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-04.mp4",
+    "poster": "media/showcase/downstream/thread-motion-04.jpg",
+    "duration": 4.866667,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 2.05,
+        "label": "Thread entry"
+      },
+      {
+        "time": 3.0,
+        "label": "First turn"
+      },
+      {
+        "time": 4.816667,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-05",
+    "task": "thread",
+    "title": "The fourth leg · 05",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-05.mp4",
+    "poster": "media/showcase/downstream/thread-motion-05.jpg",
+    "duration": 5.233333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 2.35,
+        "label": "Thread entry"
+      },
+      {
+        "time": 3.4,
+        "label": "First turn"
+      },
+      {
+        "time": 5.166667,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-06",
+    "task": "thread",
+    "title": "The fourth leg · 06",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-06.mp4",
+    "poster": "media/showcase/downstream/thread-motion-06.jpg",
+    "duration": 4.8,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 1.65,
+        "label": "Thread entry"
+      },
+      {
+        "time": 3.0,
+        "label": "First turn"
+      },
+      {
+        "time": 4.75,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-07",
+    "task": "thread",
+    "title": "The fourth leg · 07",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-07.mp4",
+    "poster": "media/showcase/downstream/thread-motion-07.jpg",
+    "duration": 5.3,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 2.283333,
+        "label": "Thread entry"
+      },
+      {
+        "time": 3.483333,
+        "label": "First turn"
+      },
+      {
+        "time": 5.25,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "thread-motion-08",
+    "task": "thread",
+    "title": "The fourth leg · 08",
+    "description": "Three legs are in place. The teacher threads the fourth leg into its socket with two clockwise turns.",
+    "src": "media/showcase/downstream/thread-motion-08.mp4",
+    "poster": "media/showcase/downstream/thread-motion-08.jpg",
+    "duration": 6.533333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "One loose leg"
+      },
+      {
+        "time": 2.666667,
+        "label": "Thread entry"
+      },
+      {
+        "time": 4.083333,
+        "label": "First turn"
+      },
+      {
+        "time": 6.466667,
+        "label": "Leg seated"
+      }
+    ]
+  },
+  {
+    "id": "flip-motion-03",
+    "task": "flip",
+    "title": "Table flip · 03",
+    "description": "All four legs are already attached. The teacher rolls the table onto its feet and pulls its hand away.",
+    "src": "media/showcase/downstream/flip-motion-03.mp4",
+    "poster": "media/showcase/downstream/flip-motion-03.jpg",
+    "duration": 2.6,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Table assembled"
+      },
+      {
+        "time": 1.183333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 1.966667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "flip-motion-01",
+    "task": "flip",
+    "title": "Table flip · 01",
+    "description": "All four legs are already attached. The teacher rolls the table onto its feet and pulls its hand away.",
+    "src": "media/showcase/downstream/flip-motion-01.mp4",
+    "poster": "media/showcase/downstream/flip-motion-01.jpg",
+    "duration": 4.833333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Table assembled"
+      },
+      {
+        "time": 1.933333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 2.75,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "flip-motion-02",
+    "task": "flip",
+    "title": "Table flip · 02",
+    "description": "All four legs are already attached. The teacher rolls the table onto its feet and pulls its hand away.",
+    "src": "media/showcase/downstream/flip-motion-02.mp4",
+    "poster": "media/showcase/downstream/flip-motion-02.jpg",
+    "duration": 2.6,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Table assembled"
+      },
+      {
+        "time": 1.133333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 2.016667,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "flip-motion-04",
+    "task": "flip",
+    "title": "Table flip · 04",
+    "description": "All four legs are already attached. The teacher rolls the table onto its feet and pulls its hand away.",
+    "src": "media/showcase/downstream/flip-motion-04.mp4",
+    "poster": "media/showcase/downstream/flip-motion-04.jpg",
+    "duration": 4.2,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Table assembled"
+      },
+      {
+        "time": 1.716667,
+        "label": "Halfway over"
+      },
+      {
+        "time": 2.683333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "flip-motion-05",
+    "task": "flip",
+    "title": "Table flip · 05",
+    "description": "All four legs are already attached. The teacher rolls the table onto its feet and pulls its hand away.",
+    "src": "media/showcase/downstream/flip-motion-05.mp4",
+    "poster": "media/showcase/downstream/flip-motion-05.jpg",
+    "duration": 2.8,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Table assembled"
+      },
+      {
+        "time": 1.183333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 2.083333,
+        "label": "Landed · retract"
+      }
+    ]
+  },
+  {
+    "id": "flip-motion-06",
+    "task": "flip",
+    "title": "Table flip · 06",
+    "description": "All four legs are already attached. The teacher rolls the table onto its feet and pulls its hand away.",
+    "src": "media/showcase/downstream/flip-motion-06.mp4",
+    "poster": "media/showcase/downstream/flip-motion-06.jpg",
+    "duration": 7.233333,
+    "stages": [
+      {
+        "time": 0.0,
+        "label": "Table assembled"
+      },
+      {
+        "time": 3.833333,
+        "label": "Halfway over"
+      },
+      {
+        "time": 6.45,
+        "label": "Landed · retract"
+      }
+    ]
+  }
+]

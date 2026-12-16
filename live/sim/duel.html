@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARP live duel: split credit vs pose rewards</title>
+<link rel="stylesheet" href="compare.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="panes two">
+  <div class="pane"><div class="view" id="view-a"></div><div class="card" id="card-a"><h2>Pose rewards</h2><div class="stats">loading…</div></div></div>
+  <div class="pane"><div class="view" id="view-b"></div><div class="card" id="card-b"><h2>HARP</h2><div class="stats">loading…</div></div></div>
+</div>
+<div class="bar"><span id="round">loading…</span><select id="mode" aria-label="Goal mode"></select><button id="next" type="button">New object</button></div>
+<pre id="err"></pre>
+<script type="module">
+import loadMujoco from "./vendor/mujoco/mujoco.js";
+import { loadModel, loadScenePack } from "./js/pack.js";
+import { createPane } from "./js/pane.js";
+import { goalModeSelect } from "./js/goal_modes.js";
+
+const $ = id => document.getElementById(id);
+const showError = msg => { $("err").style.display = "block"; $("err").textContent += msg + "\n"; };
+addEventListener("error", ev => showError(ev.message));
+addEventListener("unhandledrejection", ev => showError(String(ev.reason?.stack ?? ev.reason)));
+
+const ROUND_S = 30;   // both policies get the same object, start and goal sequence for this long
+const [mj, pack] = await Promise.all([loadMujoco(), loadScenePack("assets/scene.pack.gz")]);
+const model = loadModel(mj, pack);
+const sides = await Promise.all([["a", "sharedtask-u5400"], ["b", "surface-u13800"]].map(async ([key, policy]) => ({
+  pane: await createPane($("view-" + key), mj, model, policy, showError), stats: $("card-" + key).querySelector(".stats"),
+  total: { goals: 0, arm: 0, hand: 0, err: 0, steps: 0 },   // finished rounds; err/steps: tracking error of a spinning goal
+})));
+
+let inView = true, rounds = 0;
+const activity = () => { for (const s of sides) s.pane.send({ type: "activity", active: inView && !document.hidden }); };
+if (window.self !== window.top) {
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; activity(); }).observe(document.body);
+  document.addEventListener("visibilitychange", activity);
+}
+function newRound(count) {
+  if (count) for (const s of sides) { const h = s.pane.frame.hud; s.total.goals += h.goals; s.total.arm += h.armWork; s.total.hand += h.handWork; }
+  const seed = Math.floor(Math.random() * 1e9), primitives = sides[0].pane.primitives;
+  const primitive = primitives[Math.floor(Math.random() * primitives.length)].index;
+  for (const s of sides) { s.pane.frame = null; s.pane.send({ type: "reset", seed, primitive }); }
+  rounds++;
+}
+newRound(false);
+let spinning = false;
+goalModeSelect($("mode"), (message, moving) => {
+  spinning = moving;
+  for (const s of sides) { s.pane.send(message); s.pane.palmDone = []; s.total = { goals: 0, arm: 0, hand: 0, err: 0, steps: 0 }; }
+  newRound(false);
+});
+$("next").onclick = () => newRound(sides.every(s => s.pane.frame));
+
+const mean = values => values.reduce((a, b) => a + b, 0) / values.length;
+sides[0].pane.view.renderer.setAnimationLoop(() => {
+  if (!inView || document.hidden) return;
+  const frames = sides.map(s => s.pane.frame);
+  if (frames.every(Boolean) && (frames.some(f => f.hud.t >= ROUND_S) || frames.some(f => f.hud.dropped))) newRound(true);
+  for (const s of sides) {
+    s.pane.draw();
+    const f = s.pane.frame;
+    if (!f) continue;
+    const h = f.hud, goals = s.total.goals + h.goals, arm = s.total.arm + h.armWork, hand = s.total.hand + h.handWork;
+    if (spinning) {
+      if (h.spinning) { s.total.err += h.err; s.total.steps++; }
+      s.stats.innerHTML = `tracking error <b>${s.total.steps ? (100 * s.total.err / s.total.steps).toFixed(1) + " cm" : "–"}</b> <span class="dim">${h.spinning ? "now " + (100 * h.err).toFixed(1) + " cm" : "picking up"}</span><br>` +
+        `palm turned <b>${s.pane.palmDeg.toFixed(0)}°</b> <span class="dim">this round</span><br>` +
+        `power <b>${((h.armWork + h.handWork) / Math.max(h.t, 1e-9)).toFixed(1)} W</b> <span class="dim">arm ${(100 * h.armWork / Math.max(h.armWork + h.handWork, 1e-9)).toFixed(0)}%</span>`;
+      continue;
+    }
+    s.stats.innerHTML = `goals reached <b>${goals}</b><br>` +
+      `palm turn per goal <b>${s.pane.palmDone.length ? mean(s.pane.palmDone).toFixed(0) + "°" : "–"}</b> <span class="dim">now ${s.pane.palmDeg.toFixed(0)}°</span><br>` +
+      `work per goal <b>${goals ? ((arm + hand) / goals).toFixed(1) + " J" : "–"}</b> <span class="dim">arm ${(100 * arm / Math.max(arm + hand, 1e-9)).toFixed(0)}%</span>`;
+  }
+  if (frames[0]) $("round").textContent = `round ${rounds} · ${Math.max(0, ROUND_S - frames[0].hud.t).toFixed(0)} s left · same object, same ${spinning ? "spinning goal" : "goals"}`;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+#work {scroll-margin-top:20px; padding-bottom:clamp(26px,3.2vw,42px)}
+#work .wk-open {padding:0; border:0; border-top:1px solid var(--rule)}
+#work .wk-open>summary {font-size:16px; padding:15px 0 6px}
+#work .wk-open>summary span {color:var(--soft); font-size:13px; font-weight:450; margin-left:12px}
+@media (max-width:630px) {
+  #work .wk-open>summary span {display:block; margin:3px 0 0 18px; font-size:12px}
+}
+.work-replay {
+  --wk-a: var(--blue, #295b7a);
+  --wk-h: var(--accent, #bc4320);
+  --wk-ink: var(--ink, #1b242b);
+  --wk-soft: var(--soft, #5b646c);
+  --wk-line: var(--rule, #d7d8d5);
+  --wk-page: var(--paper, #fcfbf8);
+  container-type: inline-size;
+  scroll-margin-block-start: 24px;
+}
+.work-replay [hidden] {display:none!important}
+.work-replay figure {font: 13px/1.55 Inter,Arial,sans-serif; font-variant-numeric:tabular-nums; color:var(--wk-ink); margin:0}
+.work-replay :is(select,button) {font:inherit; letter-spacing:inherit; font-weight:560; min-height:40px; cursor:pointer; background:none; color:inherit; border:none; padding:0}
+.work-replay select {min-width:0; max-width:100%}
+.work-replay select option {color:#1b242b; background:white}
+.work-replay :is(a,button,select):hover {color:var(--wk-h)}
+.work-replay :focus-visible {outline:2px solid var(--wk-h); outline-offset:2px}
+.work-replay :is(.wk-toolbar,.wk-toolbar label,.wk-controls,.wk-metrics,.wk-title,.wk-event,.wk-values) {display:flex; align-items:center; gap:16px}
+.work-replay .wk-toolbar {justify-content:space-between; margin-bottom:5px}
+.work-replay .wk-toolbar label {color:var(--wk-soft); min-width:0; gap:7px}
+.work-replay .wk-toolbar select {color:var(--wk-ink); text-overflow:ellipsis}
+.work-replay .wk-help {color:var(--wk-soft)}
+.work-replay .wk-metrics button {color:var(--wk-soft); border-bottom:2px solid transparent; padding-top:2px}
+.work-replay .wk-metrics button:is([aria-pressed=true],:hover) {color:var(--wk-ink); border-bottom-color:currentColor}
+.work-replay .wk-status {background:#e9eff2; padding:48px 12px; text-align:center; overflow-wrap:anywhere}
+.work-replay .wk-panes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap,3px)}
+.work-replay .wk-panes>:first-child {--wk-color:var(--wk-a)}
+.work-replay .wk-panes>:last-child {--wk-color:var(--wk-h)}
+.work-replay .wk-prefix {border-top:1px solid var(--wk-line); padding:10px 0 4px; color:var(--wk-soft); font-weight:540}
+.work-replay .wk-title {gap:1px 16px; padding:0 14px 9px 0; flex-wrap:wrap}
+.work-replay .wk-title b {display:flex; gap:8px; align-items:center; color:var(--wk-color); font-size:14px}
+.work-replay .wk-title b::before {content:""; display:inline-block; width:23px; border-top:3px solid}
+.work-replay .wk-title:first-child b::before {border-top-style:dashed}
+.work-replay .wk-crossing {color:var(--wk-color); font-size:16px; white-space:nowrap}
+.work-replay .wk-title span {flex-basis:100%; color:var(--wk-soft); font-size:12px; text-wrap:balance}
+.work-replay .wk-stage {position:relative; aspect-ratio:3; background:#e9eff2}
+.work-replay .wk-stage::after {content:""; position:absolute; inset:0 auto 0 50%; width:var(--gap,3px); transform:translateX(-50%); background:var(--wk-page); pointer-events:none}
+.work-replay canvas {display:block; width:100%; height:100%}
+.work-replay .wk-stage canvas {touch-action:none; cursor:grab}
+.work-replay .wk-stage canvas:active {cursor:grabbing}
+.work-replay .wk-event {gap:2px 10px; padding:8px 0 3px; font-weight:530; flex-wrap:wrap}
+.work-replay .wk-event b {white-space:nowrap}
+.work-replay .wk-power {font-weight:520; color:var(--wk-soft); white-space:nowrap; padding-left:6px}
+.work-replay .wk-values {padding:2px 10px 10px 0; gap:clamp(10px,2cqw,22px); color:var(--wk-soft)}
+.work-replay .wk-values b {color:var(--wk-ink); font-weight:520; white-space:nowrap; font-size:15px; line-height:1.4; letter-spacing:-.02em}
+.work-replay .wk-values span:first-child b {color:var(--wk-color); font-weight:650}
+.work-replay .wk-controls {border-top:1px solid var(--wk-line); padding:5px 0}
+.work-replay .wk-play {font-weight:650; min-width:75px; display:flex; gap:9px; align-items:center}
+.work-replay .wk-play::before {content:""; border:6px solid transparent; border-left:10px solid; border-right:0}
+.work-replay .wk-play[data-playing]::before {border:0; width:4px; height:12px; border-inline:3px solid}
+.work-replay .wk-clock {color:var(--wk-soft); white-space:nowrap; text-align:right}
+.work-replay .wk-metrics {margin-left:auto}
+.work-replay .wk-metrics span {color:var(--wk-soft)}
+.work-replay .wk-plot {position:relative; height:clamp(124px,14cqw,152px); --wk-left:45px; --wk-right:18px}
+.work-replay .wk-plot input {position:absolute; top:0; left:var(--wk-left); width:calc(100% - var(--wk-left) - var(--wk-right)); height:100%; cursor:crosshair; touch-action:pan-y; appearance:none; opacity:0; margin:0; padding:0; border:0}
+.work-replay .wk-plot input::-webkit-slider-thumb {appearance:none; width:0; height:36px}
+.work-replay .wk-plot input::-moz-range-thumb {width:0; height:36px; border:0}
+.work-replay .wk-plot:has(:focus-visible) {outline:2px solid var(--wk-h); outline-offset:2px}
+.work-replay figcaption,.work-replay details p {font-size:13px; line-height:1.6; color:var(--wk-soft); max-width:90ch; margin:6px 0 12px}
+.work-replay details {padding:0; border:0; border-top:1px solid var(--wk-line)}
+.work-replay summary {padding:10px 0; cursor:pointer; font-size:14px; font-weight:560}
+.work-replay summary span {margin-left:12px; font-size:12px; color:var(--wk-soft); font-weight:440}
+.work-replay .wk-ledger {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; margin:15px 0 22px}
+.work-replay .wk-ledger>div {display:grid; grid-template-columns:1.25fr 1fr 1fr; align-items:baseline}
+.work-replay .wk-ledger :is(b,button) {text-align:right}
+.work-replay .wk-ledger b:first-child {text-align:left}
+.work-replay .wk-ledger :nth-child(3n+2) {color:var(--wk-a)}
+.work-replay .wk-ledger :nth-child(3n+3) {color:var(--wk-h)}
+.work-replay .wk-ledger button {min-height:36px}
+.work-replay .wk-ledger button:is(:hover,[aria-current=true]) {text-decoration:underline; text-underline-offset:4px}
+.work-replay .wk-ledger button[aria-current=true] {font-weight:760}
+.work-replay .wk-ledger button:disabled {color:var(--wk-soft); opacity:.6; cursor:default; text-decoration:none}
+.work-replay .wk-method a {display:inline-block; margin-right:24px; text-decoration:underline; text-underline-offset:3px}
+@container (max-width: 815px) {
+  .work-replay .wk-stage {aspect-ratio:2.55}
+  .work-replay .wk-title {flex-direction:column; align-items:flex-start; align-content:start}
+  .work-replay .wk-title span {flex-basis:auto}
+  .work-replay .wk-power {width:100%; padding-left:0}
+  .work-replay .wk-values {font-size:12px; gap:20px}
+  .work-replay .wk-values b {display:block}
+  .work-replay .wk-ledger {grid-template-columns:1fr; gap:12px}
+  .work-replay .wk-ledger>div+div {padding-top:12px; border-top:1px solid var(--wk-line)}
+}
+@container (max-width: 605px) {
+  .work-replay figure {font-size:12px}
+  .work-replay .wk-toolbar,.work-replay .wk-controls {flex-wrap:wrap; gap:0 12px}
+  .work-replay .wk-toolbar label {flex:1}
+  .work-replay .wk-help {display:none}
+  .work-replay .wk-title {padding-right:5px}
+  .work-replay .wk-prefix,.work-replay .wk-title span {font-size:11px}
+  .work-replay .wk-crossing {font-size:clamp(12px,3.6cqw,15px); white-space:normal}
+  .work-replay .wk-title b {font-size:12px; gap:5px}
+  .work-replay .wk-title b::before {width:18px}
+  .work-replay .wk-stage {aspect-ratio:2}
+  .work-replay .wk-event {font-size:11px; gap:2px 5px}
+  .work-replay .wk-values {font-size:11px; flex-wrap:wrap; gap:2px 9px; padding:4px 3px 9px 0}
+  .work-replay .wk-values b {font-size:clamp(11px,3.3cqw,14px)}
+  .work-replay .wk-values span:first-child {width:100%; display:flex; gap:6px; align-items:baseline}
+  .work-replay .wk-controls {justify-content:space-between}
+  .work-replay .wk-metrics {width:100%; justify-content:space-between; gap:8px}
+  .work-replay .wk-plot {--wk-left:40px; --wk-right:12px}
+  .work-replay summary span {display:none}
+}
+@container (max-width: 370px) {
+  .work-replay .wk-title b {font-size:11px}
+  .work-replay .wk-title b::before {width:12px}
+  .work-replay .wk-event span {width:100%}
+}

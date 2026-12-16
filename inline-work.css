@@ -1,0 +1,135 @@
+.contrast>.work-mode {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:0 20px;
+  margin:4px 0 0;
+  font:500 12px/1.4 Inter,sans-serif;
+  color:var(--soft);
+}
+.contrast>.work-mode span {margin-right:auto; white-space:normal}
+.work-mode button {min-height:40px}
+.work-mode button:first-of-type:hover {text-decoration:underline; text-underline-offset:3px}
+/* The two view options share the transport row when both films fit across. */
+.contrast:has(>.work-mode span[hidden]) {grid-template-columns:minmax(0,1fr) auto; column-gap:20px}
+.contrast>.pair,.contrast>[role=status],.contrast>figcaption {grid-column:1/-1}
+.contrast>.work-mode:has(span[hidden]) {grid-area:2/2}
+.contrast>.work-mode:has(span[hidden])~.timeline {grid-area:2/1; margin-top:4px}
+.joint-work,.angular-velocity {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 9.9em;
+  align-items:center;
+  gap:3px clamp(12px,1.6vw,22px);
+  padding-top:10px;
+  font:500 13px/1.55 Inter,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--ink);
+  --arm:#216688;
+  --hand:#ac491b;
+}
+.joint-work .work-rate {grid-column:1/-1; display:flex; align-items:baseline; flex-wrap:wrap; white-space:nowrap; gap:1px 6px; color:var(--soft)}
+.joint-work .work-rate strong {color:var(--ink); font-weight:640; white-space:nowrap}
+.joint-work .work-elapsed {white-space:nowrap; margin-left:auto}
+.joint-work svg,.angular-velocity svg {display:block; width:100%; height:62px; overflow:visible}
+:is(.joint-work,.angular-velocity) :is(path,line,polyline) {fill:none; stroke:currentColor; vector-effect:non-scaling-stroke}
+.joint-work .work-grid {opacity:.15; stroke-width:1}
+.joint-work line,.angular-velocity line {opacity:.55; stroke-width:1}
+.joint-work polyline {stroke-width:2; stroke-linejoin:round}
+.joint-work polyline:first-child,.work-values span:first-child {color:var(--arm)}
+.joint-work polyline:nth-child(2),.work-values span:nth-child(2) {color:var(--hand)}
+.joint-work polyline:last-child {stroke-width:2.4}
+:is(.work-values,.spin-values) span {display:flex; align-items:center; gap:6px; white-space:nowrap}
+:is(.work-values,.spin-values) span::before {content:""; width:12px; height:2px; background:currentColor}
+:is(.work-values,.spin-values) b {margin-left:auto; font-weight:570}
+.work-values span:last-child,.work-values span:last-child b {font-weight:700}
+.angular-velocity path {opacity:.24}
+.angular-velocity polyline {stroke-width:1.7; stroke-linejoin:round}
+.angular-velocity polyline:first-of-type,.spin-peak:first-of-type,.spin-values span:first-of-type {color:#147366}
+.angular-velocity polyline:last-of-type,.spin-peak:last-of-type,.spin-values span:last-of-type {color:#73509d}
+.spin-values small {display:block; color:var(--soft); font-size:.86em; white-space:nowrap}
+.spin-plot {position:relative; margin-block:4px 16px}
+.spin-peak {
+  position:absolute; transform:translate(-50%,-50%); width:6px; height:6px;
+  border-radius:50%; background:currentColor; box-shadow:0 0 0 1px var(--paper);
+}
+.spin-peak span {
+  position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap;
+  font-size:11px; font-weight:620; line-height:1.2; background:var(--paper);
+}
+.spin-peak:first-of-type span {bottom:9px}
+.spin-peak:last-of-type span {top:9px}
+.spin-peak.at-end span {left:auto; right:0; transform:none}
+.work-slot,.work-mismatch {font:470 12px/1.45 Inter,sans-serif; color:var(--soft)}
+.work-slot {margin:12px 20px 0}
+.work-slot .joint-work {padding-top:5px}
+.work-mismatch {display:block; margin-top:10px}
+.work-mode+div .joint-work {margin-bottom:1px}
+#gallery .intro .work-entry {display:inline-block; white-space:nowrap}
+
+.detail-toggle {
+  display:inline-flex; align-items:center; gap:8px; min-height:40px;
+  font:540 12px/1.4 Inter,sans-serif; white-space:nowrap; color:var(--soft);
+}
+.detail-toggle::after {
+  content:""; width:28px; height:16px; border-radius:10px;
+  background:radial-gradient(circle at 8px 50%,white 5.5px,transparent 6.5px) #8b8985;
+}
+.detail-toggle[aria-pressed=true] {color:var(--ink)}
+.detail-toggle[aria-pressed=true]::after {
+  background:radial-gradient(circle at 20px 50%,white 5.5px,transparent 6.5px) var(--accent);
+}
+.film-links .detail-toggle {order:1; margin-left:auto}
+
+/* Share the film's cell. The arm reaches x=33.5% in the plate shot and
+   stays past 40% in the leg shot. Leave clearance even at the widest turn. */
+.contrast .pair>div,.film {
+  display:grid; grid-template-columns:minmax(0,1fr); align-content:start;
+}
+.contrast .pair>div>*,.film>* {grid-column:1}
+.contrast .pair video,.film #player,.frame-detail,.orbit-palm {grid-area:2/1}
+.contrast .pair video {border-radius:10px}
+.frame-detail,.orbit-palm {
+  z-index:1; align-self:center; justify-self:start;
+  width:29%; margin-inline:2.6%; min-width:0; min-height:0; height:auto; aspect-ratio:1;
+  border-radius:5%; box-shadow:0 0 0 1px #ffffffb3,0 5px 16px #11151833;
+  cursor:grab; touch-action:none;
+}
+#assembly .frame-detail,#assembly .orbit-palm {width:32%; margin-inline:3%}
+.film .frame-detail,.film .orbit-palm {max-width:32vh}
+.frame-detail.dock-right,.orbit-palm.dock-right {justify-self:end}
+.frame-detail:active {cursor:grabbing}
+.frame-detail:focus-visible {outline-color:white}
+#gallery .take video,#episodes img,#player,#replay video {object-fit:contain}
+#gallery .take {aspect-ratio:16/9}
+#gallery .screen>.take {aspect-ratio:auto}
+#player {height:auto; aspect-ratio:auto 16/9}
+#replay video {height:auto; align-self:center}
+#replay figure:not(.with-wrist) .pair {grid-template-columns:minmax(0,720px); justify-content:center}
+.showcase .pair video,.showcase .frame-detail,.showcase .orbit-palm,
+#replay .pair video:first-child,#replay .pair .frame-detail,#replay .pair .orbit-palm {grid-area:1/1}
+#replay .frame-detail,#replay .orbit-palm {width:32%}
+#replay .labels,#carry .labels {align-items:center}
+#replay .camera-options {display:flex; flex-wrap:wrap; justify-content:end; column-gap:18px}
+#carry .labels .detail-toggle {justify-self:end}
+@media(max-width:760px) {
+  .contrast:has(>.work-mode span[hidden]) {grid-template-columns:minmax(0,1fr)}
+  .contrast>.work-mode,.contrast>.work-mode:has(span[hidden]) {
+    grid-area:auto; order:-2; justify-content:space-between; margin:0 0 5px;
+  }
+  .contrast>.work-mode:has(span[hidden])~.timeline {grid-area:auto}
+  .detail-toggle,.work-mode button {min-height:44px}
+  #replay .labels {grid-template-columns:auto minmax(0,1fr)}
+  #replay .pair {grid-template-columns:minmax(0,1fr); row-gap:var(--gap)}
+}
+@media(max-width:420px) {
+  #replay .labels {grid-template-columns:minmax(0,1fr)}
+  #replay .labels b:first-child {display:none}
+  #replay .camera-options {justify-content:space-between}
+}
+@media(max-width:600px) {
+  .work-mode span {padding-block:5px; flex-basis:100%}
+  .joint-work,.angular-velocity {font-size:12px; gap:2px 12px; padding-top:6px}
+  .joint-work svg {height:54px}
+  .work-slot {margin:10px 12px 0}
+}

@@ -1,0 +1,16 @@
+.ruff_cache/
+__pycache__/
+/build_hand.py
+*.test.mjs
+
+# Unreleased manuscript and preview.
+*.pdf
+/media/paper.jpg
+
+# Standalone local physics comparison, separate from the blog demos.
+/live/sim/newton.html
+/live/sim/trials.mjs
+/live/sim/js/newton-*.mjs
+/live/sim/assets/newton-starts.json
+/live/sim/assets/newton-web/
+/live/sim/assets/policies/newton-*.onnx

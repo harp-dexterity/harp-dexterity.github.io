@@ -1,0 +1,303 @@
+[
+  {
+    "id": "newton-cuboid-16-0",
+    "src": "media/showcase/reposing/newton-cuboid-16-0.bin.gz",
+    "frames": 280,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "cuboid",
+    "dimensions": {
+      "size": [
+        0.005181363821029663,
+        0.052727591991424565,
+        0.06170866489410401
+      ]
+    },
+    "hitFrames": [
+      177,
+      188,
+      212,
+      225,
+      236,
+      244,
+      252,
+      263,
+      268,
+      279
+    ]
+  },
+  {
+    "id": "newton-capsule-32-0",
+    "src": "media/showcase/reposing/newton-capsule-32-0.bin.gz",
+    "frames": 751,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "capsule",
+    "dimensions": {
+      "radius": 0.03437868118286133,
+      "height": 0.06935308575630188
+    },
+    "hitFrames": [
+      98,
+      281,
+      304,
+      346,
+      431,
+      475,
+      615,
+      727,
+      744,
+      750
+    ]
+  },
+  {
+    "id": "newton-cylinder-48-0",
+    "src": "media/showcase/reposing/newton-cylinder-48-0.bin.gz",
+    "frames": 756,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "cylinder",
+    "dimensions": {
+      "radius": 0.009601618051528931,
+      "height": 0.14406459331512453
+    },
+    "hitFrames": [
+      113,
+      261,
+      345,
+      536,
+      569,
+      593,
+      684,
+      710,
+      730,
+      755
+    ]
+  },
+  {
+    "id": "newton-sphere-80-0",
+    "src": "media/showcase/reposing/newton-sphere-80-0.bin.gz",
+    "frames": 494,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "sphere",
+    "dimensions": {
+      "radius": 0.013471108675003052
+    },
+    "hitFrames": [
+      194,
+      242,
+      273,
+      389,
+      395,
+      405,
+      413,
+      441,
+      475,
+      493
+    ]
+  },
+  {
+    "id": "newton-capsule-96-0",
+    "src": "media/showcase/reposing/newton-capsule-96-0.bin.gz",
+    "frames": 435,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "capsule",
+    "dimensions": {
+      "radius": 0.0060430562496185305,
+      "height": 0.10949790477752686
+    },
+    "hitFrames": [
+      184,
+      244,
+      253,
+      363,
+      373,
+      384,
+      404,
+      421,
+      429,
+      434
+    ]
+  },
+  {
+    "id": "newton-cylinder-113-0",
+    "src": "media/showcase/reposing/newton-cylinder-113-0.bin.gz",
+    "frames": 423,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "cylinder",
+    "dimensions": {
+      "radius": 0.04921064615249634,
+      "height": 0.0103970947265625
+    },
+    "hitFrames": [
+      120,
+      223,
+      240,
+      246,
+      283,
+      306,
+      325,
+      372,
+      409,
+      422
+    ]
+  },
+  {
+    "id": "newton-cuboid-0-1",
+    "src": "media/showcase/reposing/newton-cuboid-0-1.bin.gz",
+    "frames": 678,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "cuboid",
+    "dimensions": {
+      "size": [
+        0.04380477070808411,
+        0.07317413687705994,
+        0.05638106465339661
+      ]
+    },
+    "hitFrames": [
+      156,
+      168,
+      193,
+      216,
+      295,
+      329,
+      355,
+      377,
+      390,
+      677
+    ]
+  },
+  {
+    "id": "newton-capsule-32-1",
+    "src": "media/showcase/reposing/newton-capsule-32-1.bin.gz",
+    "frames": 224,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "capsule",
+    "dimensions": {
+      "radius": 0.03437868118286133,
+      "height": 0.06935308575630188
+    },
+    "hitFrames": [
+      46,
+      50,
+      54,
+      60,
+      73,
+      88,
+      101,
+      124,
+      161,
+      223
+    ]
+  },
+  {
+    "id": "newton-cylinder-48-1",
+    "src": "media/showcase/reposing/newton-cylinder-48-1.bin.gz",
+    "frames": 310,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "cylinder",
+    "dimensions": {
+      "radius": 0.009601618051528931,
+      "height": 0.14406459331512453
+    },
+    "hitFrames": [
+      62,
+      128,
+      136,
+      147,
+      159,
+      217,
+      241,
+      285,
+      294,
+      309
+    ]
+  },
+  {
+    "id": "newton-sphere-80-1",
+    "src": "media/showcase/reposing/newton-sphere-80-1.bin.gz",
+    "frames": 830,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "sphere",
+    "dimensions": {
+      "radius": 0.013471108675003052
+    },
+    "hitFrames": [
+      114,
+      123,
+      143,
+      157,
+      173,
+      431,
+      470,
+      517,
+      806,
+      829
+    ]
+  },
+  {
+    "id": "newton-capsule-96-1",
+    "src": "media/showcase/reposing/newton-capsule-96-1.bin.gz",
+    "frames": 426,
+    "tracks": 42,
+    "hz": 30,
+    "object": 0,
+    "palm": 1,
+    "goal": 41,
+    "shape": "capsule",
+    "dimensions": {
+      "radius": 0.0060430562496185305,
+      "height": 0.10949790477752686
+    },
+    "hitFrames": [
+      100,
+      104,
+      111,
+      142,
+      219,
+      224,
+      233,
+      261,
+      413,
+      425
+    ]
+  }
+]

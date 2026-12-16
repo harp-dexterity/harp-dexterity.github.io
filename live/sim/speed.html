@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARP live: arm speed</title>
+<link rel="stylesheet" href="compare.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div class="panes">
+  <div class="pane"><div class="view" id="view"></div><div class="card" id="card"><h2>Arm speed</h2><div class="stats">loading…</div></div></div>
+</div>
+<div class="bar"><span>arm speed</span><input id="arm" type="range" min="0.1" max="1" step="0.05" value="1"><b id="arm-value">100%</b><select id="mode" aria-label="Goal mode"></select></div>
+<pre id="err"></pre>
+<script type="module">
+import loadMujoco from "./vendor/mujoco/mujoco.js";
+import { loadModel, loadScenePack } from "./js/pack.js";
+import { createPane } from "./js/pane.js";
+import { goalModeSelect } from "./js/goal_modes.js";
+
+const $ = id => document.getElementById(id);
+const showError = msg => { $("err").style.display = "block"; $("err").textContent += msg + "\n"; };
+addEventListener("error", ev => showError(ev.message));
+addEventListener("unhandledrejection", ev => showError(String(ev.reason?.stack ?? ev.reason)));
+
+const WINDOW_S = 30;   // goals per minute are counted over the last 30 s at the current speed
+const [mj, pack] = await Promise.all([loadMujoco(), loadScenePack("assets/scene.pack.gz")]);
+const pane = await createPane($("view"), mj, loadModel(mj, pack), "surface-u13800", showError);
+const stats = $("card").querySelector(".stats");
+
+let inView = true;
+const activity = () => pane.send({ type: "activity", active: inView && !document.hidden });
+if (window.self !== window.top) {
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; activity(); }).observe(document.body);
+  document.addEventListener("visibilitychange", activity);
+}
+const reset = () => { pane.frame = null; pane.send({ type: "reset", seed: Math.floor(Math.random() * 1e9) }); };
+reset();
+let spinning = false, errSum = 0, errSteps = 0;
+goalModeSelect($("mode"), (message, moving) => { spinning = moving; errSum = errSteps = 0; pane.send(message); reset(); });
+
+let reached = [], clock = 0, lastT = 0, lastGoals = 0, since = 0;   // clock: policy time summed across resets
+$("arm").oninput = ev => {
+  const value = +ev.target.value;
+  $("arm-value").textContent = Math.round(100 * value) + "%";
+  pane.send({ type: "arm-speed", value });
+  reached = []; since = clock; pane.palmDone = []; errSum = errSteps = 0;
+};
+pane.view.renderer.setAnimationLoop(() => {
+  if (!inView || document.hidden) return;
+  pane.draw();
+  const f = pane.frame;
+  if (!f) return;
+  const h = f.hud;
+  if (h.t >= lastT) { clock += h.t - lastT; for (let g = lastGoals; g < h.goals; g++) reached.push(clock); }
+  lastT = h.t; lastGoals = h.goals;
+  if (h.dropped) { lastT = 0; lastGoals = 0; reset(); }
+  reached = reached.filter(t => t > clock - WINDOW_S);
+  if (spinning) {
+    if (h.spinning) { errSum += h.err; errSteps++; }
+    stats.innerHTML = `tracking error <b>${errSteps ? (100 * errSum / errSteps).toFixed(1) + " cm" : "–"}</b> <span class="dim">${h.spinning ? "now " + (100 * h.err).toFixed(1) + " cm" : "picking up"}</span><br>` +
+      `palm turned <b>${pane.palmDeg.toFixed(0)}°</b> <span class="dim">this episode</span>`;
+    return;
+  }
+  const span = Math.min(WINDOW_S, clock - since);
+  stats.innerHTML = `goals per minute <b>${span >= 5 ? (60 * reached.length / span).toFixed(0) : "–"}</b> <span class="dim">last ${span.toFixed(0)} s</span><br>` +
+    `palm turn per goal <b>${pane.palmDone.length ? (pane.palmDone.reduce((a, b) => a + b, 0) / pane.palmDone.length).toFixed(0) + "°" : "–"}</b>`;
+});
+</script>
+</body>
+</html>

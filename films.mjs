@@ -1,0 +1,180 @@
+import media from './media/films/index.mjs';
+import runs from './media/runs/index.mjs?v=2';
+import { filmPlayer } from './library.mjs?v=films4';
+import { taskTabs } from './students.mjs?v=films1';
+import { timestamp } from './timeline.mjs?v=parts3';
+
+const section = document.querySelector('#films');
+const figure = section.querySelector('figure');
+const video = figure.querySelector('video');
+const direct = figure.querySelector('[data-original]');
+const description = figure.querySelector('[data-description]').textContent;
+const twin = figure.querySelector('#twin');
+const toggleTwin = figure.querySelector('[aria-controls="twin"]');
+const choices = section.querySelector('#film-episodes');
+// Keep the six finished studio renders in their original order, without the replay library.
+const assembly = ['r3','r1','a229','a51','a25','assembly'].map(name =>
+  runs.a280.find(clip => clip.src === `media/runs/${name}.mp4`));
+let draw, run, frame, episodes;
+const player = filmPlayer(figure, (episode, seconds) => {
+  run = episode.run;
+  if (!run) return; // Additional assembly films have no matching inset track.
+  // Each 4K file has its own decoder clock; the 3D track uses the full run.
+  frame = Math.min(episode.end - 1, episode.start + Math.floor(seconds * media.fps + 1e-6));
+  if (!twin.hidden) draw(run, frame);
+});
+const win = document.defaultView;
+const automatic = !win.matchMedia('(prefers-reduced-motion: reduce)').matches &&
+  !win.navigator.connection?.saveData;
+
+function showTwin(open) {
+  twin.hidden = !open;
+  toggleTwin.setAttribute('aria-expanded',String(open));
+  if (open) draw(run, frame);
+}
+
+toggleTwin.onclick = async () => {
+  if (!draw) {
+    toggleTwin.disabled = true;
+    toggleTwin.textContent = 'Loading 3D…';
+    try {
+      const module = await import('./twin.mjs?v=4');
+      draw = await module.mount(twin);
+    } catch (error) {
+      console.warn('3D replay unavailable:', error);
+      toggleTwin.textContent = '3D unavailable';
+      return;
+    }
+    toggleTwin.disabled = false;
+    toggleTwin.textContent = '3D replay';
+  }
+  if (run) showTwin(twin.hidden);
+};
+
+function load(episode, position, autoplay) {
+  direct.href = episode.src;
+  direct.textContent = `Open ${episode.resolution} ↗`;
+  toggleTwin.hidden = !episode.run || !win.WebGL2RenderingContext;
+  if (toggleTwin.hidden) showTwin(false);
+  video.setAttribute('aria-label',`Play or pause: ${episode.title}`);
+  for (const button of choices.children) {
+    button.setAttribute('aria-pressed',String(button.dataset.clip === episode.src));
+  }
+  if (video.dataset.clip === episode.src) {
+    player.seek(position);
+    if (autoplay) player.play();
+  } else player.load(episode, position, autoplay);
+}
+
+function episodeButton(episode, index, task) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.dataset.clip = episode.src;
+  button.textContent = index + 1;
+  button.title = `Episode ${index + 1}: ${episode.title} · ${episode.duration.toFixed(1)} s`;
+  button.setAttribute('aria-label',button.title);
+  button.onclick = () => {
+    const hash = episode.run ? `#moment/${task}/${episode.start}` : `#episode/a280/${index+1}`;
+    win.history.replaceState(win.history.state,'',hash);
+    load(episode, 0, true);
+  };
+  return button;
+}
+
+let initial = true, following = false;
+const select = taskTabs(section, tab => {
+  const run = tab.dataset.run;
+  const film = media.runs[run];
+  const single = {start:0, end:film.frames, src:tab.getAttribute('href'), title:tab.textContent.trim()};
+  episodes = (film.episodes ?? [single]).map(({start,end,src,title}) => {
+    const stages = [];
+    for (const [frame,label,part] of film.stages) {
+      if (frame < start || frame >= end) continue;
+      const time = (frame-start)/media.fps;
+      if (part === 'Flip') {
+        if (stages.at(-1)?.part !== part) stages.push({time,part});
+      } else stages.push({time,label,part});
+    }
+    return {run,start,end,src,title,resolution:'4K',poster:src.replace('.mp4','.webp'),description,duration:(end-start)/media.fps,stages};
+  });
+  if (run === 'a280') {
+    for (const clip of assembly) episodes.push({...clip,description:clip.title});
+  }
+  choices.hidden = episodes.length < 2;
+  choices.replaceChildren(...(choices.hidden ? [] : episodes.map((episode,i) => episodeButton(episode,i,run))));
+  if (!following) load(episodes[0], 0, !initial);
+});
+
+// The library owns #watch/ links. These frame numbers belong only to the 4K films.
+function followMoment() {
+  const match = /^#moment\/(\w+)\/(\d+)$/.exec(win.location.hash) ??
+    /^#episode\/(a280)\/([1-7])$/.exec(win.location.hash);
+  if (!match || !Object.hasOwn(media.runs,match[1])) return;
+  const [,run,raw] = match;
+  const byEpisode = match[0].startsWith('#episode/');
+  const frame = byEpisode ? 0 : Number(raw);
+  if (frame >= media.runs[run].frames) return;
+  following = true;
+  select(section.querySelector(`[data-run="${run}"]`));
+  following = false;
+  const episode = byEpisode ? episodes[Number(raw)-1] : episodes.findLast(item => item.run && item.start <= frame);
+  load(episode, byEpisode ? 0 : (frame-episode.start)/media.fps, !initial || automatic);
+  section.scrollIntoView({behavior:'instant'});
+  video.focus({preventScroll:true});
+}
+win.addEventListener('hashchange',followMoment);
+followMoment();
+initial = false;
+
+// Don't download a 4K film for a visitor linked directly to a later chapter.
+let firstView = true;
+new IntersectionObserver(([entry]) => {
+  if (!entry.isIntersecting) {
+    player.pause();
+    return;
+  }
+  if (firstView && automatic && !video.src && !video.hasAttribute('aria-busy')) player.play();
+  firstView = false;
+}, {threshold:.25}).observe(video);
+
+const paused = new WeakSet();
+const visible = new WeakSet();
+const closeups = new IntersectionObserver(entries => {
+  for (const {target,intersectionRatio} of entries) {
+    if (intersectionRatio < .4) {
+      visible.delete(target);
+      target.pause();
+    } else {
+      visible.add(target);
+      if (automatic && !paused.has(target)) target.play().catch(error => {
+        if (!['NotAllowedError','AbortError'].includes(error.name)) console.error(error);
+      });
+    }
+  }
+}, {threshold:.4});
+for (const clip of document.querySelectorAll('#skills video')) {
+  const name = clip.getAttribute('src').split('/').pop().replace('.mp4','');
+  const {run,start} = media.details[name];
+  const link = document.createElement('a');
+  link.href = `#moment/${run}/${start}`;
+  link.textContent = `${timestamp(start/media.fps)} ↗`;
+  link.setAttribute('aria-label',`${clip.nextElementSibling.textContent} in the full run at ${timestamp(start/media.fps)}`);
+  clip.nextElementSibling.append(link);
+  clip.onpause = () => { if (visible.has(clip)) paused.add(clip); };
+  clip.onplay = () => paused.delete(clip);
+  closeups.observe(clip);
+}
+for (const episode of media.runs.hammer.episodes ?? []) {
+  const link = document.createElement('a');
+  link.href = `#moment/hammer/${episode.start}`;
+  link.textContent = `${episode.title} ↑`;
+  document.querySelector('#hammer .episode-links').append(link);
+}
+for (const link of document.querySelectorAll('#skills a[href^="#moment/"]')) {
+  link.onclick = event => {
+    // Returning to the same timestamp doesn't dispatch a second hashchange.
+    if (link.hash !== win.location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    followMoment();
+  };
+}

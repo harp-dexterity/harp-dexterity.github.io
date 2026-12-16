@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARP · Nine-peg insertion</title>
+<style>
+  :root { --panel: rgba(16, 22, 30, 0.78); --fg: #e9edf2; --dim: #9aa7b4; --accent: #6fb3ff; --ok: #5fd08a; }
+  html, body { margin: 0; height: 100%; background: #0b1016; color: var(--fg); font: 13px/1.45 system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #view { position: fixed; inset: 0; }
+  .panel { position: fixed; background: var(--panel); backdrop-filter: blur(6px); border-radius: 10px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+  #hud { left: 12px; top: 12px; max-width: min(380px, calc(100vw - 48px)); }
+  #hud h1 { font-size: 14px; margin: 0 0 4px; }
+  #hud .dim { color: var(--dim); }
+  #stats { font-variant-numeric: tabular-nums; margin-top: 6px; }
+  #controls { right: 12px; top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; width: 250px; box-sizing: border-box; }
+  #controls button, #controls select { font: inherit; color: var(--fg); background: #233142; border: 1px solid #34465b; border-radius: 6px; padding: 5px 8px; cursor: pointer; }
+  #controls button:hover { background: #2c3e54; }
+  #controls button.on { background: #1f5a3a; border-color: #2d7d52; }
+  #controls label { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--dim); }
+  #controls .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  #controls select { min-width: 0; flex: 0 1 auto; max-width: 68%; text-overflow: ellipsis; }
+  #controls input[type=checkbox] { flex: none; }
+  #err { left: 12px; bottom: 12px; right: 12px; color: #ffb4a8; white-space: pre-wrap; display: none; max-height: 40vh; overflow: auto; }
+  .bar { height: 6px; background: #2a3746; border-radius: 3px; overflow: hidden; margin-top: 3px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .1s; }
+  @media (max-width: 640px) { #controls { top: auto; bottom: 12px; width: auto; left: 12px; right: 12px; } #hud { max-width: calc(100vw - 48px); } }
+  #controls-toggle { display:none; }
+  @media (max-width: 760px) {
+    #controls-toggle { display:block; z-index:2; position:fixed; bottom:12px; right:12px; padding:9px 16px; border-radius:6px; border:1px solid #637388; background:#192635; color:white; font:inherit; }
+    #controls { top:auto; right:12px; left:12px; bottom:58px; width:auto; max-height:58vh; overflow-y:auto; }
+    #controls-toggle[aria-expanded="false"] + #controls { display:none; }
+    #hud .intro { display:none; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud" class="panel">
+  <h1>Nine-peg insertion</h1>
+  <div class="dim intro">Drag a peg or the board.</div>
+  <div id="stats">loading…</div>
+  <div class="bar"><div id="errbar"></div></div>
+</div>
+<button id="controls-toggle" type="button" aria-controls="controls" aria-expanded="false">Controls</button>
+<div id="controls" class="panel">
+  <button id="reset">Next start</button>
+  <label>speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  <label>observation noise (training level) <input id="noise" type="checkbox"></label>
+  <label>auto-reset when an episode ends <input id="auto" type="checkbox" checked></label>
+  <label>collision geoms <input id="col" type="checkbox"></label>
+</div>
+<pre id="err" class="panel"></pre>
+<script type="module">
+import * as THREE from "three";
+import loadMujoco from "./vendor/mujoco/mujoco.js";
+import { createView } from "./js/render.js";
+import { loadModel, loadScenePack } from "./js/pack.js";
+
+const $ = id => document.getElementById(id);
+const controlsToggle = $("controls-toggle");
+controlsToggle.onclick = () => {
+  const expanded = controlsToggle.getAttribute("aria-expanded") === "true";
+  controlsToggle.setAttribute("aria-expanded", String(!expanded));
+  controlsToggle.textContent = expanded ? "Controls" : "Hide controls";
+};
+const showError = msg => { $("err").style.display = "block"; $("err").textContent += msg + "\n"; };
+// A failed load must say why instead of staying on "loading…".
+addEventListener("error", ev => showError(ev.message + (ev.filename ? ` (${ev.filename.split("/").pop()}:${ev.lineno})` : "")));
+addEventListener("unhandledrejection", ev => showError(String(ev.reason?.stack ?? ev.reason)));
+
+// Physics runs in the worker; start it first so its downloads overlap the page's. Its messages wait for the handler.
+const worker = new Worker("./worker_fmb9.mjs", { type: "module" });
+const early = [];
+worker.onmessage = ev => early.push(ev);
+// The page loads the same model only to build the drawing.
+const [mj, pack] = await Promise.all([loadMujoco(), loadScenePack("assets/scene_fmb9.pack.gz")]);
+const model = loadModel(mj, pack);
+const view = createView($("view"), model, mj);
+view.camera.position.set(1.75, -1.0, 1.05);
+view.controls.target.set(0.55, -0.05, 0.3);
+const starts = await (await fetch("assets/fmb9_starts.json")).json();
+
+// MuJoCo setting that completed the most boards on these recorded starts (hand 1.2, board 0.5, table 1.0).
+const OVERRIDES = { handFriction: 1.2, boardFriction: 0.5, tableFriction: 1.0 };
+const send = m => worker.postMessage(m);
+let frame = null, inView = true, next = Math.floor(Math.random() * starts.length), start = null;
+const stats = { episodes: 0, full: 0, pegs: 0 };
+let lastEnd = "";
+const updateActivity = () => send({ type: "activity", active: inView && !document.hidden });
+if (window.self !== window.top) {
+  new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; updateActivity(); }).observe($("view"));
+  document.addEventListener("visibilitychange", updateActivity);
+}
+function reset() {
+  start = starts[next];
+  next = (next + 1) % starts.length;
+  send({ type: "physics", noise: $("noise").checked, overrides: OVERRIDES });
+  send({ type: "reset", seed: Math.floor(Math.random() * 1e9), state: start });
+}
+worker.onmessage = ({ data: msg }) => {
+  if (msg.type === "ready") { updateActivity(); reset(); }
+  else if (msg.type === "frame") frame = msg;
+  else if (msg.type === "episode") {
+    stats.episodes++; stats.pegs += msg.completed; if (msg.fullSuccess) stats.full++;
+    lastEnd = `${msg.end}, ${msg.completed}/9 pegs`;
+    if ($("auto").checked) setTimeout(reset, 2500);
+  } else if (msg.type === "error") showError(msg.message);
+};
+worker.onerror = e => showError("worker: " + e.message);
+for (const ev of early) worker.onmessage(ev);
+$("reset").onclick = reset;
+$("noise").onchange = reset;
+$("speed").onchange = ev => send({ type: "speed", value: +ev.target.value });
+$("col").onchange = ev => view.showCollision(ev.target.checked);
+
+// Drag: grab a peg, the board or any robot link; the worker applies a spring force (and its torque) at the grab point.
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3();
+let dragging = false;
+const band = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+  new THREE.LineBasicMaterial({ color: 0xffd34d, depthTest: false }));
+const knob = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd34d, depthTest: false }));
+band.renderOrder = knob.renderOrder = 10;
+band.visible = knob.visible = false;
+view.scene.add(band, knob);
+function pointer(ev) { const r = view.renderer.domElement.getBoundingClientRect(); ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, view.camera); }
+function bodyOf(obj) {
+  for (let o = obj; o; o = o.parent) {
+    if (o.userData.body !== undefined) return o.userData.body;
+    if (o.userData.geom !== undefined) return model.geom_bodyid[o.userData.geom];
+  }
+  return 0;
+}
+view.renderer.domElement.addEventListener("pointerdown", ev => {
+  if (!frame) return;
+  pointer(ev);
+  const hits = ray.intersectObjects(view.scene.children, true).filter(h => h.object.visible && h.object !== band && h.object !== knob);
+  if (!hits.length || bodyOf(hits[0].object) <= 0) return;   // first hit is the table/floor: orbit instead
+  const h = hits[0], b = bodyOf(h.object);
+  const q = new THREE.Quaternion(frame.bxquat[4 * b + 1], frame.bxquat[4 * b + 2], frame.bxquat[4 * b + 3], frame.bxquat[4 * b]);
+  const local = h.point.clone().sub(new THREE.Vector3(frame.bxpos[3 * b], frame.bxpos[3 * b + 1], frame.bxpos[3 * b + 2])).applyQuaternion(q.invert());
+  dragging = true;
+  view.controls.enabled = false;
+  plane.setFromNormalAndCoplanarPoint(view.camera.getWorldDirection(new THREE.Vector3()).negate(), h.point);
+  send({ type: "drag", body: b, local: local.toArray(), target: h.point.toArray() });
+});
+addEventListener("pointermove", ev => { if (!dragging) return; pointer(ev); if (ray.ray.intersectPlane(plane, hit)) send({ type: "drag", target: hit.toArray() }); });
+addEventListener("pointerup", () => { if (!dragging) return; dragging = false; view.controls.enabled = true; send({ type: "drag", stop: true }); });
+
+await view.loadRobot("../").catch(e => showError("robot meshes: " + e.message));
+const COLORS = ["#ff6041", "#ffb12b", "#28c4ae", "#fd7c2d", "#ee5080", "#8b85fa", "#17b6db", "#ffd247", "#a1cf41"];
+await view.loadParts("../data/", [{ body: "board", mesh: "pegs-board", color: "#3370a4" },
+  ...COLORS.map((color, p) => ({ body: `peg${p}`, mesh: `pegs-part${p}`, color }))]);
+const STAGES = ["approach the hole", "enter the hole", "seat the peg"];
+view.renderer.setAnimationLoop(() => {
+  if (!inView || document.hidden) return;
+  if (frame) {
+    const h = frame.hud, e = h.last;
+    view.update(frame.xpos, frame.xmat, frame.bxpos, frame.bxquat);
+    band.visible = knob.visible = !!frame.drag;
+    if (frame.drag) {
+      band.geometry.setFromPoints([new THREE.Vector3(...frame.drag.point), new THREE.Vector3(...frame.drag.target)]);
+      knob.position.fromArray(frame.drag.point);
+    }
+    const push = frame.drag && frame.drag.force ? ` · push ${Math.hypot(...frame.drag.force).toFixed(0)} N` : "";
+    const done = e ? e.completed : 0;
+    $("stats").innerHTML = `t ${h.t.toFixed(1)} s · <b>${h.ended ? "episode ended: " + lastEnd : "policy running"}</b>${push}<br>` +
+      `pegs seated <b>${done} / 9</b>` + (e && !h.ended ? ` · peg ${e.active + 1}: ${STAGES[e.stage]}` : "") + `<br>` +
+      `<span class="dim">start ${start ? start.env : ""} · episodes ${stats.episodes} · full boards ${stats.full} · pegs/episode ${(stats.pegs / Math.max(1, stats.episodes)).toFixed(1)}</span>`;
+    $("errbar").style.width = (100 * done / 9) + "%";
+    $("errbar").style.background = done === 9 ? "var(--ok)" : "var(--accent)";
+  }
+  view.render();
+});
+</script>
+</body>
+</html>

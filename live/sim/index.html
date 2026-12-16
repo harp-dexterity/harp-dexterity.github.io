@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HARP · Reposing</title>
+<style>
+  :root { --panel: rgba(16, 22, 30, 0.78); --fg: #e9edf2; --dim: #9aa7b4; --accent: #6fb3ff; --ok: #5fd08a; }
+  html, body { margin: 0; height: 100%; background: #0b1016; color: var(--fg); font: 13px/1.45 system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #view { position: fixed; inset: 0; }
+  .panel { position: fixed; background: var(--panel); backdrop-filter: blur(6px); border-radius: 10px; padding: 10px 12px; box-shadow: 0 4px 18px rgba(0,0,0,.35); }
+  #hud { left: 12px; top: 12px; max-width: min(380px, calc(100vw - 48px)); }
+  #hud h1 { font-size: 14px; margin: 0 0 4px; }
+  #hud .dim { color: var(--dim); }
+  #stats { font-variant-numeric: tabular-nums; margin-top: 6px; }
+  #controls { right: 12px; top: 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 7px; width: 250px; box-sizing: border-box; }
+  #controls button, #controls select { font: inherit; color: var(--fg); background: #233142; border: 1px solid #34465b; border-radius: 6px; padding: 5px 8px; cursor: pointer; }
+  #controls button:hover { background: #2c3e54; }
+  #controls button.on { background: #1f5a3a; border-color: #2d7d52; }
+  #controls label { display: flex; justify-content: space-between; align-items: center; gap: 6px; color: var(--dim); }
+  #controls .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; }
+  #controls select { min-width: 0; flex: 0 1 auto; max-width: 68%; text-overflow: ellipsis; }
+  #controls input[type=checkbox] { flex: none; }
+  #err { left: 12px; bottom: 12px; right: 12px; color: #ffb4a8; white-space: pre-wrap; display: none; max-height: 40vh; overflow: auto; }
+  .bar { height: 6px; background: #2a3746; border-radius: 3px; overflow: hidden; margin-top: 3px; }
+  .bar > div { height: 100%; background: var(--accent); width: 0; transition: width .1s; }
+  @media (max-width: 640px) { #controls { top: auto; bottom: 12px; width: auto; left: 12px; right: 12px; } #hud { max-width: calc(100vw - 48px); } }
+  #controls-toggle { display:none; }
+  @media (max-width: 760px) {
+    #controls-toggle { display:block; z-index:2; position:fixed; bottom:12px; right:12px; padding:9px 16px; border-radius:6px; border:1px solid #637388; background:#192635; color:white; font:inherit; }
+    #controls { top:auto; right:12px; left:12px; bottom:58px; width:auto; max-height:58vh; overflow-y:auto; }
+    #controls-toggle[aria-expanded="false"] + #controls { display:none; }
+    #hud .intro { display:none; }
+  }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three/three.module.min.js" } }</script>
+</head>
+<body>
+<div id="view"></div>
+<div id="hud" class="panel">
+  <h1>Reposing</h1>
+  <div class="dim intro">Drag the object or the hand.</div>
+  <div id="stats">loading…</div>
+  <div class="bar"><div id="errbar"></div></div>
+</div>
+<button id="controls-toggle" type="button" aria-controls="controls" aria-expanded="false">Controls</button>
+<div id="controls" class="panel">
+  <button id="reset">Reset (random)</button>
+  <div class="row"><button id="goal">New goal</button><button id="policy" class="on">Policy on</button></div>
+  <label>policy <select id="pol">
+    <option value="surface-u13800">HARP: arm paid for position, hand for pose</option>
+    <option value="sharedtask-u5400">Pose rewards: arm and hand both paid for pose</option>
+  </select></label>
+  <label>object <select id="prim"></select></label>
+  <label>physics <select id="phys">
+    <option value="nominal" selected>nominal (friction 0.75, nominal joints)</option>
+    <option value="center">training-range centers</option>
+    <option value="random">randomized per reset (as training)</option>
+  </select></label>
+  <label>object mass <select id="mass">
+    <option value="1" selected>0.2 kg (training nominal)</option>
+    <option value="0.5">0.1 kg</option>
+    <option value="0.25">0.05 kg (training min)</option>
+  </select></label>
+  <label>hand friction <select id="fric">
+    <option value="">as physics mode (0.75 nominal)</option>
+    <option value="1.0">1.0</option>
+    <option value="1.2" selected>1.2 (best match to PhysX)</option>
+  </select></label>
+  <label>observation noise (training level) <input id="noise" type="checkbox"></label>
+  <label>speed <select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+  <label>auto-reset (10 s goal timeout / object out of bounds) <input id="auto" type="checkbox" checked></label>
+  <label>contact forces on the object <input id="contacts" type="checkbox"></label>
+  <label>object and goal frames <input id="frames" type="checkbox"></label>
+  <label>collision geoms <input id="col" type="checkbox"></label>
+</div>
+<pre id="err" class="panel"></pre>
+<script type="module">
+import * as THREE from "three";
+import loadMujoco from "./vendor/mujoco/mujoco.js";
+import { createView } from "./js/render.js";
+import { loadModel, loadScenePack } from "./js/pack.js";
+
+const $ = id => document.getElementById(id);
+const controlsToggle = $("controls-toggle");
+controlsToggle.onclick = () => {
+  const expanded = controlsToggle.getAttribute("aria-expanded") === "true";
+  controlsToggle.setAttribute("aria-expanded", String(!expanded));
+  controlsToggle.textContent = expanded ? "Controls" : "Hide controls";
+};
+const showError = msg => { $("err").style.display = "block"; $("err").textContent += msg + "\n"; };
+// A failed load must say why instead of staying on "loading…".
+addEventListener("error", ev => showError(ev.message + (ev.filename ? ` (${ev.filename.split("/").pop()}:${ev.lineno})` : "")));
+addEventListener("unhandledrejection", ev => showError(String(ev.reason?.stack ?? ev.reason)));
+
+// Physics runs in the worker; start it first so its downloads overlap the page's. Its messages wait for the handler.
+// ?policy=<name> picks the policy the demo starts with.
+const startPolicy = new URLSearchParams(location.search).get("policy") ?? "surface-u13800";
+$("pol").value = startPolicy;
+if ($("pol").value !== startPolicy) throw new Error("unknown policy: " + startPolicy);
+const worker = new Worker("./worker.mjs?policy=" + startPolicy, { type: "module" });
+const early = [];
+worker.onmessage = ev => early.push(ev);
+// The page loads the same model only to build the drawing.
+const [mj, pack] = await Promise.all([loadMujoco(), loadScenePack("assets/scene.pack.gz")]);
+const model = loadModel(mj, pack);
+const view = createView($("view"), model, mj);
+// ?view=hand: close-up of the Sharpa hand (camera presets for screenshots).
+if (new URLSearchParams(location.search).get("view") === "hand") {
+  view.camera.position.set(1.02, -0.33, 0.62);
+  view.controls.target.set(0.8, -0.02, 0.6);
+}
+const geomId = name => mj.mj_name2id(model, mj.mjtObj.mjOBJ_GEOM.value, name);
+let shownPrimitive = -1;
+function showPrimitive(k) {   // only the active catalogue primitive's object and goal geoms are drawn
+  if (k === shownPrimitive) return;
+  for (let i = 0; i < primitives.length; i++) for (const name of [`object_${i}`, `goal_${i}`]) view.geomMesh(geomId(name)).visible = i === k;
+  shownPrimitive = k;
+}
+
+let primitives = [], frame = null;
+let inView = true;
+const updateActivity = () => worker.postMessage({ type: "activity", active: inView && !document.hidden });
+if (window.self !== window.top) {
+  // The implicit root also clips this target against the containing article viewport.
+  new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    updateActivity();
+  }).observe($("view"));
+  document.addEventListener("visibilitychange", updateActivity);
+}
+worker.onmessage = ({ data: msg }) => {
+  if (msg.type === "ready") {
+    updateActivity();
+    primitives = msg.info.primitives;
+    const cm = v => (100 * v).toFixed(1);
+    const label = p => p.type === "cuboid" ? `${cm(2 * p.sdf[0])}×${cm(2 * p.sdf[1])}×${cm(2 * p.sdf[2])} cm`
+      : p.type === "sphere" ? `r ${cm(p.sdf[0])} cm` : `r ${cm(p.sdf[0])} h ${cm(2 * p.sdf[1])} cm`;
+    const kinds = ["cuboid", "capsule", "cylinder", "sphere", "cone"];
+    $("prim").innerHTML = '<option value="">random (all 57)</option>' +
+      kinds.map(k => `<option value="kind:${k}">random ${k}</option>`).join("") +
+      kinds.map(k => `<optgroup label="${k}s">` + primitives.filter(p => p.type === k).map(p =>
+        `<option value="${p.index}">#${p.index} ${k} ${label(p)}</option>`).join("") + "</optgroup>").join("");
+    send({ type: "autoreset", on: $("auto").checked });
+    sendPhysics();
+    if (msg.info.missing.length) showError("Running without: " + msg.info.missing.join("; ") + " — the robot holds its pose.");
+  } else if (msg.type === "frame") frame = msg;
+  else if (msg.type === "error") showError(msg.message);
+};
+worker.onerror = e => showError("worker: " + e.message);
+for (const ev of early) worker.onmessage(ev);
+
+const send = m => worker.postMessage(m);
+$("reset").onclick = () => {
+  const v = $("prim").value, seed = Math.floor(Math.random() * 1e9);
+  send(v.startsWith("kind:") ? { type: "reset", kind: v.slice(5), primitive: undefined, seed }
+    : { type: "reset", kind: undefined, primitive: v === "" ? undefined : +v, seed });
+};
+$("prim").onchange = () => $("reset").click();
+$("pol").onchange = ev => { palmTurn.done = []; send({ type: "load-policy", name: ev.target.value }); };
+$("goal").onclick = () => send({ type: "goal" });
+$("policy").onclick = ev => { const on = ev.target.classList.toggle("on"); ev.target.textContent = on ? "Policy on" : "Policy off"; send({ type: "policy", on }); };
+$("speed").onchange = ev => send({ type: "speed", value: +ev.target.value });
+$("auto").onchange = ev => send({ type: "autoreset", on: ev.target.checked });
+$("col").onchange = ev => view.showCollision(ev.target.checked);
+const sendPhysics = () => {
+  const overrides = {};
+  if ($("mass").value !== "1") overrides.mass = +$("mass").value;
+  if ($("fric").value) overrides.handFriction = +$("fric").value;
+  send({ type: "physics", mode: $("phys").value, noise: $("noise").checked, overrides });
+};
+for (const id of ["phys", "noise", "mass", "fric"]) $(id).onchange = sendPhysics;
+$("contacts").onchange = ev => send({ type: "contacts", on: ev.target.checked });
+
+// Solid arrow along +Y from the origin, drawn on top of everything: shaft cylinder + cone head.
+const shaftGeom = new THREE.CylinderGeometry(1, 1, 1, 10).translate(0, 0.5, 0), headGeom = new THREE.ConeGeometry(1, 1, 14).translate(0, 0.5, 0);
+function makeArrow(color, radius) {
+  const mat = new THREE.MeshBasicMaterial({ color, depthTest: false, transparent: true });
+  const g = new THREE.Group(), shaft = new THREE.Mesh(shaftGeom, mat), head = new THREE.Mesh(headGeom, mat);
+  shaft.renderOrder = head.renderOrder = 11;
+  g.add(shaft, head);
+  g.setLength = len => {
+    const h = Math.min(6 * radius, 0.5 * len);
+    shaft.scale.set(radius, len - h, radius);
+    head.scale.set(2.2 * radius, h, 2.2 * radius); head.position.y = len - h;
+  };
+  g.setColor = c => mat.color.set(c);
+  g.setLength(0.1);
+  return g;
+}
+const UP = new THREE.Vector3(0, 1, 0);
+
+// Contact-force arrows: the force on the object at each contact (orange: from the hand, blue: from the table).
+const arrows = [], ARROW_M_PER_N = 0.012, ARROW_MAX_M = 0.3;
+function drawContacts(c) {
+  const n = c ? c.length / 7 : 0;
+  while (arrows.length < n) { const a = makeArrow(0xff8a3d, 0.0035); view.scene.add(a); arrows.push(a); }
+  const dir = new THREE.Vector3();
+  arrows.forEach((a, i) => {
+    a.visible = i < n;
+    if (!a.visible) return;
+    dir.set(c[7 * i + 3], c[7 * i + 4], c[7 * i + 5]);
+    const f = dir.length();
+    if (f < 1e-3) { a.visible = false; return; }
+    a.position.set(c[7 * i], c[7 * i + 1], c[7 * i + 2]);
+    a.quaternion.setFromUnitVectors(UP, dir.divideScalar(f));
+    a.setLength(Math.min(ARROW_MAX_M, Math.max(0.04, f * ARROW_M_PER_N)));
+    a.setColor(c[7 * i + 6] === 1 ? 0xff8a3d : 0x4da3ff);
+  });
+}
+
+// Object and goal frames: x red, y green, z blue (the goal's axes are paler).
+function makeFrame(colors) {
+  const g = new THREE.Group();
+  colors.forEach((c, k) => {
+    const a = makeArrow(c, 0.0025); a.setLength(0.07);
+    if (k === 0) a.rotation.z = -Math.PI / 2; else if (k === 2) a.rotation.x = Math.PI / 2;
+    g.add(a);
+  });
+  g.visible = false; view.scene.add(g);
+  return g;
+}
+const objectBody = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY.value, "object");
+const frames = [[objectBody, makeFrame([0xff3b30, 0x34c759, 0x0a84ff])], [mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY.value, "goal"), makeFrame([0xff9a94, 0x9be8ad, 0x8cc4ff])]];
+function drawFrames(f) {
+  for (const [b, g] of frames) {
+    g.visible = $("frames").checked;
+    g.position.set(f.bxpos[3 * b], f.bxpos[3 * b + 1], f.bxpos[3 * b + 2]);
+    g.quaternion.set(f.bxquat[4 * b + 1], f.bxquat[4 * b + 2], f.bxquat[4 * b + 3], f.bxquat[4 * b]);
+  }
+}
+
+// Drag: grab the cube or any robot link; the worker applies a spring force (and its torque) at the grab point.
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), plane = new THREE.Plane(), hit = new THREE.Vector3();
+const goalBody = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY.value, "goal");
+let dragging = false;
+const band = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+  new THREE.LineBasicMaterial({ color: 0xffd34d, depthTest: false }));
+const knob = new THREE.Mesh(new THREE.SphereGeometry(0.008, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd34d, depthTest: false }));
+band.renderOrder = knob.renderOrder = 10;
+band.visible = knob.visible = false;
+view.scene.add(band, knob);
+function pointer(ev) { const r = view.renderer.domElement.getBoundingClientRect(); ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1); ray.setFromCamera(ndc, view.camera); }
+function bodyOf(obj) {
+  for (let o = obj; o; o = o.parent) {
+    if (o.userData.body !== undefined) return o.userData.body;
+    if (o.userData.geom !== undefined) return model.geom_bodyid[o.userData.geom];
+  }
+  return 0;
+}
+view.renderer.domElement.addEventListener("pointerdown", ev => {
+  if (!frame) return;
+  pointer(ev);
+  const hits = ray.intersectObjects(view.scene.children, true).filter(h => h.object.visible && h.object !== band && h.object !== knob);
+  const h = hits.find(h => { const b = bodyOf(h.object); return b > 0 && b !== goalBody; });
+  if (!h || hits[0] !== h) return;   // first hit is the table/floor: orbit instead
+  const body = bodyOf(h.object), b = body;
+  const q = new THREE.Quaternion(frame.bxquat[4 * b + 1], frame.bxquat[4 * b + 2], frame.bxquat[4 * b + 3], frame.bxquat[4 * b]);
+  const local = h.point.clone().sub(new THREE.Vector3(frame.bxpos[3 * b], frame.bxpos[3 * b + 1], frame.bxpos[3 * b + 2])).applyQuaternion(q.invert());
+  dragging = true;
+  view.controls.enabled = false;
+  plane.setFromNormalAndCoplanarPoint(view.camera.getWorldDirection(new THREE.Vector3()).negate(), h.point);
+  send({ type: "drag", body, local: local.toArray(), target: h.point.toArray() });
+});
+addEventListener("pointermove", ev => { if (!dragging) return; pointer(ev); if (ray.ray.intersectPlane(plane, hit)) send({ type: "drag", target: hit.toArray() }); });
+addEventListener("pointerup", () => { if (!dragging) return; dragging = false; view.controls.enabled = true; send({ type: "drag", stop: true }); });
+
+// How far the palm has turned since the current goal was issued: the pose-reward policy turns the object with its
+// wrist and arm, HARP with its fingers.
+const palmBody = mj.mj_name2id(model, mj.mjtObj.mjOBJ_BODY.value, "right_hand_C_MC");
+const palmNow = new THREE.Quaternion(), palmStart = new THREE.Quaternion();
+const palmTurn = { goals: -1, t: 0, deg: 0, done: [] };
+function trackPalm(f) {
+  palmNow.set(f.bxquat[4 * palmBody + 1], f.bxquat[4 * palmBody + 2], f.bxquat[4 * palmBody + 3], f.bxquat[4 * palmBody]);
+  const h = f.hud;
+  if (h.goals !== palmTurn.goals || h.t < palmTurn.t) {
+    if (h.goals === palmTurn.goals + 1 && h.t >= palmTurn.t) palmTurn.done.push(palmTurn.deg);   // a goal was reached
+    palmStart.copy(palmNow);
+    palmTurn.goals = h.goals;
+  }
+  palmTurn.t = h.t;
+  palmTurn.deg = THREE.MathUtils.radToDeg(palmStart.angleTo(palmNow));
+}
+const visuals = await view.loadRobot("../").catch(e => { showError("robot meshes: " + e.message); return null; });
+view.renderer.setAnimationLoop(() => {
+  if (!inView || document.hidden) return;
+  if (frame) {
+    const h = frame.hud;
+    showPrimitive(h.primitive);
+    view.update(frame.xpos, frame.xmat, frame.bxpos, frame.bxquat);
+    band.visible = knob.visible = !!frame.drag;
+    if (frame.drag) {
+      band.geometry.setFromPoints([new THREE.Vector3(...frame.drag.point), new THREE.Vector3(...frame.drag.target)]);
+      knob.position.fromArray(frame.drag.point);
+    }
+    drawContacts(frame.contacts);
+    drawFrames(frame);
+    trackPalm(frame);
+    const state = h.settling ? "settling" : h.dropped ? (h.autoReset ? "object dropped — reset" : "object out of bounds") : h.policy ? "policy running" : "policy off (holding)";
+    const push = frame.drag && frame.drag.force ? ` · push ${Math.hypot(...frame.drag.force).toFixed(0)} N` : "";
+    $("stats").innerHTML = `t ${h.t.toFixed(1)} s · <b>${state}</b>${push}<br>${h.policyName ?? ""}<br>goals reached <b>${h.goals}</b> · object #${h.primitive} (${h.type})<br>` +
+      `max keypoint error ${(100 * h.err).toFixed(1)} cm (gate 3.0 cm × 10 steps, hold ${h.hold})<br>` +
+      `time on this goal ${h.goalTime.toFixed(1)} / 10 s<br>` +
+      `palm turned on this goal <b>${palmTurn.deg.toFixed(0)}°</b>` + (palmTurn.done.length ? ` · mean over ${palmTurn.done.length} reached goals <b>${(palmTurn.done.reduce((a, b) => a + b, 0) / palmTurn.done.length).toFixed(0)}°</b>` : "") + `<br>` +
+      (frame.contactObs ? `contact obs (N): ${Object.entries(frame.contactObs).map(([k, v]) => `${k} ${v.toFixed(0)}`).join(" · ")}<br>` : "") +
+      `<span class="dim">episodes ${h.stats.episodes} · goals/episode ${(h.stats.goals / Math.max(1, h.stats.episodes)).toFixed(1)} · best ${h.stats.best}` +
+      `${h.lastEnd ? (h.autoReset ? " · last end: " : " · last event: ") + h.lastEnd : ""}</span>`;
+    $("errbar").style.width = Math.max(0, Math.min(100, 100 * (1 - h.err / 0.15))) + "%";
+    $("errbar").style.background = h.err < 0.03 ? "var(--ok)" : "var(--accent)";
+  }
+  view.render();
+});
+</script>
+</body>
+</html>

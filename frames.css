@@ -1,0 +1,48 @@
+/* An absolutely positioned grid item uses the same image box as its video,
+   including the library's height cap, without contributing intrinsic size. */
+#method .pair>div,.film {position:relative}
+.coordinate-frames {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:contain;
+  pointer-events:none; user-select:none;
+}
+#method .coordinate-frames,.film .coordinate-frames {grid-area:2/1/3/2; align-self:start}
+#method .coordinate-frames {border-radius:10px}
+#carry .labels {display:flex; flex-wrap:wrap; gap:0 16px}
+#carry .labels b {margin-right:auto}
+.frame-controls {
+  display:inline-flex; gap:4px; align-items:center; white-space:nowrap;
+  color:var(--soft); font:540 12px/1.4 Inter,sans-serif;
+}
+.frame-controls button,.work-replay .frame-controls button {
+  position:relative; display:inline-flex; align-items:center; justify-content:center;
+  gap:6px; padding-inline:9px; min-height:40px; isolation:isolate; white-space:nowrap;
+}
+.frame-controls button::before {
+  content:""; width:13px; border-top:2px solid currentColor;
+}
+.frame-controls [data-frame=goal]::before {border-top-style:dashed}
+.frame-controls button::after {
+  content:""; position:absolute; z-index:-1; inset:6px 0;
+  border-radius:7px; border:1px solid color-mix(in srgb,currentColor 24%,transparent);
+}
+.frame-controls button:is(:hover,[aria-pressed=true]) {color:var(--accent); text-decoration:none}
+.frame-controls button[aria-pressed=true]::after {
+  border-color:currentColor; background:color-mix(in srgb,currentColor 10%,transparent);
+}
+.film-links .frame-controls {order:2; padding:0}
+.work-replay .wk-toolbar {flex-wrap:wrap; row-gap:0}
+@media(min-width:761px) and (max-width:980px) {
+  #method .work-mode:has(span[hidden]) {max-width:240px; justify-content:space-between}
+  #method .timeline {align-self:center}
+}
+@media(max-width:760px) {
+  .frame-controls button,.work-replay .frame-controls button {min-height:44px}
+  #method .work-mode {column-gap:10px}
+  #carry .labels {column-gap:8px}
+}
+@media(max-width:450px) {
+  #method .work-mode .frame-controls,#carry .labels .frame-controls {
+    flex-basis:100%; justify-content:center; order:2;
+  }
+  .film-links .frame-controls {order:0; padding:0}
+}

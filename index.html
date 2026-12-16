@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Kinematic redundancy lets an arm–hand policy reorient objects with a nearly fixed grasp. HARP assigns credit to arm and hand actions during pretraining and downstream learning.">
+  <title>HARP: Heterogeneous Advantage Routed Pretraining for Emergent Dexterity</title>
+  <meta name="theme-color" content="#fcf9f5">
+  <link rel="preload" href="media/HarpEmoji.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/Inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/SourceSerif.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=contents12&amp;students=4&amp;studio=3&amp;tasks=4&amp;title=4&amp;benefits=2&amp;dex=6">
+  <link rel="stylesheet" href="inline-work.css?v=inset3&amp;socket=1&amp;spin=2&amp;tasks=3">
+  <link rel="stylesheet" href="overview.css?v=fig2">
+  <link rel="stylesheet" href="work.css?v=matched1">
+  <link rel="stylesheet" href="frames.css?v=axes1">
+  <link rel="stylesheet" href="orbit.css?v=9">
+  <link rel="stylesheet" href="films.css?v=8">
+  <link rel="stylesheet" href="benefits.css?v=2">
+  <script type="importmap">{"imports":{
+    "./rig.mjs":"./rig.mjs?v=pack1",
+    "./media/films/index.mjs":"./media/films/index.mjs?v=h689-episodes",
+    "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
+  }}</script>
+  <script type="module" src="contents.mjs?v=contents6"></script>
+  <script type="module" src="films.mjs?v=12"></script>
+  <script type="module" src="benefits.mjs?v=2"></script>
+  <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
+  <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
+  <script type="module" src="overview.mjs?v=fig2play2"></script>
+  <script type="module" src="work.mjs?v=matched1&amp;copy=1&amp;frames=1"></script>
+</head>
+<body id="top">
+<div class="site-bar">
+  <div class="mast wide">
+    <a class="mark" href="#top" aria-label="HARP home">
+      <span class="harp" aria-hidden="true">🪉</span>
+      <span>HARP</span>
+    </a>
+    <nav class="mast-menu contents" aria-label="Page contents">
+      <button type="button" aria-controls="chapters">Contents</button>
+      <span aria-hidden="true">Contents</span>
+      <ol id="chapters">
+        <li><a href="#films">HARP Capabilities</a>
+          <ul><li><a href="#live">Interactive demos</a></li></ul>
+        </li>
+        <li><a href="#method">Arm Shortcut Problem</a>
+          <ul><li><a href="#benefits">Key benefits</a></li></ul>
+        </li>
+        <li><a href="#pretraining">Pre<span class="tight-hyphen">-</span>training</a>
+          <ul>
+            <li><a href="#routing">Heterogeneous Advantage Routed Pretraining</a></li>
+            <li><a href="#reposing">Reposing evaluations</a></li>
+            <li><a href="#work">ADEPT vs. HARP</a></li>
+          </ul>
+        </li>
+        <li><a href="#assembly">Downstream Learning</a>
+          <ul>
+            <li><a href="#threading">Arm<span class="tight-hyphen">-</span>driven vs. hand<span class="tight-hyphen">-</span>driven behavior</a></li>
+            <li><a href="#downstream">Simulated tasks</a></li>
+            <li><a href="#skills">Skills in close<span class="tight-hyphen">-</span>up</a></li>
+            <li><a href="#replay">Visuo<span class="tight-hyphen">-</span>tactile student policies</a></li>
+          </ul>
+        </li>
+        <li><a href="#hardware">Sim2Real</a>
+          <ul>
+            <li><a href="#transfer">Zero<span class="tight-hyphen">-</span>shot transfer</a></li>
+            <li><a href="#trials">Hardware trials</a></li>
+          </ul>
+        </li>
+        <li><a href="#gallery">Simulation replays</a></li>
+      </ol>
+    </nav>
+    <nav class="mast-menu previous-work" aria-label="More research">
+      <button type="button" aria-controls="previous-projects">More research</button>
+      <ul id="previous-projects">
+        <li><a href="https://adept-dexterity.github.io/" target="_blank" rel="noopener">
+          <strong>ADEPT ↗</strong> Accelerating Dexterity
+        </a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+<header class="wide">
+  <h1><span><span class="harp" aria-hidden="true">🪉</span>HARP:</span> Heterogeneous Advantage Routed Pretraining for Emergent Dexterity</h1>
+  <div class="authors">
+    <p>
+      <span><a href="https://jayjunlee.github.io/" target="_blank" rel="noopener">Jayjun Lee</a>,</span>
+      <span><a href="https://patrickyin.me/" target="_blank" rel="noopener">Patrick Yin</a>,</span>
+      <span><a href="https://nblauch.github.io/" target="_blank" rel="noopener">Nicholas Blauch</a>,</span>
+      <span><a href="https://scholar.google.com/citations?user=0dQzZH8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Asif Rana</a>,</span>
+      <span><a href="https://www.jessicayin.com/" target="_blank" rel="noopener">Jessica Yin</a>,</span>
+      <span><a href="https://scholar.google.com/citations?user=CczTpzgAAAAJ&amp;hl=en" target="_blank" rel="noopener">Sam Mady</a>,</span>
+    </p>
+    <p>
+      <span><a href="https://mohakbhardwaj.github.io/" target="_blank" rel="noopener">Mohak Bhardwaj</a>,</span>
+      <span><a href="https://robotics.umich.edu/people/faculty/nima-fazeli/" target="_blank" rel="noopener">Nima Fazeli</a>,</span>
+      <span><a href="https://scholar.google.com/citations?user=TCYAoF8AAAAJ&amp;hl=en" target="_blank" rel="noopener">Karl Van Wyk</a>,</span>
+      <span><a href="https://scholar.google.com/citations?user=4bl7qAgAAAAJ" target="_blank" rel="noopener">Nathan Ratliff</a>,</span>
+      <span><a href="https://scholar.google.com/citations?user=sCTJI-0AAAAJ" target="_blank" rel="noopener">Ankur Handa</a></span>
+    </p>
+  </div>
+  <a class="affiliation" href="https://research.nvidia.com/labs/dex-robotics/" target="_blank" rel="noopener" aria-label="NVIDIA Dex lab">
+    <img src="media/nvidia-logo.svg" width="2560" height="1440" alt="NVIDIA">
+  </a>
+  <p class="opening" id="tldr"><strong>TL;DR:</strong> High-DoF arm–hand robots trained with RL can exploit arm motion instead of developing hand dexterity.
+    HARP is a general RL framework that teaches reusable motor skills by assigning complementary objectives to different groups of joints.
+    HARP improves hand dexterity without limiting arm speed and makes manipulation <a href="#benefits">more energy efficient</a>.</p>
+</header>
+<main>
+  <section class="wrap" id="films" aria-labelledby="films-title">
+    <h2 id="films-title">HARP Capabilities</h2>
+    <div class="film-tabs" role="tablist" aria-label="Simulation tasks">
+      <a role="tab" id="film-assembly" aria-controls="featured" aria-selected="true" data-run="a280" href="media/films/a280.mp4">Table Assembly</a>
+      <a role="tab" id="film-pegs" aria-controls="featured" aria-selected="false" data-run="pegs" href="media/films/pegs.mp4">FMB Insertion</a>
+      <a role="tab" id="film-nut" aria-controls="featured" aria-selected="false" data-run="nut" href="media/films/nut.mp4">Nut Screwing</a>
+      <a role="tab" id="film-lateral" aria-controls="featured" aria-selected="false" data-run="lateral" href="media/films/lateral.mp4">Lateral Insertion</a>
+      <a role="tab" id="film-hammer" aria-controls="featured" aria-selected="false" data-run="hammer" href="media/films/hammer.mp4">Hammer Insertion</a>
+    </div>
+    <div id="featured" role="tabpanel" aria-labelledby="film-assembly">
+      <figure aria-label="Featured simulation">
+        <video muted playsinline preload="none" tabindex="0" width="3840" height="2160"
+               poster="media/films/a280.webp" aria-label="Play or pause: Table Assembly"></video>
+        <div data-parts role="group" aria-label="Choose a part"></div>
+        <div id="twin" hidden>
+          <div role="group" aria-label="Recorded 3D paths">
+            <b>3D replay</b>
+            <button type="button" aria-pressed="true">Palm</button>
+            <button type="button" aria-pressed="false">Fingertips</button>
+          </div>
+          <canvas width="560" height="340" tabindex="0" role="img" aria-label="Recorded robot motion. Drag or use arrow keys to rotate. Home resets the view."></canvas>
+        </div>
+        <figcaption>
+          <span data-description role="status"></span>
+          <button type="button" aria-controls="twin" aria-expanded="false" hidden>3D replay</button>
+          <a href="#skills">Skills in close-up ↓</a>
+          <a data-original href="media/films/a280.mp4" target="_blank" rel="noopener">Open 4K ↗</a>
+        </figcaption>
+      </figure>
+      <div id="film-episodes" role="group" aria-label="Choose an episode" hidden></div>
+    </div>
+    <section id="live" aria-labelledby="live-title">
+      <h3 id="live-title">Interactive demos</h3>
+      <div class="demo-list">
+        <a href="live/sim/duel.html">
+          <span><img loading="lazy" src="live/media/demos/duel.webp" alt=""></span>
+          <b>Side by side</b>Compare how far each palm turns
+        </a>
+        <a href="live/sim/speed.html">
+          <span><img loading="lazy" src="live/media/demos/speed.webp" alt=""></span>
+          <b>Arm speed</b>Slow only the arm
+        </a>
+        <a href="live/sim/index.html">
+          <span><img loading="lazy" src="live/media/demos/index.webp" alt=""></span>
+          <b>HARP reposing</b>Drag the object or change the goal
+        </a>
+        <a href="live/sim/index.html?policy=sharedtask-u5400">
+          <span><img loading="lazy" src="live/media/demos/index_sharedtask-u5400.webp" alt=""></span>
+          <b>Pose rewards</b>Try the control policy
+        </a>
+        <a href="live/sim/fmb9.html">
+          <span><img loading="lazy" src="live/media/demos/fmb9.webp" alt=""></span>
+          <b>Nine-peg insertion</b>Push a peg or shift the board
+        </a>
+        <a href="live/sim/furn4.html">
+          <span><img loading="lazy" src="live/media/demos/furn4.webp" alt=""></span>
+          <b>Four legs + flip</b>Move a leg during assembly
+        </a>
+      </div>
+      <div id="demo-player" role="region" aria-label="Interactive demo" tabindex="-1" hidden>
+        <div class="demo-tools">
+          <b role="status"></b>
+          <a target="_blank" rel="noopener">Open in new tab ↗</a>
+          <button type="button">Close demo ×</button>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section class="wrap" id="method" aria-labelledby="method-title">
+    <h2 id="method-title">Arm Shortcut Problem</h2>
+    <p class="opening">RL training arm-hand robots from scratch has the so-called the "<em>arm shortcut</em>" problem where the policy learns to exploit the kinematic redundancy of the arm to repose with its arm rather than acquiring hand dexterity.
+      HARP assigns <strong>complementary roles</strong> to different groups of robot joints during pre-training and post-training.</p>
+    <figure class="comparison contrast" aria-label="Plate comparison">
+      <div class="pair">
+        <div>
+          <div class="caption-line"><b>Arm-driven rotation</b><span>HARP (pose rewards)</span></div>
+          <video controls muted playsinline width="1920" height="1080" poster="media/inline-work/plate-shared-wide.jpg" data-clip="media/inline-work/plate-shared-wide.mp4" data-original="media/pose.mp4" aria-label="Arm-driven rotation"></video>
+        </div>
+        <div>
+          <div class="caption-line"><b>Hand-driven rotation</b><span>HARP</span></div>
+          <video controls muted playsinline width="1920" height="1080" poster="media/inline-work/plate-harp-wide.jpg" data-clip="media/inline-work/plate-harp-wide.mp4" data-original="media/split.mp4" aria-label="Hand-driven rotation"></video>
+        </div>
+      </div>
+      <figcaption>Simulated reposing · Four successive 90° turns.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="benefits" aria-labelledby="benefits-title">
+    <h3 id="benefits-title">Key benefits of HARP</h3>
+    <p>In simulation, we compared HARP with a variant that rewards both the arm and the hand for matching the object’s pose (“pose rewards”).</p>
+    <div class="benefit-grid">
+      <div>
+        <h4>In-hand dexterity</h4>
+        <p><strong>98%</strong> vs. 37%</p>
+        <p>Share of progress on in-place turns that came from rotating the object within the grasp.</p>
+      </div>
+      <div>
+        <h4>Mechanical work</h4>
+        <p><strong>32.6%</strong> less</p>
+        <p>Arm and hand work per target reached in 20-pose sequences, including failed attempts.</p>
+      </div>
+      <div>
+        <h4>Sequence completion</h4>
+        <p><strong>66.7%</strong> vs. 49.1%</p>
+        <p>Share of trials in which the robot reached all 20 target poses in order.</p>
+      </div>
+    </div>
+    <figure id="tradeoff" hidden>
+      <h4>What if we just penalize arm work?</h4>
+      <p>With a stronger penalty, the hand works harder and fewer trials finish. HARP nearly halves arm work compared with pose rewards while keeping hand work about the same.</p>
+      <div class="plots">
+        <div>
+          <b>20-pose sequences completed ↑</b>
+          <div class="scatter" role="img">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <polyline fill="none" stroke="currentColor" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>
+            </svg>
+          </div>
+          <div class="x-title">Mechanical work per reached target (J)</div>
+        </div>
+        <div>
+          <div class="measure" role="group" aria-label="Compare the four policies">
+            <button type="button" aria-controls="breakdown" aria-pressed="true">Work per target</button>
+            <button type="button" aria-controls="breakdown" aria-pressed="false">Hand share</button>
+          </div>
+          <div id="breakdown" aria-live="polite" aria-atomic="true"></div>
+        </div>
+      </div>
+      <figcaption>The dashed line follows increasing arm-work penalties (0, 0.05, 0.5). Work includes all attempts from reset; totals are rounded separately. Hand share comes from five-pose trials with in-place turns.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap" id="pretraining" aria-labelledby="pretraining-title">
+    <h2 id="pretraining-title">Pre-training</h2>
+    <div id="overview">
+      <div class="section-head" id="overview-title">
+        <h3 id="routing">Heterogeneous Advantage Routed Pretraining</h3>
+        <p>One policy learns to reposition and rotate 57 objects. HARP gives the arm credit for matching the target position and the hand credit for matching both position and orientation.</p>
+      </div>
+      <figure>
+        <a class="paper-art" href="media/paper/framework_objectives.svg" target="_blank" rel="noopener">
+          <img src="media/paper/framework_objectives.svg" width="2148" height="786" alt="A critic estimates separate arm and hand values. HARP routes each advantage to its own joints. Panel b compares scalar PPO, all-ones routing, HARP and pose rewards. Panel c extends routing to four motor groups on Galbot. Open the full-size figure.">
+        </a>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap showcase" id="reposing" aria-labelledby="reposing-title">
+    <div class="showcase-title">
+      <h3 id="reposing-title">Reposing evaluations</h3>
+      <a href="#watch/newton-sphere-80-1">More replays →</a>
+    </div>
+    <div class="tasks" role="tablist" aria-label="Reposing evaluation">
+      <a role="tab" id="reposing-clutter" aria-controls="reposing-film" aria-selected="true" href="#watch/obstacles-cone-216"
+         data-caption="The hand lifts a cone from a pedestal among six blocks and reaches 10 target poses."><img src="media/reposing-3d/obstacles-cone-216.webp" width="1280" height="720" alt="">Clutter</a>
+      <a role="tab" id="reposing-locked" aria-controls="reposing-film" aria-selected="false" tabindex="-1" href="#watch/plate-locked"
+         data-caption="The arm locks after the first target. The fingers turn the plate through four more poses."><img src="media/reposing-3d/plate-locked.webp" width="1280" height="720" alt="">Locked arm</a>
+      <a role="tab" id="reposing-fast" aria-controls="reposing-film" aria-selected="false" tabindex="-1" href="#watch/newton-capsule-32-1"
+         data-caption="The hand moves a capsule through 10 target poses in under eight seconds."><img src="media/reposing-3d/newton-capsule-32-1.webp" width="1280" height="720" alt="">Fast turns</a>
+      <a role="tab" id="reposing-swing" aria-controls="carry" aria-selected="false" tabindex="-1" href="#carry"><img src="media/reposing-3d/carry.webp?v=table1" width="1280" height="720" alt="">Left–right swing</a>
+      <a role="tab" id="reposing-fifty" aria-controls="reposing-film" aria-selected="false" tabindex="-1" href="#watch/fifty-cuboid-70"
+         data-caption="The hand carries and turns a narrow block through 50 consecutive targets in 54 seconds."><img src="media/reposing-3d/fifty-cuboid-70.webp" width="1280" height="720" alt="">50 targets</a>
+    </div>
+    <div id="reposing-film" role="tabpanel" aria-labelledby="reposing-clutter" hidden>
+      <figure aria-label="Reposing evaluation replay">
+        <div class="camera-options"></div>
+        <div class="pair">
+          <video muted playsinline preload="none" aria-label="Reposing workspace"></video>
+        </div>
+        <figcaption><span aria-live="polite"></span></figcaption>
+      </figure>
+    </div>
+    <div id="carry" role="tabpanel" aria-labelledby="reposing-swing" hidden>
+      <figure aria-label="Carry and turn replay">
+        <div class="labels"><b>Workspace</b><b>Palm view</b></div>
+        <div class="stage">
+          <canvas tabindex="0" aria-label="3D replay. Drag either view to orbit or use arrow keys. Press Home to reset."></canvas>
+          <div role="status"><span>Loading the recorded motion…</span><a href="?v=studio2&amp;fixed#carry">Use fixed views</a></div>
+        </div>
+        <div class="legend"><span>Drag to orbit · <button id="reset-view">Reset views</button></span><span id="angle"></span></div>
+        <figcaption>The arm carries the capsule 64&nbsp;cm from side to side. Watch the stripe as the fingers turn it at each end.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="wrap" id="work" aria-label="Matched reposing trials">
+    <details class="wk-open">
+      <summary>Compare ADEPT and HARP <span>Mechanical work and timing · 32 matched starts</span></summary>
+      <div data-work-replay></div>
+    </details>
+  </section>
+
+  <section class="wrap chapter" id="assembly" aria-labelledby="assembly-title">
+    <div class="section-head">
+      <h2 id="assembly-title">Downstream Learning</h2>
+      <h3 id="threading">Arm-driven vs. hand-driven behavior</h3>
+      <p>Watch what turns as the robot screws in a table leg. The pose-reward variant credits both the arm and the hand for rotation.
+        HARP routes the position advantage to the arm and the full-pose advantage to the hand.</p>
+    </div>
+    <figure class="comparison contrast" aria-label="Arm-driven vs. hand-driven behavior">
+      <div class="pair">
+        <div>
+          <div class="caption-line"><b>The arm swings the tabletop</b><span>Pose rewards for both</span></div>
+          <video controls muted playsinline width="1920" height="1080" poster="media/inline-work/leg-shared-wide.jpg" data-clip="media/inline-work/leg-shared-wide.mp4" data-original="media/leg-wide-shared.mp4" aria-label="Tabletop turning around the leg"></video>
+        </div>
+        <div>
+          <div class="caption-line"><b>The fingers turn the leg</b><span>HARP</span></div>
+          <video controls muted playsinline width="1920" height="1080" poster="media/inline-work/leg-harp-wide.jpg" data-clip="media/inline-work/leg-harp-wide.mp4" data-original="media/leg-wide-harp.mp4" aria-label="Leg turning in a nearly stationary tabletop"></video>
+        </div>
+      </div>
+      <figcaption>Simulation · 60 fps · 3.18&nbsp;s and 5.12&nbsp;s. The shorter film holds its final frame.</figcaption>
+    </figure>
+    <p class="finding">Median peak tabletop displacement: <strong>1.2&nbsp;cm</strong> with HARP vs. <strong>39.1&nbsp;cm</strong> with pose rewards for both groups.</p>
+    <details>
+      <summary>128 unpaired attempts per policy · Work, time and success</summary>
+      <p>HARP vs. pose rewards for both groups: 127/128 vs. 128/128 successes, 44.5 vs. 65.1 J per attempt (mean), 4.95 vs. 3.00 s per success (median). Pretraining, training budgets, motion costs and stopping rules also differed.</p>
+    </details>
+    <div class="showcase" id="downstream">
+      <h3>Downstream tasks in simulation</h3>
+      <div class="tasks" role="tablist" aria-label="Downstream task">
+        <a role="tab" id="teacher-pegs" aria-controls="teacher-film" aria-selected="true" href="#watch/pegs-motion-01"><img src="media/longhorizon-3d/pegs-motion-01.webp" width="1280" height="720" alt="">Nine FMB pegs</a>
+        <a role="tab" id="teacher-assembly" aria-controls="teacher-film" aria-selected="false" tabindex="-1" href="#watch/assembly-motion-01"><img src="media/longhorizon-3d/assembly-motion-01.webp?v=2" width="1280" height="720" alt="">Four legs + flip</a>
+        <a role="tab" id="teacher-lateral" aria-controls="teacher-film" aria-selected="false" tabindex="-1" href="#watch/lateral-motion-01"><img src="media/longhorizon-3d/lateral-motion-01.webp" width="1280" height="720" alt="">Lateral insertion</a>
+        <a role="tab" id="teacher-nut" aria-controls="teacher-film" aria-selected="false" tabindex="-1" href="#watch/nut-motion-01"><img src="media/longhorizon-3d/nut-motion-01.webp?v=2" width="1280" height="720" alt="">Nut screwing</a>
+        <a role="tab" id="downstream-hammer" aria-controls="teacher-film" aria-selected="false" tabindex="-1" href="#film-hammer"
+           data-caption="Student policies · The hand reverses the handle in the first trial and rolls the hammer over in the second. The last two trials show a direct placement and an angled tray."><img src="media/longhorizon-3d/hammer.webp" width="1280" height="720" alt="">Hammer insertion</a>
+      </div>
+      <div id="teacher-film" role="tabpanel" aria-labelledby="teacher-pegs" hidden>
+        <figure aria-label="Downstream replay">
+          <div class="camera-options"></div>
+          <div class="pair">
+            <video muted playsinline preload="none" aria-label="Downstream workspace"></video>
+          </div>
+          <figcaption class="note">Teacher successes · Nine FMB insertions: 185/256 · Four legs, flip and hand withdrawal: 58/64 (best of three policies).</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="skills" aria-labelledby="skills-title">
+    <div class="showcase-title">
+      <h3 id="skills-title">Skills in close-up</h3>
+      <a href="#films">Full runs ↑</a>
+    </div>
+    <p class="note">Real-time simulation clips. Select a timestamp to see the whole arm.</p>
+    <div class="skill-grid">
+      <figure><video muted loop controls playsinline preload="none" src="media/films/clearance.mp4" poster="media/films/clearance.jpg" aria-label="The hand moves a green peg aside to pick up the yellow oval"></video>
+        <figcaption>Making room to grasp</figcaption></figure>
+      <figure><video muted loop controls playsinline preload="none" src="media/films/recovery.mp4" poster="media/films/recovery.jpg" aria-label="The fingers find a new grip on a fallen purple peg"></video>
+        <figcaption>Regrasping a fallen peg</figcaption></figure>
+      <figure><video muted loop controls playsinline preload="none" src="media/films/side.mp4" poster="media/films/side.jpg" aria-label="The hand sets down the peg and lifts it again for sideways insertion"></video>
+        <figcaption>Reorienting for insertion</figcaption></figure>
+      <figure><video muted loop controls playsinline preload="none" src="media/films/leg.mp4" poster="media/films/leg.jpg" aria-label="The fingers turn a square leg in its socket"></video>
+        <figcaption>Screwing in a leg</figcaption></figure>
+      <figure><video muted loop controls playsinline preload="none" src="media/films/thread.mp4" poster="media/films/thread.jpg" aria-label="The fingers advance the nut down the post"></video>
+        <figcaption>Turning the nut in hand</figcaption></figure>
+      <figure><video muted loop controls playsinline preload="none" src="media/films/pivot.mp4" poster="media/films/pivot.jpg" aria-label="The hand pivots the table over its edge onto all four feet"></video>
+        <figcaption>Flipping the table</figcaption></figure>
+    </div>
+    <section id="hammer" aria-labelledby="hammer-title">
+      <h4 id="hammer-title">Hammer insertion</h4>
+      <p class="note">Two student policies fit a hammer into a movable tray in simulation. In the first two trials, the hammer starts upside down. <a href="#downstream-hammer">Explore in 3D ↑</a></p>
+      <div class="episode-links" role="group" aria-label="Hammer insertion in 4K"></div>
+    </section>
+  </section>
+
+  <section id="replay" aria-labelledby="distillation">
+    <div class="wrap">
+      <div class="section-head">
+        <h3 id="distillation">Visuo-tactile student policies</h3>
+        <p>Students learn from teachers that observe object poses directly in simulation. The students use camera views, fingertip touch and joint measurements instead.</p>
+      </div>
+      <div class="student-tabs" role="tablist" aria-label="Simulated student tasks">
+        <button role="tab" id="replay-assembly" aria-controls="student-film" aria-selected="true">Assembly</button>
+        <button role="tab" id="replay-peg" aria-controls="student-film" aria-selected="false" tabindex="-1">FMB peg</button>
+        <button role="tab" id="replay-lateral" aria-controls="student-film" aria-selected="false" tabindex="-1">Lateral<span> insertion</span></button>
+        <button role="tab" id="replay-nut" aria-controls="student-film" aria-selected="false" tabindex="-1">Nut<span> screwing</span></button>
+        <button role="tab" id="replay-leg" aria-controls="student-film" aria-selected="false" tabindex="-1">One leg</button>
+      </div>
+      <div id="student-film" role="tabpanel" aria-labelledby="replay-assembly">
+        <div class="student-take" aria-live="polite">
+          <p data-task="assembly"><b>Four legs and a flip.</b> The student seats all four legs and attempts the flip. No stable landing.</p>
+          <p data-task="peg" hidden><b>Single-peg insertion.</b> The student rotates one loose FMB peg to fit the board. This recording has both cameras but no fingertip data.</p>
+          <p data-task="lateral" hidden><b>Side insertion.</b> The student lifts the peg, turns it sideways and slides it into the opening.</p>
+          <p data-task="nut" hidden><b>Nut screwing.</b> The student aligns the nut with the post, then turns it down to the shoulder.</p>
+          <p data-task="leg" hidden><b>Single-leg threading.</b> Three legs start seated. The student threads the fourth into the tabletop.</p>
+        </div>
+        <figure class="comparison" aria-label="Student replay">
+          <div class="labels"><b>External camera</b><b>Wrist camera</b><b>Touch</b></div>
+          <div class="pair">
+            <video controls muted playsinline poster="media/right.jpg" data-clip="media/right.mp4" aria-label="External camera"></video>
+            <video controls muted playsinline poster="media/wrist.jpg" data-clip="media/wrist.mp4" aria-label="Wrist camera"></video>
+          </div>
+          <div id="sensors">
+            <canvas width="480" height="800" role="img" aria-label="Recorded fingertip deformation on a fixed open Sharpa hand"></canvas>
+            <div class="telemetry">
+              <div id="readings"></div>
+              <div id="history">
+                <svg viewBox="0 0 900 110" preserveAspectRatio="none" role="img" aria-label="Five rows of fingertip force over the trial, thumb through pinky, all scaled from zero to 50 newtons"></svg>
+              </div>
+            </div>
+            <div class="scale">TacMap deformation <span>0 <i></i> 100+</span></div>
+          </div>
+          <figcaption>Simulation · <span id="student-source">Scratch-trained student · Episode 38</span><span id="touch-key"> · Fixed Sharpa hand: peak deformation (Tac) and fingertip force (plot capped at 50 N).</span> Joint torques were not recorded.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap chapter" id="hardware" aria-labelledby="hardware-title">
+    <div class="section-head">
+      <h2 id="hardware-title">Sim2Real</h2>
+      <h3 id="transfer">Zero-shot on Flexiv Rizon 4s and Sharpa</h3>
+      <p>Students distilled in simulation act from two camera views, fingertip touch and joint measurements.</p>
+    </div>
+    <div class="strip">
+      <img src="media/stage-0.webp" alt="Loose parts on the table">
+      <img src="media/stage-1.webp" alt="One leg attached">
+      <img src="media/stage-2.webp" alt="Two legs attached">
+      <img src="media/stage-3.webp" alt="Three legs attached">
+      <img src="media/stage-4.webp" alt="Four legs attached">
+      <img src="media/stage-5.webp" alt="Table flipped upright">
+    </div>
+    <p class="note">Separate recordings with operator adjustments between stages. The flip is from another trial.</p>
+    <div class="columns hardware" id="trials">
+      <div><h3>Independent hardware trials</h3><p>Ten attempts per task. End-to-end assembly success was not measured.</p></div>
+      <div class="rates">
+        <div>Nut screwing <meter value="3" max="10" aria-label="Nut screwing"></meter><b>3/10</b></div>
+        <div>One leg <meter value="8" max="10" aria-label="One leg"></meter><b>8/10</b></div>
+        <div>Two legs <meter value="5" max="10" aria-label="Two legs"></meter><b>5/10</b></div>
+        <div>Table flip <meter value="7" max="10" aria-label="Table flip"></meter><b>7/10</b></div>
+      </div>
+    </div>
+    <details>
+      <summary>Fingertip recordings</summary>
+      <p>Unsuccessful insertion · Raw sensor intensity, not calibrated force.</p>
+      <a href="media/tactile.png"><img loading="lazy" src="media/tactile.png" alt="Wrist and external camera views with tactile maps for six motion cycles. Open for full resolution."></a>
+    </details>
+  </section>
+
+  <section class="wide chapter" id="gallery" aria-labelledby="gallery-title">
+    <div class="intro">
+      <h2 id="gallery-title">Simulation replays</h2>
+      <p><a href="#reposing">3D reposing</a> <a href="#replay">Touch and force</a></p>
+    </div>
+    <div class="cinema">
+      <div class="screen">
+        <dialog id="library" aria-labelledby="task" aria-describedby="description">
+          <div class="choose">
+            <select id="task-filter" aria-label="Filter replays by task"></select>
+            <button autofocus id="close" aria-label="Close replay library">Close ×</button>
+          </div>
+          <figure class="film" aria-label="Selected episode">
+            <div class="film-head">
+              <h4 id="task"></h4>
+              <div class="advance">
+                <button id="previous" aria-label="Previous episode">←</button>
+                <span id="counter"></span>
+                <button id="next" aria-label="Next episode">→</button>
+              </div>
+            </div>
+            <video id="player" muted playsinline preload="none" tabindex="0" aria-label="Play or pause selected episode"></video>
+            <figcaption>
+              <p id="description" aria-live="polite"></p>
+              <div class="film-links">
+                <a id="episode-link" title="Copy a direct link to this episode">Copy link</a>
+                <button id="other-attempt" hidden>Different attempt with touch ↗</button>
+              </div>
+            </figcaption>
+          </figure>
+          <div class="filmstrip">
+            <div id="episodes" role="list" aria-label="Available replays"></div>
+          </div>
+        </dialog>
+      </div>
+      <div class="gallery"></div>
+    </div>
+    <div class="legend">
+      <span class="library-entry">
+        <span>Simulation <span class="separator">/</span></span>
+        <button id="browse">Browse replays →</button>
+        <button id="objects" hidden>Object reposing →</button>
+      </span>
+      <button id="motion">Pause previews</button>
+    </div>
+    <p id="library-notice" role="status"></p>
+  </section>
+</main>
+<footer class="wrap" id="footer">
+  <a href="#top">Back to top ↑</a>
+</footer>
+<template id="transport">
+  <div class="timeline">
+    <div class="transport">
+      <button disabled>Play</button>
+      <input disabled type="range" min="0" value="0">
+      <span class="stamp"></span>
+      <select disabled><option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option></select>
+      <span class="current"></span>
+      <div class="track" aria-hidden="true"><div class="segments"></div></div>
+    </div>
+    <div class="phases" role="group" aria-label="Play from chapter"></div>
+  </div>
+</template>
+</body>
+</html>

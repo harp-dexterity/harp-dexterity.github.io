@@ -1,0 +1,50 @@
+/* The linked paper image remains the sole source of figure pixels and layout. */
+#overview .ov-art {display: block; position: relative}
+#overview .ov-trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+#overview .ov-guide {
+  display: grid;
+  grid-template-columns: 10.5em minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 14px;
+  font: 500 14px/1.5 Inter, Arial, sans-serif;
+  color: var(--soft, #526172);
+}
+#overview .ov-guide button {
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink, #192733);
+  text-align: left;
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+#overview .ov-guide button:first-child {display: flex; align-items: center; gap: 8px}
+#overview .ov-guide button:first-child::before {
+  content: "";
+  border: 5px solid transparent;
+  border-left: 8px solid #6a3d9a;
+}
+#overview .ov-guide button[aria-label^="Pause"]::before {
+  width: 4px;
+  height: 11px;
+  border: 0;
+  border-inline: 3px solid #6a3d9a;
+}
+#overview .ov-guide button:hover:not(:disabled) {color: #6a3d9a}
+#overview .ov-guide button:disabled {cursor: default; opacity: .65}
+#overview .ov-guide input {width: 100%; margin: 0; min-width: 0; height: 40px; cursor: pointer; accent-color: #6a3d9a}
+#overview .ov-guide :focus-visible {outline: 2px solid #6a3d9a; outline-offset: 1px}
+#overview .ov-guide span {grid-column: 1 / -1; font-weight: 450; text-wrap: pretty; color: var(--ink, #192733)}
+@media (max-width: 540px) {
+  #overview .ov-guide {column-gap: 8px; font-size: 13px}
+}
+@media print {
+  #overview .ov-guide, #overview .ov-trace {display: none}
+}

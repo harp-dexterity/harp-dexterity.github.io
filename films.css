@@ -1,0 +1,78 @@
+#films {margin-block:clamp(14px,2vw,26px) clamp(32px,4vw,54px)}
+#films-title {margin-bottom:clamp(12px,1.6vw,20px)}
+.film-tabs {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-bottom:16px}
+.film-tabs a {
+  display:grid; place-items:center; align-content:start; gap:2px; padding:8px 4px; min-height:44px; border-bottom:1px solid var(--rule);
+  font-size:14px; font-weight:520; line-height:1.35; text-align:center; text-wrap:balance; color:var(--soft)
+}
+.film-tabs small {font-size:max(11px,.85em); font-weight:450}
+.film-tabs a[aria-selected=true],.film-tabs a:hover {color:var(--accent)}
+.film-tabs a[aria-selected=true] {font-weight:650; border-color:currentColor; box-shadow:inset 0 -1px}
+#featured figure {display:grid; grid-template-columns:minmax(0,1fr)}
+#featured video {
+  grid-area:1/1; aspect-ratio:16/9; height:auto; border-radius:7px; cursor:pointer; background:#ded8cc
+}
+#featured .timeline {min-width:0; margin-top:4px}
+#featured .segments i+i {box-shadow:none; background-image:linear-gradient(to right,var(--paper) min(2px,20%),transparent min(2px,20%))}
+#featured [data-parts] {display:flex; margin-top:-6px}
+#featured [data-parts] button {
+  flex:var(--length) 1 0; min-width:0; min-height:40px; border-bottom:2px solid var(--rule);
+  font-weight:550; color:var(--soft)
+}
+#featured [data-parts] button+button {box-shadow:inset 1px 0 var(--rule)}
+#featured [data-parts] [aria-pressed=true] {color:var(--accent); border-color:currentColor; font-weight:650}
+#featured .phases {
+  position:relative; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--rule) transparent; gap:4px
+}
+#featured .phases button {
+  flex:1 0 max-content; padding:6px 10px; text-align:center; white-space:nowrap; border-radius:5px
+}
+#featured .phases [aria-pressed=true] {background:#f6e6da; font-weight:620}
+#featured .phases button:hover,#featured [data-parts] button:hover {background:#f2eae2; color:var(--accent)}
+#featured .phases button:focus-visible {outline-offset:-2px}
+#featured .timeline small {display:block; font-size:11px; font-weight:450}
+#featured figcaption,#skills figcaption {
+  display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; flex-wrap:wrap
+}
+#featured figcaption {margin-top:10px; font-variant-numeric:tabular-nums}
+#featured [data-description] {margin-right:auto}
+#featured video[aria-busy]~figcaption [data-description]:empty::after {content:"Loading…"}
+#featured figcaption :is(a,button),#skills a {font-weight:550; color:var(--accent)}
+#featured figcaption :is(a,button):hover,#featured [aria-expanded=true],#skills a:hover {text-decoration:underline; text-underline-offset:3px}
+#film-episodes {display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:5px; margin-top:14px; font-size:13px; color:var(--soft)}
+#film-episodes::before {content:"Episode"; margin-right:4px}
+#film-episodes button {min-width:36px; min-height:36px; padding:4px; border:1px solid var(--rule); border-radius:6px; font-weight:550; font-variant-numeric:tabular-nums}
+#film-episodes button:hover {background:#f2eae2}
+#film-episodes [aria-pressed=true] {color:var(--accent); background:#f6e6da; border-color:currentColor}
+#twin {
+  grid-area:1/1; place-self:end; width:clamp(220px,26%,280px); margin:12px;
+  padding:0 8px 8px; background:var(--paper); border-radius:7px; box-shadow:0 2px 12px #34271920
+}
+#twin [role=group] {display:flex; align-items:center; gap:12px; font-size:12px; color:var(--soft)}
+#twin b {margin-right:auto; font-weight:550}
+#twin button {min-height:34px}
+#twin [aria-pressed=true] {font-weight:620; color:var(--accent)}
+#twin canvas {display:block; width:100%; height:auto; border:1px solid var(--rule); border-radius:6px; touch-action:none; cursor:grab}
+#twin canvas:active {cursor:grabbing}
+.skill-grid {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px 16px; margin-top:18px}
+.skill-grid video {aspect-ratio:8/5; border-radius:6px; background:#ded8cc}
+#hammer {margin-top:clamp(30px,4vw,48px)}
+#hammer .episode-links {display:flex; flex-wrap:wrap; gap:6px 24px; margin-top:12px; font-size:14px}
+#skills figcaption {font-size:14px; color:var(--ink); font-weight:550; margin-top:7px}
+#skills figcaption a {font-size:12px; font-variant-numeric:tabular-nums}
+@media(max-width:900px) {
+  #featured [data-parts] [data-number] {font-size:0}
+  #featured [data-number]::before {content:attr(data-number); font-size:12px}
+  .skill-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px) {
+  .film-tabs {display:flex; flex-wrap:wrap; margin-bottom:10px}
+  .film-tabs a {flex:1 0 30%; font-size:12px; align-content:center}
+  #featured [data-parts] button {flex:1; min-height:44px}
+  #featured .phases button {font-size:12px}
+  #twin {grid-area:4/1; justify-self:center; width:min(100%,340px); margin:10px 0 0}
+  #featured figcaption {font-size:12px}
+  #film-episodes::before {display:none}
+  #film-episodes button {min-height:40px}
+  .skill-grid {grid-template-columns:minmax(0,1fr)}
+}

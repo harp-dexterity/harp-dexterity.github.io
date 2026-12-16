@@ -1,0 +1,118 @@
+.orbit-controls,.orbit-mode,.orbit-tools {
+  display:inline-flex; align-items:center; white-space:nowrap;
+}
+.orbit-controls {order:-1; gap:10px; font:550 12px/1.4 Inter,sans-serif}
+.orbit-mode {
+  position:relative; isolation:isolate; padding-inline:3px;
+}
+.orbit-mode::before,.orbit-mode button[aria-pressed=true]::before {
+  content:""; position:absolute; inset:4px 0; border-radius:9px;
+  z-index:-1; background:color-mix(in srgb,var(--soft) 10%,transparent);
+}
+.orbit-controls button {min-height:40px; min-width:36px; padding-inline:7px}
+.orbit-mode button {position:relative; min-width:44px; padding-inline:10px}
+.orbit-mode button[aria-pressed=true] {color:var(--ink); font-weight:620}
+.orbit-mode button[aria-pressed=true]::before {
+  inset:7px 0; border-radius:6px; background:var(--paper);
+  box-shadow:0 1px 3px #23190124;
+}
+.orbit-mode button[aria-busy=true] {
+  color:var(--accent); cursor:progress; font-variant-numeric:tabular-nums; min-width:76px;
+}
+.orbit-controls .orbit-mode button:hover,.orbit-controls .orbit-tools button:hover {
+  color:var(--accent); text-decoration:none;
+}
+.orbit-tools button:not(:last-child) {font-size:19px; font-weight:430}
+.work-mode:has(.orbit-controls:not([hidden])) {column-gap:13px}
+.in-orbit .work-mode>button:not(.detail-toggle),.in-orbit .frame-detail,.in-orbit .coordinate-frames {display:none}
+.in-orbit .pair,.in-orbit .pair>div {position:relative}
+.in-orbit .pair>div:last-of-type .caption-line span {color:var(--accent); font-weight:650; letter-spacing:.03em}
+/* Reserve the interactive viewport before the modules replace the film controls. */
+@media (scripting:enabled) {
+  .comparison:not(:has(.orbit-controls)) .pair video:first-of-type {visibility:hidden; aspect-ratio:432/352}
+  #replay .comparison:not(:has(.orbit-controls)) .pair video:last-of-type {display:none}
+}
+.in-orbit video {visibility:hidden}
+.orbit-starting.contrast .pair>div::before,.orbit-starting:not(.contrast) .pair::before,.film.orbit-starting::before {
+  content:"Loading 3D…"; grid-area:2/1; display:grid; place-items:center;
+  background:#f1f2f3; color:#58626b; font-size:13px; border-radius:10px;
+}
+.orbit-starting:not(.contrast) .pair::before {grid-row:1}
+.film.in-orbit .film-head::after {display:none}
+.in-orbit.contrast .pair video {aspect-ratio:432/352}
+.in-orbit.contrast>.work-mode:has(span[hidden]) {
+  grid-area:auto; grid-column:1/-1; order:-2; justify-content:flex-start; gap:0 18px;
+}
+.in-orbit.contrast>.work-mode:has(span[hidden])~.timeline {grid-area:auto; grid-column:1/-1}
+.in-orbit.contrast .frame-controls {margin-left:auto}
+.in-orbit .orbit-tools::before {content:"Drag to orbit"; margin-right:7px; font-weight:440}
+.in-orbit .work-mode .orbit-tools button:last-child {color:var(--ink)}
+.orbit-scene,.orbit-pane {
+  position:absolute; inset:0; width:100%; height:100%; z-index:1;
+}
+.orbit-scene {pointer-events:none}
+.orbit-pane {grid-area:2/1/3/2; z-index:2}
+/* The inset is a rectangular viewport on the same WebGL surface. */
+.orbit-palm {z-index:3; border-radius:0}
+.orbit-pane,.orbit-palm {
+  cursor:grab; touch-action:none; outline-offset:-3px;
+  display:block; min-width:0; min-height:0;
+}
+.orbit-pane:active,.orbit-palm:active {cursor:grabbing}
+.orbit-pane:focus-visible,.orbit-palm:focus-visible {outline-color:var(--accent)}
+.orbit-ticks i {position:absolute; bottom:calc(50% + 3px); width:1px; height:5px; background:var(--soft)}
+.orbit-ticks[data-side="1"] i {top:calc(50% + 3px); background:var(--accent)}
+.orbit-steps {
+  display:flex; align-items:center; gap:4px; grid-area:3/1; font:500 12px/1.4 Inter,sans-serif;
+  color:var(--soft); flex-wrap:wrap; font-variant-numeric:tabular-nums;
+}
+.film-links .orbit-steps {padding:0; order:2}
+.orbit-steps button {text-align:left; min-height:44px; flex:1 0 46px; border-top:2px solid var(--rule)}
+.orbit-steps button[aria-pressed=true] {color:var(--accent); font-weight:640; border-top-color:currentColor}
+.orbit-steps small {display:block; font:440 11px/1.45 Inter,sans-serif}
+.orbit-steps output {margin-left:auto; white-space:nowrap; min-width:101px; text-align:right; color:var(--accent)}
+#assembly .orbit-steps {display:grid; grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:1120px) {
+  #assembly .orbit-steps {grid-template-columns:repeat(10,minmax(0,1fr))}
+}
+#replay .in-orbit .pair {grid-template-columns:minmax(0,1fr); position:relative}
+#replay .in-orbit .pair video:nth-of-type(2),#replay .in-orbit .camera-options>button:first-child {display:none}
+:is(#replay,.showcase) .in-orbit .pair video:first-of-type {aspect-ratio:432/352; max-height:none}
+:is(#replay,.showcase) .in-orbit .orbit-pane {grid-area:1/1/2/2}
+#reposing .orbit-steps {margin-left:auto; padding:0}
+#replay .in-orbit .labels b:first-child {font-size:0}
+#replay .in-orbit .labels b:first-child::before {content:"Workspace"; font-size:13px}
+.film-links .orbit-controls {padding:0}
+.film.in-orbit #player {aspect-ratio:432/352}
+.film.in-orbit .orbit-pane {align-self:start}
+@media(pointer:coarse) {
+  .orbit-pane,.orbit-palm {touch-action:pan-y}
+}
+@media(min-width:761px) and (max-width:1050px) {
+  #method .work-mode:has(.orbit-controls:not([hidden])) {max-width:330px; justify-content:space-between}
+  #method .in-orbit .work-mode:has(.orbit-controls) {max-width:none}
+  #method .timeline {align-self:center}
+}
+@media(max-width:760px) {
+  .orbit-controls button {min-height:44px; min-width:40px}
+  .orbit-mode button {padding-inline:8px}
+  .work-mode:has(.orbit-controls:not([hidden])) {justify-content:space-between; column-gap:6px}
+  .in-orbit .orbit-tools::before {display:none}
+  .in-orbit.contrast>.work-mode:has(span[hidden]) {justify-content:space-between}
+  .in-orbit.contrast>.work-mode:has(span[hidden])~.timeline {
+    order:-2; position:sticky; top:52px; z-index:3; background:var(--paper);
+  }
+  #replay .in-orbit .labels {grid-template-columns:minmax(0,1fr)}
+  #replay .in-orbit .labels b:first-child {display:none}
+  #replay .in-orbit .camera-options {justify-content:space-between; column-gap:6px}
+}
+@media(max-width:570px) {
+  #method .work-mode:has(.orbit-controls:not([hidden])) {column-gap:5px}
+  #method .work-mode:has(.orbit-controls:not([hidden])) .frame-controls {
+    order:2; flex-basis:100%; justify-content:center;
+  }
+  .orbit-controls {gap:3px}
+  .orbit-steps {gap:0 3px}
+  .orbit-steps output {width:100%; text-align:right}
+  .orbit-tools button {min-width:30px; padding-inline:5px}
+}

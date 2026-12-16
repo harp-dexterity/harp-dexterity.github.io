@@ -1,0 +1,54 @@
+<figure aria-label="ADEPT reproduction and HARP, synchronized from reset">
+  <div class="wk-toolbar">
+    <label>Start <select class="wk-start" aria-label="Choose a matched start"></select></label>
+    <span><span class="wk-help">Drag to orbit · </span><button class="wk-reset" aria-label="Reset both camera angles">Reset views</button></span>
+  </div>
+  <p class="wk-status" role="status">Loading paired trajectories…</p>
+  <div class="wk-player" hidden>
+    <p class="wk-prefix" aria-live="polite"></p>
+    <div class="wk-panes wk-titles"></div>
+    <div class="wk-stage">
+      <canvas tabindex="0" aria-label="Recorded poses. Drag or use arrow keys to orbit both cameras. Home resets the view. Space plays or pauses."></canvas>
+    </div>
+    <div class="wk-panes wk-events"></div>
+    <div class="wk-panes wk-readings"></div>
+    <div class="wk-controls">
+      <button class="wk-play">Play</button>
+      <span class="wk-clock"></span>
+      <select aria-label="Playback speed" class="wk-speed">
+        <option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option>
+        <option value="2">2×</option><option value="4">4×</option>
+      </select>
+      <div class="wk-metrics" role="group" aria-label="Cumulative mechanical work">
+        <span>Live work (J)</span>
+        <button aria-pressed="true">Total</button>
+        <button aria-pressed="false">Arm</button>
+        <button aria-pressed="false">Hand</button>
+      </div>
+    </div>
+    <div class="wk-plot">
+      <canvas aria-hidden="true"></canvas>
+      <input aria-label="Scrub both trials in simulated seconds. Arrows step one sample, Shift and arrows one second. Space plays or pauses." type="range" min="0" value="0" step="1">
+    </div>
+    <figcaption aria-description="Mean power is total work divided by trial time so far.">Scrub the plot · Dots mark reached targets. <span class="wk-result"></span></figcaption>
+    <details class="wk-splits">
+      <summary>Time by target <span>Seconds from previous target or reset</span></summary>
+      <p>Select a time to replay · × incomplete · — not attempted</p>
+      <div class="wk-ledger"></div>
+    </details>
+  </div>
+  <details class="wk-method">
+    <summary>All 32 starts · Measurement and data</summary>
+    <p class="wk-context"></p>
+    <p>18 targets including pickup. The GC10 ADEPT reproduction uses a scalar reward and no routing. Both policies: update 13,800, fixed ADR 47, same goals and 28 matching reset and physics fields. Training recipes and software images differ.</p>
+    <p>At each shared target, compare totals from reset to each policy’s own first credit. Live work sums |torque × angular velocity| / 60 over 7 arm and 22 hand joints at 60 Hz. Holds after termination add no time. This is mechanical work, not electricity or an efficiency score.</p>
+    <p><a class="wk-manifest" download>Protocol, hashes &amp; sample format</a> <a class="wk-raw" download>Paired joint samples</a></p>
+  </details>
+</figure>
+<template>
+  <div class="wk-title"><b></b><strong class="wk-crossing"></strong><span></span></div>
+  <div class="wk-event"><span></span><b></b><strong class="wk-power"></strong></div>
+  <div class="wk-values">
+    <span>Total <b></b></span><span>Arm <b></b></span><span>Hand <b></b></span>
+  </div>
+</template>

@@ -19,7 +19,6 @@ function unpack(scene, bytes) {
     geometry.computeVertexNormals();
     let tint = palette[color] ?? parseInt(color,16);
     if (group === 'assembly') tint = 0xc99660;
-    if (group === 'lateral') tint = link === 'board' ? 0x535459 : 0x338bd1;
     const material = new T.MeshLambertMaterial({color:tint, opacity, transparent:opacity < 1});
     const mesh = new T.Mesh(geometry, material);
     // A fine ink silhouette separates the light arm from the paper background.
@@ -148,6 +147,14 @@ export async function mount(panel) {
   };
   return (key, next) => {
     if (current === runs[key] && frame === next) return;
+    if (key === 'lateral') {
+      const wood = next < runs[key].cuts[1];
+      if (current !== runs[key] || wood !== (frame < current.cuts[1])) {
+        const {links,nodes} = runs[key];
+        nodes[links.indexOf('board')].children[0].material.color.setHex(wood ? 0x8c4f29 : 0x535459);
+        nodes[links.indexOf('object')].children[0].material.color.setHex(wood ? 0xebc996 : 0x338bd1);
+      }
+    }
     if (current !== runs[key]) {
       if (current) {
         current.traces.visible = false;

@@ -38,7 +38,7 @@ toggleTwin.onclick = async () => {
     toggleTwin.disabled = true;
     toggleTwin.textContent = 'Loading 3D…';
     try {
-      const module = await import('./twin.mjs?v=5');
+      const module = await import('./twin.mjs?v=6');
       draw = await module.mount(twin);
     } catch (error) {
       console.warn('3D replay unavailable:', error);

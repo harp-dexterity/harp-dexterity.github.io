@@ -15,10 +15,21 @@ const choices = section.querySelector('#film-episodes');
 // Keep the six finished studio renders in their original order, without the replay library.
 const assembly = ['r3','r1','a229','a51','a25','assembly'].map(name =>
   runs.a280.find(clip => clip.src === `media/runs/${name}.mp4`));
+// These independent teacher films have their own frame clocks, separate from the student 3D track.
+const hammerTeachers = [
+  ['hammerLeft', 'Pickup from the left', 363, [0,71,130,222,240]],
+  ['hammerCrosswise', 'Crosswise tray', 241, [0,108,136,149,160]],
+  ['hammerDiagonal', 'Diagonal approach', 310, [0,124,163,172,180]],
+].map(([name,title,frames,starts]) => ({
+  title, description:`Teacher policy · ${title}`, resolution:'4K', duration:frames/media.fps,
+  src:`media/films/${name}.mp4`, poster:`media/films/${name}.webp`,
+  stages:['Reaching for the handle','Lifting the hammer','Aligning with the tray','Inserting','Holding in place']
+    .map((label,i) => ({label, time:starts[i]/media.fps})),
+}));
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {
   run = episode.run;
-  if (!run) return; // Additional assembly films have no matching inset track.
+  if (!run) return; // Standalone films have no matching inset track.
   // Each 4K file has its own decoder clock; the 3D track uses the full run.
   frame = Math.min(episode.end - 1, episode.start + Math.floor(seconds * media.fps + 1e-6));
   if (!twin.hidden) draw(run, frame);
@@ -74,7 +85,7 @@ function episodeButton(episode, index, task) {
   button.title = `Episode ${index + 1}: ${episode.title} · ${episode.duration.toFixed(1)} s`;
   button.setAttribute('aria-label',button.title);
   button.onclick = () => {
-    const hash = episode.run ? `#moment/${task}/${episode.start}` : `#episode/a280/${index+1}`;
+    const hash = episode.run ? `#moment/${task}/${episode.start}` : `#episode/${task}/${index+1}`;
     win.history.replaceState(win.history.state,'',hash);
     load(episode, 0, true);
   };
@@ -100,6 +111,7 @@ const select = taskTabs(section, tab => {
   if (run === 'a280') {
     for (const clip of assembly) episodes.push({...clip,description:clip.title});
   }
+  if (run === 'hammer') episodes.push(...hammerTeachers);
   choices.hidden = episodes.length < 2;
   choices.replaceChildren(...(choices.hidden ? [] : episodes.map((episode,i) => episodeButton(episode,i,run))));
   if (!following) load(episodes[0], 0, !initial);
@@ -108,7 +120,7 @@ const select = taskTabs(section, tab => {
 // The library owns #watch/ links. These frame numbers belong only to the 4K films.
 function followMoment() {
   const match = /^#moment\/(\w+)\/(\d+)$/.exec(win.location.hash) ??
-    /^#episode\/(a280)\/([1-7])$/.exec(win.location.hash);
+    /^#episode\/(a280|hammer)\/([1-7])$/.exec(win.location.hash);
   if (!match || !Object.hasOwn(media.runs,match[1])) return;
   const [,run,raw] = match;
   const byEpisode = match[0].startsWith('#episode/');
@@ -164,13 +176,19 @@ for (const clip of document.querySelectorAll('#skills video')) {
   clip.onplay = () => paused.delete(clip);
   closeups.observe(clip);
 }
+for (const [i,episode] of hammerTeachers.entries()) {
+  const link = document.createElement('a');
+  link.href = `#episode/hammer/${media.runs.hammer.episodes.length + i + 1}`;
+  link.textContent = `${episode.title} ↑`;
+  document.querySelector('#hammer [data-teacher]').append(link);
+}
 for (const episode of media.runs.hammer.episodes ?? []) {
   const link = document.createElement('a');
   link.href = `#moment/hammer/${episode.start}`;
   link.textContent = `${episode.title} ↑`;
   document.querySelector('#hammer .episode-links').append(link);
 }
-for (const link of document.querySelectorAll('#skills a[href^="#moment/"]')) {
+for (const link of document.querySelectorAll('#skills a[href^="#moment/"], #skills a[href^="#episode/"]')) {
   link.onclick = event => {
     // Returning to the same timestamp doesn't dispatch a second hashchange.
     if (link.hash !== win.location.hash || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

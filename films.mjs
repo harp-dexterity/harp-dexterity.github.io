@@ -16,16 +16,30 @@ const choices = section.querySelector('#film-episodes');
 const assembly = ['r3','r1','a229','a51','a25','assembly'].map(name =>
   runs.a280.find(clip => clip.src === `media/runs/${name}.mp4`));
 // These independent teacher films have their own frame clocks, separate from the student 3D track.
-const hammerTeachers = [
+const teacherFilms = (labels, takes, policy='Teacher policy') => takes.map(([name,title,frames,starts]) => ({
+  title, description:`${policy} · ${title}`, resolution:'4K', duration:frames/media.fps,
+  src:`media/films/${name}.mp4`, poster:`media/films/${name}.webp`,
+  stages:labels.map((label,i) => ({label, time:starts[i]/media.fps})),
+}));
+const hammerTeachers = teacherFilms(['Reaching for the handle','Lifting the hammer','Aligning with the tray','Inserting','Holding in place'], [
   ['hammerLeft', 'Pickup from the left', 363, [0,71,130,222,240]],
   ['hammerCrosswise', 'Crosswise tray', 241, [0,108,136,149,160]],
   ['hammerDiagonal', 'Diagonal approach', 310, [0,124,163,172,180]],
-].map(([name,title,frames,starts]) => ({
-  title, description:`Teacher policy · ${title}`, resolution:'4K', duration:frames/media.fps,
-  src:`media/films/${name}.mp4`, poster:`media/films/${name}.webp`,
-  stages:['Reaching for the handle','Lifting the hammer','Aligning with the tray','Inserting','Holding in place']
-    .map((label,i) => ({label, time:starts[i]/media.fps})),
-}));
+]);
+// Recorded while these teachers were still training, so the captions say so.
+const standalone = {
+  mug: teacherFilms(['Reaching for the mug','Lifting the mug','Moving to the peg','Threading the handle','Letting go'], [
+    ['mugInverted', 'Mug starts upside down', 160, [0,37,47,58,72]],
+    ['mugTurnedHandle', 'Upside down, handle turned', 131, [0,30,38,55,69]],
+    ['mugFront', 'Mug on its side, in front of the holder', 162, [0,35,43,71,87]],
+    ['mugSide', 'Mug on its side, away from the holder', 206, [0,35,47,61,71]],
+    ['mugNearHolder', 'Mug on its side, right of the holder', 132, [0,24,35,55,71]],
+  ], 'Teacher policy in training'),
+  cookie: teacherFilms(['Reaching for the spatula','Lifting the spatula','Moving to the cookie','Sliding under the cookie','Carrying to the plate','Letting go'], [
+    ['cookieToss', 'Cookie tossed onto the plate', 120, [0,32,46,56,67,83]],
+    ['cookieDrop', 'Cookie served, then the spatula dropped', 101, [0,21,25,37,47,63]],
+  ], 'Teacher policy in training'),
+};
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {
   run = episode.run;
@@ -96,8 +110,8 @@ let initial = true, following = false;
 const select = taskTabs(section, tab => {
   const run = tab.dataset.run;
   const film = media.runs[run];
-  const single = {start:0, end:film.frames, src:tab.getAttribute('href'), title:tab.textContent.trim()};
-  episodes = (film.episodes ?? [single]).map(({start,end,src,title}) => {
+  const single = film && {start:0, end:film.frames, src:tab.getAttribute('href'), title:tab.textContent.trim()};
+  episodes = standalone[run] ?? (film.episodes ?? [single]).map(({start,end,src,title}) => {
     const stages = [];
     for (const [frame,label,part] of film.stages) {
       if (frame < start || frame >= end) continue;
@@ -120,12 +134,12 @@ const select = taskTabs(section, tab => {
 // The library owns #watch/ links. These frame numbers belong only to the 4K films.
 function followMoment() {
   const match = /^#moment\/(\w+)\/(\d+)$/.exec(win.location.hash) ??
-    /^#episode\/(a280|hammer)\/([1-7])$/.exec(win.location.hash);
-  if (!match || !Object.hasOwn(media.runs,match[1])) return;
+    /^#episode\/(a280|hammer|mug|cookie)\/([1-7])$/.exec(win.location.hash);
+  if (!match) return;
   const [,run,raw] = match;
   const byEpisode = match[0].startsWith('#episode/');
   const frame = byEpisode ? 0 : Number(raw);
-  if (frame >= media.runs[run].frames) return;
+  if (byEpisode ? Number(raw) > (standalone[run]?.length ?? 7) : !(frame < media.runs[run]?.frames)) return;
   following = true;
   select(section.querySelector(`[data-run="${run}"]`));
   following = false;

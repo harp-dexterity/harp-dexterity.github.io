@@ -1,6 +1,6 @@
 #films {margin-block:clamp(14px,2vw,26px) clamp(32px,4vw,54px)}
 #films-title {margin-bottom:clamp(12px,1.6vw,20px)}
-.film-tabs {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-bottom:16px}
+.film-tabs {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin-bottom:16px}
 .film-tabs a {
   display:grid; place-items:center; align-content:start; gap:2px; padding:8px 4px; min-height:44px; border-bottom:1px solid var(--rule);
   font-size:14px; font-weight:520; line-height:1.35; text-align:center; text-wrap:balance; color:var(--soft)

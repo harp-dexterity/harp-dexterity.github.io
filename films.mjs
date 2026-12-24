@@ -21,11 +21,19 @@ const teacherFilms = (labels, takes, policy='Teacher policy') => takes.map(([nam
   src:`media/films/${name}.mp4`, poster:`media/films/${name}.webp`,
   stages:labels.map((label,i) => ({label, time:starts[i]/media.fps})),
 }));
-const hammerTeachers = teacherFilms(['Reaching for the handle','Lifting the hammer','Aligning with the tray','Inserting','Holding in place'], [
+const hammerStages = ['Reaching for the handle','Lifting the hammer','Aligning with the tray','Inserting','Holding in place'];
+const fastHammer = teacherFilms(hammerStages, [
+  ['hammerFast03', 'Right-to-left transfer', 138, [0,24,33,43,75]],
+  ['hammerFast04', 'Wide reach from the left', 134, [0,26,37,59,74]],
+  ['hammerFast05', 'Angled tray on the right', 117, [0,27,39,42,55]],
+  ['hammerFast07', 'Turning above the tray', 211, [0,29,40,83,150]],
+  ['hammerFast08', 'Short transfer from the left', 110, [0,24,32,38,50]],
+], 'Teacher policy in training · Arm speed 1.0');
+const hammerTeachers = teacherFilms(hammerStages, [
   ['hammerLeft', 'Pickup from the left', 363, [0,71,130,222,240]],
   ['hammerCrosswise', 'Crosswise tray', 241, [0,108,136,149,160]],
   ['hammerDiagonal', 'Diagonal approach', 310, [0,124,163,172,180]],
-]);
+]).concat(fastHammer);
 // Recorded while these teachers were still training, so the captions say so.
 const standalone = {
   mug: teacherFilms(['Reaching for the mug','Lifting the mug','Moving to the peg','Threading the handle','Letting go'], [
@@ -128,18 +136,22 @@ const select = taskTabs(section, tab => {
   if (run === 'hammer') episodes.push(...hammerTeachers);
   choices.hidden = episodes.length < 2;
   choices.replaceChildren(...(choices.hidden ? [] : episodes.map((episode,i) => episodeButton(episode,i,run))));
-  if (!following) load(episodes[0], 0, !initial);
+  if (!following) load(run === 'hammer' ? fastHammer[0] : episodes[0], 0, !initial);
 });
 
 // The library owns #watch/ links. These frame numbers belong only to the 4K films.
 function followMoment() {
   const match = /^#moment\/(\w+)\/(\d+)$/.exec(win.location.hash) ??
-    /^#episode\/(a280|hammer|mug|cookie)\/([1-7])$/.exec(win.location.hash);
+    /^#episode\/(a280|hammer|mug|cookie)\/([1-9]\d*)$/.exec(win.location.hash);
   if (!match) return;
   const [,run,raw] = match;
   const byEpisode = match[0].startsWith('#episode/');
   const frame = byEpisode ? 0 : Number(raw);
-  if (byEpisode ? Number(raw) > (standalone[run]?.length ?? 7) : !(frame < media.runs[run]?.frames)) return;
+  if (byEpisode) {
+    const count = run === 'hammer' ? media.runs.hammer.episodes.length + hammerTeachers.length
+      : run === 'a280' ? 1 + assembly.length : standalone[run].length;
+    if (Number(raw) > count) return;
+  } else if (!(frame < media.runs[run]?.frames)) return;
   following = true;
   select(section.querySelector(`[data-run="${run}"]`));
   following = false;

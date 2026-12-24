@@ -1,13 +1,32 @@
 #films {margin-block:clamp(14px,2vw,26px) clamp(32px,4vw,54px)}
 #films-title {margin-bottom:clamp(12px,1.6vw,20px)}
-.film-tabs {display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-bottom:18px}
-.film-group>span {display:block; margin-bottom:7px; font-size:13px; font-weight:550; color:var(--soft)}
-.film-group>div {display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:12px}
-.film-tabs a {min-width:0; font-size:13px; font-weight:520; line-height:1.35; text-align:center; text-wrap:balance; color:var(--soft)}
-.film-tabs img {height:auto; margin-bottom:6px; border-radius:6px; background:#ded8cc}
+.film-tabs {display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin-bottom:16px}
+.film-group {display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center}
+.film-group>span {font-size:13px; font-weight:550; color:var(--soft)}
+.film-group>nav {display:flex; gap:2px; margin-block:-6px}
+.film-group>nav button {width:32px; height:32px; border-radius:6px; font-size:16px; color:var(--accent)}
+.film-group>nav button:hover {background:#f2eae2}
+.film-group>nav button:disabled {opacity:.3; cursor:default; background:none}
+/* One row per group however many tasks it holds. The padding leaves room for the selected outline. */
+.film-group>div {
+  --across:8; grid-column:1/-1; display:flex; gap:10px; margin:2px -4px 0; padding:4px;
+  overflow-x:auto; scroll-padding-inline:44px; scrollbar-width:none
+}
+.film-group>div::-webkit-scrollbar {display:none}
+.film-group>div:has(>:nth-child(9)) {--across:8.5}
+.film-group>.more-before {mask-image:linear-gradient(to right,transparent,#000 44px)}
+.film-group>.more-after {mask-image:linear-gradient(to left,transparent,#000 44px)}
+.film-group>.more-before.more-after {mask-image:linear-gradient(to right,transparent,#000 44px calc(100% - 44px),transparent)}
+.film-tabs a {
+  flex:0 0 max(112px,calc((100% - 10px*(var(--across) - 1))/var(--across)));
+  font-size:13px; font-weight:520; line-height:1.35; text-align:center; text-wrap:balance; color:var(--soft)
+}
+.film-tabs img {height:auto; margin-bottom:5px; border-radius:6px; background:#ded8cc}
 .film-tabs a:hover {color:var(--accent)}
 .film-tabs a[aria-selected=true] {font-weight:650; color:var(--accent)}
 .film-tabs [aria-selected=true] img {outline:2px solid currentColor; outline-offset:2px}
+.film-tabs a:focus-visible {outline:0}
+.film-tabs a:focus-visible img {outline:3px solid var(--ink); outline-offset:1px}
 #featured figure {display:grid; grid-template-columns:minmax(0,1fr)}
 #featured video {
   grid-area:1/1; aspect-ratio:16/9; height:auto; border-radius:7px; cursor:pointer; background:#ded8cc
@@ -66,11 +85,8 @@
   .skill-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:600px) {
-  /* One sideways strip per group; the cut-off picture shows there is more. */
-  .film-group>div {
-    display:flex; gap:10px; margin-inline:-4vw; padding:4px 4vw 6px; overflow-x:auto;
-    scroll-padding-inline:4vw; scrollbar-width:none
-  }
+  .film-group>nav {display:none}
+  .film-group>div {margin-inline:-4vw; padding-inline:4vw; scroll-padding-inline:4vw; mask-image:none!important}
   .film-tabs a {flex:0 0 29%; font-size:12px}
   #featured [data-parts] button {flex:1; min-height:44px}
   #featured .phases button {font-size:12px}

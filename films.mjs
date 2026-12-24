@@ -135,6 +135,25 @@ function episodeButton(episode, index, task) {
   return button;
 }
 
+// Arrows and faded edges appear only when a group has more tasks than fit.
+for (const group of section.querySelectorAll('.film-group')) {
+  const strip = group.querySelector('div'), arrows = group.querySelector('nav');
+  const [back,on] = arrows.children;
+  const update = () => {
+    const end = strip.scrollWidth - strip.clientWidth;
+    arrows.hidden = end < 2;
+    back.disabled = strip.scrollLeft < 2;
+    on.disabled = strip.scrollLeft > end - 2;
+    strip.classList.toggle('more-before',!back.disabled);
+    strip.classList.toggle('more-after',!on.disabled);
+  };
+  const turn = way => strip.scrollBy({left:way*strip.clientWidth*.8, behavior:automatic ? 'smooth' : 'auto'});
+  back.onclick = () => turn(-1);
+  on.onclick = () => turn(1);
+  strip.addEventListener('scroll',update,{passive:true});
+  new ResizeObserver(update).observe(strip);
+}
+
 let initial = true, following = false;
 const select = taskTabs(section, tab => {
   const strip = tab.parentElement; // On phones each group scrolls sideways.

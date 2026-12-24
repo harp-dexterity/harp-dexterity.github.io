@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="work.css?v=matched1">
   <link rel="stylesheet" href="frames.css?v=axes1">
   <link rel="stylesheet" href="orbit.css?v=9">
-  <link rel="stylesheet" href="films.css?v=9">
+  <link rel="stylesheet" href="films.css?v=10">
   <link rel="stylesheet" href="benefits.css?v=2">
   <script type="importmap">{"imports":{
     "./rig.mjs":"./rig.mjs?v=pack1",
@@ -23,7 +23,7 @@
     "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
   }}</script>
   <script type="module" src="contents.mjs?v=contents6"></script>
-  <script type="module" src="films.mjs?v=17"></script>
+  <script type="module" src="films.mjs?v=18"></script>
   <script type="module" src="benefits.mjs?v=2"></script>
   <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
   <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
@@ -112,18 +112,33 @@
   <section class="wrap" id="films" aria-labelledby="films-title">
     <h2 id="films-title">HARP Capabilities</h2>
     <div class="film-tabs" role="tablist" aria-label="Simulation tasks">
-      <a role="tab" id="film-assembly" aria-controls="featured" aria-selected="true" data-run="a280" href="media/films/a280.mp4">Table Assembly</a>
-      <a role="tab" id="film-pegs" aria-controls="featured" aria-selected="false" data-run="pegs" href="media/films/pegs.mp4">FMB Insertion</a>
-      <a role="tab" id="film-nut" aria-controls="featured" aria-selected="false" data-run="nut" href="media/films/nut.mp4">Nut Screwing</a>
-      <a role="tab" id="film-lateral" aria-controls="featured" aria-selected="false" data-run="lateral" href="media/films/lateral.mp4">Lateral Insertion</a>
-      <a role="tab" id="film-hammer" aria-controls="featured" aria-selected="false" data-run="hammer" href="media/films/hammerFast03.mp4">Hammer Insertion</a>
-      <a role="tab" id="film-mug" aria-controls="featured" aria-selected="false" data-run="mug" href="media/films/mugInverted.mp4">Mug Hanging</a>
-      <a role="tab" id="film-cookie" aria-controls="featured" aria-selected="false" data-run="cookie" href="media/films/cookieToss.mp4">Cookie Serving</a>
+      <div class="film-group" role="presentation">
+        <span aria-hidden="true">Assembly and tools</span>
+        <div role="presentation">
+          <a role="tab" id="film-assembly" aria-controls="featured" aria-selected="true" data-run="a280" href="media/films/a280.mp4"><img src="media/films/tabs/a280.webp" width="480" height="270" alt="">Table assembly</a>
+          <a role="tab" id="film-pegs" aria-controls="featured" aria-selected="false" data-run="pegs" href="media/films/pegs.mp4"><img src="media/films/tabs/pegs.webp" width="480" height="270" alt="">FMB insertion</a>
+          <a role="tab" id="film-nut" aria-controls="featured" aria-selected="false" data-run="nut" href="media/films/nut.mp4"><img src="media/films/tabs/nut.webp" width="480" height="270" alt="">Nut screwing</a>
+          <a role="tab" id="film-lateral" aria-controls="featured" aria-selected="false" data-run="lateral" href="media/films/lateral.mp4"><img src="media/films/tabs/lateral.webp" width="480" height="270" alt="">Lateral insertion</a>
+          <a role="tab" id="film-hammer" aria-controls="featured" aria-selected="false" data-run="hammer" href="media/films/hammerFast03.mp4"><img src="media/films/tabs/hammer.webp" width="480" height="270" alt="">Hammer insertion</a>
+        </div>
+      </div>
+      <div class="film-group" role="presentation">
+        <span aria-hidden="true">Kitchen and home</span>
+        <div role="presentation">
+          <a role="tab" id="film-mug" aria-controls="featured" aria-selected="false" data-run="mug" href="media/films/mugInverted.mp4"><img src="media/films/tabs/mug.webp" width="480" height="270" alt="">Mug hanging</a>
+          <a role="tab" id="film-cookie" aria-controls="featured" aria-selected="false" data-run="cookie" href="media/films/cookieToss.mp4"><img src="media/films/tabs/cookie.webp" width="480" height="270" alt="">Cookie serving</a>
+          <a role="tab" id="film-toast" aria-controls="featured" aria-selected="false" data-run="toast" href="media/films/toastLeft.mp4"><img src="media/films/tabs/toast.webp" width="480" height="270" alt="">Toast making</a>
+          <a role="tab" id="film-plate" aria-controls="featured" aria-selected="false" data-run="plate" href="media/films/plateRight.mp4"><img src="media/films/tabs/plate.webp" width="480" height="270" alt="">Plate racking</a>
+          <a role="tab" id="film-pour" aria-controls="featured" aria-selected="false" data-run="pour" href="media/films/pourFront.mp4"><img src="media/films/tabs/pour.webp" width="480" height="270" alt="">Jug pouring</a>
+          <a role="tab" id="film-book" aria-controls="featured" aria-selected="false" data-run="book" href="media/films/bookNear.mp4"><img src="media/films/tabs/book.webp" width="480" height="270" alt="">Book shelving</a>
+          <a role="tab" id="film-drawer" aria-controls="featured" aria-selected="false" data-run="drawer" href="media/films/drawerBox.mp4"><img src="media/films/tabs/drawer.webp" width="480" height="270" alt="">Drawer stowing</a>
+        </div>
+      </div>
     </div>
     <div id="featured" role="tabpanel" aria-labelledby="film-assembly">
       <figure aria-label="Featured simulation">
         <video muted playsinline preload="none" tabindex="0" width="3840" height="2160"
-               poster="media/films/a280.webp" aria-label="Play or pause: Table Assembly"></video>
+               poster="media/films/a280.webp" aria-label="Play or pause: Table assembly"></video>
         <div data-parts role="group" aria-label="Choose a part"></div>
         <div id="twin" hidden>
           <div role="group" aria-label="Recorded 3D paths">
@@ -502,6 +517,7 @@
 </main>
 <footer class="wrap" id="footer">
   <a href="#top">Back to top ↑</a>
+  <p class="note">The toaster and the plate beside it are adapted from <a href="https://research.google/blog/scanned-objects-by-google-research-a-dataset-of-3d-scanned-common-household-items/" target="_blank" rel="noopener">Google Scanned Objects</a>, Google Research, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.</p>
 </footer>
 <template id="transport">
   <div class="timeline">

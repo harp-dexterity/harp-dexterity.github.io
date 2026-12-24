@@ -47,6 +47,27 @@ const standalone = {
     ['cookieToss', 'Cookie tossed onto the plate', 120, [0,32,46,56,67,83]],
     ['cookieDrop', 'Cookie served, then the spatula dropped', 101, [0,21,25,37,47,63]],
   ], 'Teacher policy in training'),
+  toast: teacherFilms(['Reaching for the bread','Lifting the slice','Turning it over the toaster','Lowering into the slot','Pressing the lever','Moving away'], [
+    ['toastLeft', 'Plate on the left', 105, [0,31,42,50,59,73]],
+    ['toastRight', 'Plate on the right', 110, [0,23,33,50,60,75]],
+    ['toastNear', 'Plate close to the toaster', 102, [0,28,37,47,56,69]],
+  ], 'Teacher policy in training'),
+  plate: teacherFilms(['Reaching for the plate','Tipping up the edge','Moving to the rack','Lowering into the slots','Letting go'], [
+    ['plateRight', 'Plate flat on the right', 211, [0,32,50,119,132]],
+    ['plateLeft', 'Plate flat on the left', 150, [0,41,56,79,88]],
+    ['plateLeaning', 'Plate leaning on the rack', 118, [0,21,32,45,57]],
+  ], 'Teacher policy in training'),
+  pour: teacherFilms(['Reaching for the jug','Lifting the jug','Pouring','Setting the jug down','Letting go'], [
+    ['pourFront', 'Jug beside the bowl', 125, [0,22,34,69,88]],
+    ['pourBack', 'Jug farther back', 137, [0,36,46,79,95]],
+  ], 'Teacher policy in training'),
+  book: teacherFilms(['Reaching for the book','Picking up the top book','Turning it upright','Fitting it between the books','Pushing it in','Moving away'], [
+    ['bookNear', 'Books near the robot', 159, [0,24,47,69,82,95]],
+    ['bookFar', 'Books near the bookcase', 160, [0,27,48,68,83,95]],
+  ], 'Teacher policy in training'),
+  drawer: teacherFilms(['Reaching for the handle','Opening the drawer','Reaching for the box','Picking up the box','Dropping it in','Closing the drawer','Moving away'], [
+    ['drawerBox', 'Box dropped in, drawer pushed shut', 97, [0,11,21,34,43,52,64]],
+  ], 'Teacher policy in training'),
 };
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {
@@ -116,6 +137,8 @@ function episodeButton(episode, index, task) {
 
 let initial = true, following = false;
 const select = taskTabs(section, tab => {
+  const strip = tab.parentElement; // On phones each group scrolls sideways.
+  strip.scrollLeft += tab.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - tab.offsetWidth) / 2;
   const run = tab.dataset.run;
   const film = media.runs[run];
   const single = film && {start:0, end:film.frames, src:tab.getAttribute('href'), title:tab.textContent.trim()};
@@ -142,14 +165,14 @@ const select = taskTabs(section, tab => {
 // The library owns #watch/ links. These frame numbers belong only to the 4K films.
 function followMoment() {
   const match = /^#moment\/(\w+)\/(\d+)$/.exec(win.location.hash) ??
-    /^#episode\/(a280|hammer|mug|cookie)\/([1-9]\d*)$/.exec(win.location.hash);
+    /^#episode\/(\w+)\/([1-9]\d*)$/.exec(win.location.hash);
   if (!match) return;
   const [,run,raw] = match;
   const byEpisode = match[0].startsWith('#episode/');
   const frame = byEpisode ? 0 : Number(raw);
   if (byEpisode) {
     const count = run === 'hammer' ? media.runs.hammer.episodes.length + hammerTeachers.length
-      : run === 'a280' ? 1 + assembly.length : standalone[run].length;
+      : run === 'a280' ? 1 + assembly.length : standalone[run]?.length ?? 0;
     if (Number(raw) > count) return;
   } else if (!(frame < media.runs[run]?.frames)) return;
   following = true;

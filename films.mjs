@@ -68,6 +68,16 @@ const standalone = {
   drawer: teacherFilms(['Reaching for the handle','Opening the drawer','Reaching for the box','Picking up the box','Dropping it in','Closing the drawer','Moving away'], [
     ['drawerBox', 'Box dropped in, drawer pushed shut', 97, [0,11,21,34,43,52,64]],
   ], 'Teacher policy in training'),
+  battery: teacherFilms(['Reaching for the battery','Lifting the battery','Moving to the holder','Pressing against the spring','Letting go'], [
+    ['batteryNear', 'Battery beside the holder', 87, [0,32,38,45,53]],
+    ['batteryRight', 'Battery on the right', 100, [0,37,42,51,59]],
+    ['batteryLeft', 'Battery on the left', 99, [0,33,37,50,58]],
+  ], 'Teacher policy in training'),
+  sweep: teacherFilms(['Reaching for the brush','Lifting the brush','Moving behind the crumbs','Sweeping into the pan','Putting the brush down','Moving away'], [
+    ['sweepTwo', 'All six crumbs in two strokes', 161, [0,30,33,50,112,131]],
+    ['sweepLeft', 'Brush farther left, two strokes', 163, [0,47,50,66,115,134]],
+    ['sweepOne', 'Brush near the robot, one stroke', 163, [0,64,70,82,108,118]],
+  ], 'Teacher policy in training'),
 };
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {

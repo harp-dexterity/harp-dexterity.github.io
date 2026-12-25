@@ -127,6 +127,10 @@ const standalone = {
     ['puzzleClose', 'Solved in seven moves, the fewest possible', 157, [0,31,44,57,69,82,97,110]],
     ['puzzleFront', 'The same episode, front view', 157, [0,31,44,57,69,82,97,110]],
   ], 'Teacher policy in training'),
+  usb: teacherFilms(['Reaching for the USB stick','Picking it up','Lining it up with the port','Pushing it in','Moving away'], [
+    ['usbClose', 'USB stick plugged into a hub, close up', 132, [0,37,52,63,78]],
+    ['usbFront', 'The same episode, front view', 132, [0,37,52,63,78]],
+  ], 'Teacher policy in training'),
   letters: [
     ...teacherFilms(['Placing the T','Placing the second O','Placing the B','Placing the first O','Placing the R','Moving away'], [
       ['lettersRobot', 'Spelling ROBOT, a word not used in training', 428, [0,80,147,245,318,388]],

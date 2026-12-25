@@ -86,11 +86,19 @@ const standalone = {
   drawer: teacherFilms(['Reaching for the handle','Opening the drawer','Reaching for the box','Picking up the box','Dropping it in','Closing the drawer','Moving away'], [
     ['drawerBox', 'Box dropped in, drawer pushed shut', 97, [0,11,21,34,43,52,64]],
   ], 'Teacher policy in training'),
+  // The first six films show the finished policy with a stiff spring; the other three are an earlier policy with a softer one.
   battery: teacherFilms(['Reaching for the battery','Lifting the battery','Moving to the holder','Pressing against the spring','Letting go'], [
-    ['batteryNear', 'Battery beside the holder', 87, [0,32,38,45,53]],
-    ['batteryRight', 'Battery on the right', 100, [0,37,42,51,59]],
-    ['batteryLeft', 'Battery on the left', 99, [0,33,37,50,58]],
-  ], 'Teacher policy in training'),
+    ['batteryDiagonalClose', 'Stiff spring, holder turned diagonally, close up', 172, [0,33,39,72,102]],
+    ['batteryDiagonal', 'The same episode, front view', 172, [0,33,39,72,102]],
+    ['batteryEndOnClose', 'Stiff spring, spring end facing the camera, close up', 176, [0,36,39,79,107]],
+    ['batteryEndOn', 'The second episode, front view', 176, [0,36,39,79,107]],
+    ['batterySideOnClose', 'Stiff spring, holder side-on, close up', 176, [0,40,44,81,112]],
+    ['batterySideOn', 'The third episode, front view', 176, [0,40,44,81,112]],
+  ], 'Teacher policy, fully trained').concat(teacherFilms(['Reaching for the battery','Lifting the battery','Moving to the holder','Pressing against the spring','Letting go'], [
+    ['batteryNear', 'Softer spring, battery beside the holder', 87, [0,32,38,45,53]],
+    ['batteryRight', 'Softer spring, battery on the right', 100, [0,37,42,51,59]],
+    ['batteryLeft', 'Softer spring, battery on the left', 99, [0,33,37,50,58]],
+  ], 'Teacher policy in training')),
   sweep: teacherFilms(['Reaching for the brush','Lifting the brush','Moving behind the crumbs','Sweeping into the pan','Putting the brush down','Moving away'], [
     ['sweepGripLeft', 'Natural grip, handle pointing left', 221, [0,38,44,70,128,139]],
     ['sweepGripBack', 'Natural grip, handle toward the robot', 189, [0,31,33,48,104,114]],

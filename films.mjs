@@ -123,6 +123,14 @@ const standalone = {
     ['puzzleClose', 'Solved in seven moves, the fewest possible', 157, [0,31,44,57,69,82,97,110]],
     ['puzzleFront', 'The same episode, front view', 157, [0,31,44,57,69,82,97,110]],
   ], 'Teacher policy in training'),
+  letters: [
+    ...teacherFilms(['Placing the T','Placing the second O','Placing the B','Placing the first O','Placing the R','Moving away'], [
+      ['lettersRobot', 'Spelling ROBOT, a word not used in training', 428, [0,80,147,245,318,388]],
+    ], 'Teacher policy in training'),
+    ...teacherFilms(['Placing the P','Placing the R','Placing the A','Placing the H','Moving away'], [
+      ['lettersHarp', 'Spelling HARP, also not used in training', 407, [0,113,185,313,367]],
+    ], 'Teacher policy in training'),
+  ],
   hangers: teacherFilms(['Hanging the red hanger','Hanging the blue hanger','Hanging the yellow hanger','Hanging the green hanger','Moving away'], [
     ['hangersOne', 'Four hangers from the table onto the rail', 317, [0,79,132,196,257]],
     ['hangersOneClose', 'The same episode, close up', 317, [0,79,132,196,257]],

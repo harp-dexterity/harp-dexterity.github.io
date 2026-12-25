@@ -150,6 +150,9 @@ const standalone = {
     ['safeEarlier', 'Another combination, earlier in training', 263, [0,67,112,133,161,188]],
     ['safeEarlierClose', 'The earlier episode, close up', 263, [0,67,112,133,161,188]],
   ], 'Teacher policy in training'),
+  tubes: teacherFilms(['Racking the green tube','Racking the orange tube','Racking the purple tube','Racking the blue tube','Racking the red tube','Racking the yellow tube','Moving away'], [
+    ['tubesSix', 'Six scattered test tubes into a rack', 518, [0,101,176,243,310,385,464]],
+  ], 'Teacher policy in training · Update 798'),
 };
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {

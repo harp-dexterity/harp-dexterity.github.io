@@ -91,6 +91,17 @@ const standalone = {
   gearbox: teacherFilms(['Placing the red gear','Placing the yellow gear','Placing the blue gear','Fitting the crank','Turning the crank','Moving away'], [
     ['gearboxClean', 'Three gears and a crank, one full turn', 322, [0,61,116,164,224,251]],
   ], 'Teacher policy in training · Update 794'),
+  wheel: [
+    ...teacherFilms(['Mounting the wheel','Starting the first nut','Starting the second nut','Starting the third nut','Tightening the first nut','Tightening the second nut','Tightening the third nut','Laying the wrench down','Moving away'], [
+      ['wheelThree', 'Three nuts; hub 1.7 times its real weight', 646, [0,65,119,180,277,386,478,561,609]],
+    ], 'Teacher policy in training'),
+    ...teacherFilms(['Mounting the wheel','Starting the first nut','Starting the second nut','Tightening the first nut','Tightening the second nut','Laying the wrench down','Moving away'], [
+      ['wheelTwo', 'Two nuts; hub 1.6 times its real weight', 480, [0,62,122,185,311,398,437]],
+    ], 'Teacher policy in training'),
+    ...teacherFilms(['Mounting the wheel','Starting the nut','Tightening the nut','Laying the wrench down','Moving away'], [
+      ['wheelOne', 'One nut; hub at its real weight', 328, [0,55,121,224,291]],
+    ], 'Teacher policy in training'),
+  ],
   sorter: [
     ...teacherFilms(['Sorting the green star','Sorting the red circle','Sorting the yellow triangle','Sorting the blue square','Moving away'], [
       ['sorterBothSides', 'Shapes on both sides of the box', 278, [0,55,103,162,238]],

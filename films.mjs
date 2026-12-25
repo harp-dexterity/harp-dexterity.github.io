@@ -23,6 +23,8 @@ const teacherFilms = (labels, takes, policy='Teacher policy') => takes.map(([nam
   src:`media/films/${name}.mp4`, poster:`media/films/${name}.webp`,
   stages:labels.map((label,i) => ({label, time:starts[i]/media.fps})),
 }));
+// Films of the finished policy first, then those from earlier in its training.
+const withFinal = (labels, final, earlier) => [...teacherFilms(labels, final), ...teacherFilms(labels, earlier, 'Teacher policy in training')];
 const hammerStages = ['Reaching for the handle','Lifting the hammer','Aligning with the tray','Inserting','Holding in place'];
 const fastHammer = teacherFilms(hammerStages, [
   ['hammerFast03', 'Right-to-left transfer', 138, [0,24,33,43,75]],
@@ -49,14 +51,19 @@ const standalone = {
     ['mugNearHolder', 'Mug on its side, right of the holder', 132, [0,24,35,55,71]],
   ], 'Teacher policy in training'),
   cookie: teacherFilms(['Reaching for the spatula','Lifting the spatula','Moving to the cookie','Sliding under the cookie','Carrying to the plate','Letting go'], [
+    ['cookieCentred', 'Cookie slid onto the middle of the plate', 120, [0,39,48,56,64,85]],
+    ['cookieOffCentre', 'Cookie slid onto the side of the plate', 122, [0,38,46,52,61,85]],
     ['cookieToss', 'Cookie tossed onto the plate', 120, [0,32,46,56,67,83]],
     ['cookieDrop', 'Cookie served, then the spatula dropped', 101, [0,21,25,37,47,63]],
   ], 'Teacher policy in training'),
-  toast: teacherFilms(['Reaching for the bread','Lifting the slice','Turning it over the toaster','Lowering into the slot','Pressing the lever','Moving away'], [
+  toast: withFinal(['Reaching for the bread','Lifting the slice','Turning it over the toaster','Lowering into the slot','Pressing the lever','Moving away'], [
+    ['toastFinalLeft', 'Plate on the left, hand relaxed at the end', 142, [0,40,51,67,78,92]],
+    ['toastFinalRight', 'Plate on the right, hand relaxed at the end', 146, [0,31,46,68,78,96]],
+  ], [
     ['toastLeft', 'Plate on the left', 105, [0,31,42,50,59,73]],
     ['toastRight', 'Plate on the right', 110, [0,23,33,50,60,75]],
     ['toastNear', 'Plate close to the toaster', 102, [0,28,37,47,56,69]],
-  ], 'Teacher policy in training'),
+  ]),
   plate: teacherFilms(['Reaching for the plate','Tipping up the edge','Moving to the rack','Lowering into the slots','Letting go'], [
     ['plateRight', 'Plate flat on the right', 211, [0,32,50,119,132]],
     ['plateLeft', 'Plate flat on the left', 150, [0,41,56,79,88]],
@@ -76,10 +83,12 @@ const standalone = {
     ['pourMixSecondFront', 'Another starting layout', 465, [0,39,44,79,95,147,193,213]],
     ['pourMixSecondAbove', 'The second episode, from above', 465, [0,39,44,79,95,147,193,213]],
   ], 'Teacher policy in training'),
-  book: teacherFilms(['Reaching for the book','Picking up the top book','Turning it upright','Fitting it between the books','Pushing it in','Moving away'], [
+  book: withFinal(['Reaching for the book','Picking up the top book','Turning it upright','Fitting it between the books','Pushing it in','Moving away'], [
+    ['bookFinal', 'A leaning neighbour pushed upright, hand relaxed at the end', 141, [0,28,42,58,70,86]],
+  ], [
     ['bookNear', 'Books near the robot', 159, [0,24,47,69,82,95]],
     ['bookFar', 'Books near the bookcase', 160, [0,27,48,68,83,95]],
-  ], 'Teacher policy in training'),
+  ]),
   // The first two films show the finished policy; the other two are from earlier in its training.
   shelve: teacherFilms(['Shelving the green book','Shelving the yellow book','Shelving the purple book','Shelving the red book','Moving away'], [
     ['shelveFinalFront', 'Four scattered books in 14 seconds, front view', 432, [0,109,173,270,350]],
@@ -168,11 +177,15 @@ const standalone = {
     ['coffeeSplit', 'Cup on the left, pod on the right', 212, [0,42,67,85,123,146,156,166]],
     ['coffeeLeft', 'Cup on the right, pod on the left', 214, [0,37,80,97,135,157,169,174]],
   ]),
-  microwave: teacherFilms(['Opening the door','Picking up the bowl','Carrying it over','Placing it on the turntable','Shutting the door','Pressing start','Moving away'], [
+  microwave: withFinal(['Opening the door','Picking up the bowl','Carrying it over','Placing it on the turntable','Shutting the door','Pressing start','Moving away'], [
+    ['microwaveFinalFar', 'Bowl farthest from the microwave', 206, [0,48,80,108,118,150,156]],
+    ['microwaveFinalMiddle', 'Bowl a little nearer', 177, [0,43,66,94,100,130,136]],
+    ['microwaveFinalNear', 'Bowl nearest the microwave', 170, [0,40,61,85,92,123,129]],
+  ], [
     ['microwaveLeft', 'Bowl on the left', 236, [0,38,74,90,118,172,179]],
     ['microwaveClose', 'Bowl close to the robot', 220, [0,32,60,80,110,160,166]],
     ['microwaveNear', 'Bowl nearer the microwave', 231, [0,34,68,83,114,170,175]],
-  ], 'Teacher policy in training'),
+  ]),
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
@@ -185,6 +198,10 @@ const standalone = {
     ['safeFrontClose', 'The same episode, close up', 221, [0,49,82,111,125,155]],
     ['safeEarlier', 'Another combination, earlier in training', 263, [0,67,112,133,161,188]],
     ['safeEarlierClose', 'The earlier episode, close up', 263, [0,67,112,133,161,188]],
+  ], 'Teacher policy in training'),
+  vinyl: teacherFilms(['Reaching for the record','Lifting the record','Lowering it onto the spindle','Reaching for the tonearm','Setting the needle down','Moving away'], [
+    ['vinylFront', 'Record on, needle down', 125, [0,21,36,50,57,72]],
+    ['vinylClose', 'The same episode, close up', 125, [0,21,36,50,57,72]],
   ], 'Teacher policy in training'),
   tubes: teacherFilms(['Racking the green tube','Racking the orange tube','Racking the purple tube','Racking the blue tube','Racking the red tube','Racking the yellow tube','Moving away'], [
     ['tubesSix', 'Six scattered test tubes into a rack', 518, [0,101,176,243,310,385,464]],

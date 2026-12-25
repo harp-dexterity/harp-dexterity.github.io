@@ -61,6 +61,12 @@ const standalone = {
     ['pourFront', 'Jug beside the bowl', 125, [0,22,34,69,88]],
     ['pourBack', 'Jug farther back', 137, [0,36,46,79,95]],
   ], 'Teacher policy in training'),
+  pourmix: teacherFilms(['Reaching for the jug','Lifting the jug','Pouring','Setting the jug down','Picking up the spatula','Mixing','Laying the spatula down','Moving away'], [
+    ['pourMixAbove', 'Twelve balls poured, then mixed with a spatula', 385, [0,31,38,71,85,136,183,201]],
+    ['pourMixFront', 'The same episode, front view', 385, [0,31,38,71,85,136,183,201]],
+    ['pourMixSecondAbove', 'Another starting layout', 465, [0,39,44,79,95,147,193,213]],
+    ['pourMixSecondFront', 'The second episode, front view', 465, [0,39,44,79,95,147,193,213]],
+  ], 'Teacher policy in training'),
   book: teacherFilms(['Reaching for the book','Picking up the top book','Turning it upright','Fitting it between the books','Pushing it in','Moving away'], [
     ['bookNear', 'Books near the robot', 159, [0,24,47,69,82,95]],
     ['bookFar', 'Books near the bookcase', 160, [0,27,48,68,83,95]],

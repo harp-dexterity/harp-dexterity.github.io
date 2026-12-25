@@ -71,10 +71,14 @@ const standalone = {
     ['bookNear', 'Books near the robot', 159, [0,24,47,69,82,95]],
     ['bookFar', 'Books near the bookcase', 160, [0,27,48,68,83,95]],
   ], 'Teacher policy in training'),
-  shelve: teacherFilms(['Shelving the green book','Shelving the purple book','Shelving the red book','Shelving the yellow book','Moving away'], [
+  // The first two films show the finished policy; the other two are from earlier in its training.
+  shelve: teacherFilms(['Shelving the green book','Shelving the yellow book','Shelving the purple book','Shelving the red book','Moving away'], [
+    ['shelveFinalFront', 'Four scattered books in 14 seconds, front view', 432, [0,109,173,270,350]],
+    ['shelveFinalSide', 'Four scattered books in 14 seconds, side view', 432, [0,109,173,270,350]],
+  ], 'Teacher policy, fully trained · Update 3997').concat(teacherFilms(['Shelving the green book','Shelving the purple book','Shelving the red book','Shelving the yellow book','Moving away'], [
     ['shelveFront', 'Four scattered books shelved, front view', 644, [0,216,319,419,564]],
     ['shelveSide', 'Same episode, side view', 644, [0,216,319,419,564]],
-  ], 'Teacher policy in training · Update 966'),
+  ], 'Teacher policy in training · Update 966')),
   drawer: teacherFilms(['Reaching for the handle','Opening the drawer','Reaching for the box','Picking up the box','Dropping it in','Closing the drawer','Moving away'], [
     ['drawerBox', 'Box dropped in, drawer pushed shut', 97, [0,11,21,34,43,52,64]],
   ], 'Teacher policy in training'),

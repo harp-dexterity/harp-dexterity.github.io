@@ -38,6 +38,9 @@ const hammerTeachers = teacherFilms(hammerStages, [
 ]).concat(fastHammer);
 // Recorded while these teachers were still training, so the captions say so.
 const standalone = {
+  tablecycle: teacherFilms(['First leg on','Second leg on','Third leg on','Fourth leg on','Flipping over','Flipping back','First leg off','Second leg off','Third leg off','Fourth leg off'], [
+    ['tableCycle', 'Table built, flipped, flipped back and taken apart by one policy', 1278, [0,159,290,424,592,652,728,845,1022,1157]],
+  ], 'Teacher policy in training · Update 400'),
   mug: teacherFilms(['Reaching for the mug','Lifting the mug','Moving to the peg','Threading the handle','Letting go'], [
     ['mugInverted', 'Mug starts upside down', 160, [0,37,47,58,72]],
     ['mugTurnedHandle', 'Upside down, handle turned', 131, [0,30,38,55,69]],
@@ -191,8 +194,11 @@ const standalone = {
 const closeup = figure.querySelector('#closeup'), pen = closeup.getContext('2d');
 const toggleCloseup = figure.querySelector('[aria-controls="closeup"]');
 let hand, closeupOpen = true;
-function drawCloseup(time = video.currentTime) {
+function drawCloseup(time) {
   if (!hand || closeup.hidden || video.readyState < 2) return;
+  // While seeking, the clock is already at the new time but the picture is still the old one.
+  if (time === undefined && video.seeking) return;
+  time ??= video.currentTime;
   const {path,width} = hand, last = path.length/2 - 1;
   const at = Math.min(last,time*media.fps/step), i = Math.min(last - 1,Math.floor(at));
   const [x,y] = [0,1].map(k => (path[2*i+k] + (at-i)*(path[2*i+2+k] - path[2*i+k]))/1000);

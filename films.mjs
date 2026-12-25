@@ -199,6 +199,10 @@ const standalone = {
     ['safeEarlier', 'Another combination, earlier in training', 263, [0,67,112,133,161,188]],
     ['safeEarlierClose', 'The earlier episode, close up', 263, [0,67,112,133,161,188]],
   ], 'Teacher policy in training'),
+  tongs: teacherFilms(['Reaching for the tongs','Picking up the tongs','Serving the first dumpling','Serving the second dumpling','Serving the third dumpling','Laying the tongs down','Moving away'], [
+    ['tongsFront', 'Three dumplings from the steamer to the plate', 228, [0,30,46,67,106,145,159]],
+    ['tongsClose', 'The same episode, close up', 228, [0,30,46,67,106,145,159]],
+  ], 'Teacher policy in training'),
   vinyl: teacherFilms(['Reaching for the record','Lifting the record','Lowering it onto the spindle','Reaching for the tonearm','Setting the needle down','Moving away'], [
     ['vinylFront', 'Record on, needle down', 125, [0,21,36,50,57,72]],
     ['vinylClose', 'The same episode, close up', 125, [0,21,36,50,57,72]],

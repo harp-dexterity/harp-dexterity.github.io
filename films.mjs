@@ -69,10 +69,13 @@ const standalone = {
     ['plateLeft', 'Plate flat on the left', 150, [0,41,56,79,88]],
     ['plateLeaning', 'Plate leaning on the rack', 118, [0,21,32,45,57]],
   ], 'Teacher policy in training'),
-  dishes: teacherFilms(['Racking the first plate','Racking the second plate','Racking the third plate','Racking the mug','Racking the bowl','Moving away'], [
+  dishes: withFinal(['Racking the first plate','Racking the second plate','Racking the third plate','Racking the mug','Racking the bowl','Moving away'], [
+    ['dishesFinalOne', 'Three plates, a mug and a bowl put away', 433, [0,59,121,190,266,356]],
+    ['dishesFinalTwo', 'Another starting layout, all five put away', 459, [0,104,161,234,328,383]],
+  ], [
     ['dishesMugDown', 'Three plates, a mug and a bowl put away; the mug starts on its side', 506, [0,48,105,162,288,378]],
     ['dishesMugUp', 'Another starting layout, with the mug upright', 389, [0,48,108,162,264,327]],
-  ], 'Teacher policy in training · Update 1000'),
+  ]),
   pour: teacherFilms(['Reaching for the jug','Lifting the jug','Pouring','Setting the jug down','Letting go'], [
     ['pourFront', 'Jug beside the bowl', 125, [0,22,34,69,88]],
     ['pourBack', 'Jug farther back', 137, [0,36,46,79,95]],
@@ -108,14 +111,16 @@ const standalone = {
     ['batterySideOn', 'Stiff spring, holder side-on', 176, [0,40,44,81,112]],
     ['batterySideOnClose', 'The third episode, close up', 176, [0,40,44,81,112]],
   ], 'Teacher policy, fully trained'),
-  sweep: teacherFilms(['Reaching for the brush','Lifting the brush','Moving behind the crumbs','Sweeping into the pan','Putting the brush down','Moving away'], [
+  sweep: withFinal(['Reaching for the brush','Lifting the brush','Moving behind the crumbs','Sweeping into the pan','Putting the brush down','Moving away'], [
+    ['sweepFinal', 'All six crumbs in two strokes, thumb toward the bristles', 193, [0,41,64,86,145,153]],
+  ], [
     ['sweepGripLeft', 'Natural grip, handle pointing left', 221, [0,38,44,70,128,139]],
     ['sweepGripBack', 'Natural grip, handle toward the robot', 189, [0,31,33,48,104,114]],
     ['sweepGripRight', 'Natural grip, handle pointing right', 205, [0,67,73,99,146,155]],
     ['sweepTwo', 'All six crumbs in two strokes', 161, [0,30,33,50,112,131]],
     ['sweepLeft', 'Brush farther left, two strokes', 163, [0,47,50,66,115,134]],
     ['sweepOne', 'Brush near the robot, one stroke', 163, [0,64,70,82,108,118]],
-  ], 'Teacher policy in training'),
+  ]),
   gearbox: [
     ...teacherFilms(['Placing the red gear','Placing the yellow gear','Placing the blue gear','Fitting the crank','Turning the crank','Moving away'], [
       ['gearboxFinalOne', 'Three gears and a crank, one full turn', 319, [0,87,137,209,235,280]],
@@ -212,12 +217,15 @@ const standalone = {
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
-  soup: teacherFilms(['Taking the lid off','Taking the ladle','Filling the first bowl','Filling the second bowl','Putting the ladle back','Putting the lid back on','Moving away'], [
+  soup: withFinal(['Taking the lid off','Taking the ladle','Filling the first bowl','Filling the second bowl','Putting the ladle back','Putting the lid back on','Moving away'], [
+    ['soupFinalFront', 'Three pieces in each bowl, lid set down gently', 336, [0,58,107,159,210,242,296]],
+    ['soupFinalTop', 'The same episode, from above', 336, [0,58,107,159,210,242,296]],
+  ], [
     ['soupCleanFront', 'Two bowls served, ladle and lid back in place', 304, [0,58,94,153,202,226,270]],
     ['soupCleanTop', 'The same episode, from above', 304, [0,58,94,153,202,226,270]],
     ['soupFront', 'Earlier in training: two bowls served, lid back on; the ladle tips over the rim of its holder when picked up', 398, [0,59,113,187,268,298,362]],
     ['soupTop', 'The earlier episode, from above', 398, [0,59,113,187,268,298,362]],
-  ], 'Teacher policy in training'),
+  ]),
   safe: teacherFilms(['Dialling the first number','Dialling the second number','Dialling the third number','Turning the handle','Opening the door','Moving away'], [
     ['safeFront', 'Three numbers dialled, door opened', 221, [0,49,82,111,125,155]],
     ['safeFrontClose', 'The same episode, close up', 221, [0,49,82,111,125,155]],

@@ -175,6 +175,11 @@ const standalone = {
     ['ethernetWide', 'Ethernet cable plugged into a switch until it latches', 148, [0,60,86,95,105]],
     ['ethernetClose', 'The same episode, close up', 148, [0,60,86,95,105]],
   ]),
+  centrifuge: teacherFilms(['Taking the first tube','Seating it in the rotor','Taking the second tube','Seating the second tube','Shutting the lid','Pressing start','Moving away'], [
+    ['centrifugeFront', 'Two tubes loaded, lid shut, rotor started', 259, [0,33,58,80,110,148,159]],
+    ['centrifugeClose', 'The same episode, close up', 259, [0,33,58,80,110,148,159]],
+    ['centrifugeSecond', 'Another start', 252, [0,35,59,78,100,135,143]],
+  ]),
   spintop: teacherFilms(['Reaching for the stem','Lifting the top','Standing it on its tip','Spinning it','Letting go','Spinning by itself'], [
     ['spinTopMetalFront', 'Picked up, spun with the fingers, left spinning', 218, [0,36,52,62,66,95]],
     ['spinTopMetalClose', 'The same episode, close up', 218, [0,36,52,62,66,95]],

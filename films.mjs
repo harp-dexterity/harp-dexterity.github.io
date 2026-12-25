@@ -65,6 +65,10 @@ const standalone = {
     ['bookNear', 'Books near the robot', 159, [0,24,47,69,82,95]],
     ['bookFar', 'Books near the bookcase', 160, [0,27,48,68,83,95]],
   ], 'Teacher policy in training'),
+  shelve: teacherFilms(['Shelving the green book','Shelving the purple book','Shelving the red book','Shelving the yellow book','Moving away'], [
+    ['shelveFront', 'Four scattered books shelved, front view', 644, [0,216,319,419,564]],
+    ['shelveSide', 'Same episode, side view', 644, [0,216,319,419,564]],
+  ], 'Teacher policy in training · Update 966'),
   drawer: teacherFilms(['Reaching for the handle','Opening the drawer','Reaching for the box','Picking up the box','Dropping it in','Closing the drawer','Moving away'], [
     ['drawerBox', 'Box dropped in, drawer pushed shut', 97, [0,11,21,34,43,52,64]],
   ], 'Teacher policy in training'),

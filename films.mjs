@@ -164,10 +164,13 @@ const standalone = {
     ['usbFront', 'USB stick plugged into a hub', 132, [0,37,52,63,78]],
     ['usbClose', 'The same episode, close up', 132, [0,37,52,63,78]],
   ], 'Teacher policy in training'),
-  powerstrip: teacherFilms(['Plugging in the charger','Plugging in the flat plug','Plugging in the round plug','Moving away'], [
-    ['powerStripFront', 'Three plugs into a loose power strip', 384, [0,114,222,339]],
-    ['powerStripClose', 'The same episode, close up', 384, [0,114,222,339]],
-  ], 'Teacher policy in training · Update 1575'),
+  powerstrip: withFinal(['Plugging in the charger','Plugging in the flat plug','Plugging in the round plug','Moving away'], [
+    ['powerStripFinalFront', 'Three plugs into a loose power strip', 298, [0,111,188,264]],
+    ['powerStripFinalClose', 'The same episode, close up', 298, [0,111,188,264]],
+  ], [
+    ['powerStripFront', 'An earlier version of the policy', 384, [0,114,222,339]],
+    ['powerStripClose', 'The earlier version, close up', 384, [0,114,222,339]],
+  ]),
   letters: [
     ...teacherFilms(['Spelling CHRISTMAS','Spelling MERRY','Moving away'], [
       ['lettersChristmas', 'Spelling MERRY CHRISTMAS, last letter first', 1226, [0,725,1153]],

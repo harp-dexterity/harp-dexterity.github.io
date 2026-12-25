@@ -187,6 +187,10 @@ const standalone = {
     ['spinTopWoodClose', 'The painted top, close up', 218, [0,36,52,62,66,95]],
   ]),
   letters: [
+    ...teacherFilms(['Spelling MERRY','Spelling CHRISTMAS','Moving away'], [
+      ['lettersOrder', 'Spelling MERRY CHRISTMAS in reading order', 1007, [0,336,971]],
+      ['lettersOrderClose', 'The same episode, close up', 1007, [0,336,971]],
+    ], 'Teacher policy in training'),
     ...teacherFilms(['Spelling CHRISTMAS','Spelling MERRY','Moving away'], [
       ['lettersChristmas', 'Spelling MERRY CHRISTMAS, last letter first', 1226, [0,725,1153]],
     ]),

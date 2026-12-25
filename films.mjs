@@ -84,6 +84,9 @@ const standalone = {
     ['batteryLeft', 'Battery on the left', 99, [0,33,37,50,58]],
   ], 'Teacher policy in training'),
   sweep: teacherFilms(['Reaching for the brush','Lifting the brush','Moving behind the crumbs','Sweeping into the pan','Putting the brush down','Moving away'], [
+    ['sweepGripLeft', 'Natural grip, handle pointing left', 221, [0,38,44,70,128,139]],
+    ['sweepGripBack', 'Natural grip, handle toward the robot', 189, [0,31,33,48,104,114]],
+    ['sweepGripRight', 'Natural grip, handle pointing right', 205, [0,67,73,99,146,155]],
     ['sweepTwo', 'All six crumbs in two strokes', 161, [0,30,33,50,112,131]],
     ['sweepLeft', 'Brush farther left, two strokes', 163, [0,47,50,66,115,134]],
     ['sweepOne', 'Brush near the robot, one stroke', 163, [0,64,70,82,108,118]],

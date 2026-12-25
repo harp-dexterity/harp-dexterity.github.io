@@ -57,6 +57,10 @@ const standalone = {
     ['plateLeft', 'Plate flat on the left', 150, [0,41,56,79,88]],
     ['plateLeaning', 'Plate leaning on the rack', 118, [0,21,32,45,57]],
   ], 'Teacher policy in training'),
+  dishes: teacherFilms(['Racking the first plate','Racking the second plate','Racking the third plate','Racking the mug','Racking the bowl','Moving away'], [
+    ['dishesMugDown', 'Three plates, a mug and a bowl put away; the mug starts on its side', 506, [0,48,105,162,288,378]],
+    ['dishesMugUp', 'Another starting layout, with the mug upright', 389, [0,48,108,162,264,327]],
+  ], 'Teacher policy in training · Update 1000'),
   pour: teacherFilms(['Reaching for the jug','Lifting the jug','Pouring','Setting the jug down','Letting go'], [
     ['pourFront', 'Jug beside the bowl', 125, [0,22,34,69,88]],
     ['pourBack', 'Jug farther back', 137, [0,36,46,79,95]],

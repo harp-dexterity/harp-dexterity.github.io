@@ -93,6 +93,12 @@ const standalone = {
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
+  safe: teacherFilms(['Dialling the first number','Dialling the second number','Dialling the third number','Turning the handle','Opening the door','Moving away'], [
+    ['safeFront', 'Three numbers dialled, door opened', 221, [0,49,82,111,125,155]],
+    ['safeFrontClose', 'The same episode, close up', 221, [0,49,82,111,125,155]],
+    ['safeEarlier', 'Another combination, earlier in training', 263, [0,67,112,133,161,188]],
+    ['safeEarlierClose', 'The earlier episode, close up', 263, [0,67,112,133,161,188]],
+  ], 'Teacher policy in training'),
 };
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {

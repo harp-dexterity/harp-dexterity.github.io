@@ -164,6 +164,15 @@ const standalone = {
     ['powerStripClose', 'The same episode, close up', 384, [0,114,222,339]],
   ], 'Teacher policy in training · Update 1575'),
   letters: [
+    ...teacherFilms(['Spelling CHRISTMAS','Spelling MERRY','Moving away'], [
+      ['lettersChristmas', 'Spelling MERRY CHRISTMAS, last letter first', 1226, [0,725,1153]],
+    ]),
+    ...teacherFilms(['Placing the D','Placing the E','Placing the X','Moving away'], [
+      ['lettersDex', 'Spelling DEX', 269, [0,66,145,218]],
+    ], 'Teacher policy in training'),
+    ...teacherFilms(['Taking out the 6','Placing the 7','Moving away'], [
+      ['lettersYear', 'Turning 2026 into 2027', 330, [0,176,272]],
+    ], 'Teacher policy in training'),
     ...teacherFilms(['Placing the T','Placing the second O','Placing the B','Placing the first O','Placing the R','Moving away'], [
       ['lettersRobot', 'Spelling ROBOT, a word not used in training', 428, [0,80,147,245,318,388]],
     ], 'Teacher policy in training'),

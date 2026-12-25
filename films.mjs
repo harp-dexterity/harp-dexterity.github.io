@@ -235,6 +235,10 @@ const standalone = {
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
+  labbottle: teacherFilms(['Unscrewing the cap','Setting the cap down','Picking up the tube','Pouring in the beads','Standing the tube back','Fetching the cap','Screwing it back on','Moving away'], [
+    ['labBottleWide', 'Opened, filled and closed again', 286, [0,43,77,101,139,164,205,245]],
+    ['labBottleClose', 'The same episode, close up', 286, [0,43,77,101,139,164,205,245]],
+  ]),
   spray: teacherFilms(['Reaching and lifting','First pull of the trigger','Second pull','Third pull','Standing it back','Moving away'], [
     ['sprayWide', 'Three trigger pulls, aimed at the ring', 106, [0,41,48,55,59,66]],
     ['sprayClose', 'The same episode, close up', 106, [0,41,48,55,59,66]],

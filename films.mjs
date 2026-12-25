@@ -96,6 +96,9 @@ const standalone = {
       ['sorterBehind', 'Green star starts behind the box', 476, [0,109,179,260,339]],
     ], 'Teacher policy in training'),
   ],
+  hanoi: teacherFilms(['Moves 1 to 3','Move 4: the large disc','Moves 5 to 7','After the last move'], [
+    ['hanoiSolve', 'All seven moves from the start; the arm does not yet settle afterwards', 948, [0,154,203,347]],
+  ], 'Teacher policy in training'),
   coffee: teacherFilms(['Reaching for the cup','Placing the cup','Opening the lever','Fetching the pod','Loading the pod','Closing the lever','Pressing the button','Moving away'], [
     ['coffeeRight', 'Cup placed, pod loaded, button pressed', 201, [0,35,58,76,116,140,150,157]],
     ['coffeeSplit', 'Cup on the left, pod on the right', 212, [0,42,67,85,123,146,156,166]],

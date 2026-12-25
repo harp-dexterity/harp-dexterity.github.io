@@ -137,6 +137,10 @@ const standalone = {
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
+  soup: teacherFilms(['Taking the lid off','Taking the ladle','Filling the first bowl','Filling the second bowl','Putting the ladle back','Putting the lid back on','Moving away'], [
+    ['soupTop', 'Two bowls served, lid back on; the ladle tips over the rim of its holder when picked up', 398, [0,59,113,187,268,298,362]],
+    ['soupFront', 'The same episode, from the front', 398, [0,59,113,187,268,298,362]],
+  ], 'Teacher policy in training'),
   safe: teacherFilms(['Dialling the first number','Dialling the second number','Dialling the third number','Turning the handle','Opening the door','Moving away'], [
     ['safeFront', 'Three numbers dialled, door opened', 221, [0,49,82,111,125,155]],
     ['safeFrontClose', 'The same episode, close up', 221, [0,49,82,111,125,155]],

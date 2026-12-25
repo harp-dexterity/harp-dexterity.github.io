@@ -92,6 +92,9 @@ const standalone = {
     ...teacherFilms(['Sorting the blue square','Sorting the yellow triangle','Sorting the green star','Sorting the red circle','Moving away'], [
       ['sorterOneSide', 'All four shapes on one side', 282, [0,48,109,187,243]],
     ], 'Teacher policy in training'),
+    ...teacherFilms(['Sorting the green star','Sorting the red circle','Sorting the blue square','Sorting the yellow triangle','Moving away'], [
+      ['sorterBehind', 'Green star starts behind the box', 476, [0,109,179,260,339]],
+    ], 'Teacher policy in training'),
   ],
   coffee: teacherFilms(['Reaching for the cup','Placing the cup','Opening the lever','Fetching the pod','Loading the pod','Closing the lever','Pressing the button','Moving away'], [
     ['coffeeRight', 'Cup placed, pod loaded, button pressed', 201, [0,35,58,76,116,140,150,157]],

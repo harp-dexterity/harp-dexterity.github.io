@@ -171,6 +171,16 @@ const standalone = {
     ['powerStripFront', 'An earlier version of the policy', 384, [0,114,222,339]],
     ['powerStripClose', 'The earlier version, close up', 384, [0,114,222,339]],
   ]),
+  ethernet: teacherFilms(['Reaching for the plug','Lifting and turning it','Lining it up with the port','Pushing it in','Moving away'], [
+    ['ethernetWide', 'Ethernet cable plugged into a switch until it latches', 148, [0,60,86,95,105]],
+    ['ethernetClose', 'The same episode, close up', 148, [0,60,86,95,105]],
+  ]),
+  spintop: teacherFilms(['Reaching for the stem','Lifting the top','Standing it on its tip','Spinning it','Letting go','Spinning by itself'], [
+    ['spinTopMetalFront', 'Picked up, spun with the fingers, left spinning', 218, [0,36,52,62,66,95]],
+    ['spinTopMetalClose', 'The same episode, close up', 218, [0,36,52,62,66,95]],
+    ['spinTopWoodFront', 'The same episode with a painted wooden top', 218, [0,36,52,62,66,95]],
+    ['spinTopWoodClose', 'The painted top, close up', 218, [0,36,52,62,66,95]],
+  ]),
   letters: [
     ...teacherFilms(['Spelling CHRISTMAS','Spelling MERRY','Moving away'], [
       ['lettersChristmas', 'Spelling MERRY CHRISTMAS, last letter first', 1226, [0,725,1153]],

@@ -85,11 +85,24 @@ const standalone = {
   gearbox: teacherFilms(['Placing the red gear','Placing the yellow gear','Placing the blue gear','Fitting the crank','Turning the crank','Moving away'], [
     ['gearboxClean', 'Three gears and a crank, one full turn', 322, [0,61,116,164,224,251]],
   ], 'Teacher policy in training · Update 794'),
+  sorter: [
+    ...teacherFilms(['Sorting the green star','Sorting the red circle','Sorting the yellow triangle','Sorting the blue square','Moving away'], [
+      ['sorterBothSides', 'Shapes on both sides of the box', 278, [0,55,103,162,238]],
+    ], 'Teacher policy in training'),
+    ...teacherFilms(['Sorting the blue square','Sorting the yellow triangle','Sorting the green star','Sorting the red circle','Moving away'], [
+      ['sorterOneSide', 'All four shapes on one side', 282, [0,48,109,187,243]],
+    ], 'Teacher policy in training'),
+  ],
   coffee: teacherFilms(['Reaching for the cup','Placing the cup','Opening the lever','Fetching the pod','Loading the pod','Closing the lever','Pressing the button','Moving away'], [
     ['coffeeRight', 'Cup placed, pod loaded, button pressed', 201, [0,35,58,76,116,140,150,157]],
     ['coffeeSplit', 'Cup on the left, pod on the right', 212, [0,42,67,85,123,146,156,166]],
     ['coffeeLeft', 'Cup on the right, pod on the left', 214, [0,37,80,97,135,157,169,174]],
   ]),
+  microwave: teacherFilms(['Opening the door','Picking up the bowl','Carrying it over','Placing it on the turntable','Shutting the door','Pressing start','Moving away'], [
+    ['microwaveLeft', 'Bowl on the left', 236, [0,38,74,90,118,172,179]],
+    ['microwaveClose', 'Bowl close to the robot', 220, [0,32,60,80,110,160,166]],
+    ['microwaveNear', 'Bowl nearer the microwave', 231, [0,34,68,83,114,170,175]],
+  ], 'Teacher policy in training'),
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),

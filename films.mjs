@@ -39,7 +39,7 @@ const hammerTeachers = teacherFilms(hammerStages, [
 // Recorded while these teachers were still training, so the captions say so.
 const standalone = {
   tablecycle: teacherFilms(['First leg on','Second leg on','Third leg on','Fourth leg on','Flipping over','Flipping back','First leg off','Second leg off','Third leg off','Fourth leg off'], [
-    ['tableCycle', 'Table built, flipped, flipped back and taken apart by one policy', 1278, [0,159,290,424,592,652,728,845,1022,1157]],
+    ['tableCycle', 'Table assembly and disassembly by one policy', 1278, [0,159,290,424,592,652,728,845,1022,1157]],
   ], 'Teacher policy in training · Update 400'),
   mug: teacherFilms(['Reaching for the mug','Lifting the mug','Moving to the peg','Threading the handle','Letting go'], [
     ['mugInverted', 'Mug starts upside down', 160, [0,37,47,58,72]],

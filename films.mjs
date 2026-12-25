@@ -238,7 +238,8 @@ new IntersectionObserver(([entry]) => {
     player.pause();
     return;
   }
-  if (firstView && automatic && !video.src && !video.hasAttribute('aria-busy')) player.play();
+  // A direct link may have started the film, and the check above paused it, before the page scrolled here.
+  if (firstView && automatic) player.play();
   firstView = false;
 }, {threshold:.25}).observe(video);
 

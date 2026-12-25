@@ -116,6 +116,14 @@ const standalone = {
   hanoi: teacherFilms(['Moves 1 to 3','Move 4: the large disc','Moves 5 to 7','Letting go of the last disc'], [
     ['hanoiLetGo', 'All seven moves from the start, up to letting go of the last disc', 345, [0,154,203,330]],
   ], 'Teacher policy in training'),
+  hangers: teacherFilms(['Hanging the red hanger','Hanging the blue hanger','Hanging the yellow hanger','Hanging the green hanger','Moving away'], [
+    ['hangersOne', 'Four hangers from the table onto the rail', 317, [0,79,132,196,257]],
+    ['hangersOneClose', 'The same episode, close up', 317, [0,79,132,196,257]],
+    ['hangersTwo', 'A second run', 399, [0,84,140,205,266]],
+    ['hangersTwoClose', 'The second run, close up', 399, [0,84,140,205,266]],
+    ['hangersThree', 'A third run', 315, [0,75,129,193,252]],
+    ['hangersThreeClose', 'The third run, close up', 315, [0,75,129,193,252]],
+  ], 'Teacher policy in training · Update 600'),
   coffee: teacherFilms(['Reaching for the cup','Placing the cup','Opening the lever','Fetching the pod','Loading the pod','Closing the lever','Pressing the button','Moving away'], [
     ['coffeeRight', 'Cup placed, pod loaded, button pressed', 201, [0,35,58,76,116,140,150,157]],
     ['coffeeSplit', 'Cup on the left, pod on the right', 212, [0,42,67,85,123,146,156,166]],

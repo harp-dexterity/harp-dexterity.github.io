@@ -1,9 +1,11 @@
 import media from './media/films/index.mjs';
+import { hands, step } from './media/films/hands.mjs';
 import runs from './media/runs/index.mjs?v=2';
 import { filmPlayer } from './library.mjs?v=films4';
-import { taskTabs } from './students.mjs?v=films1';
+import { taskTabs } from './students.mjs?v=films2';
 import { timestamp } from './timeline.mjs?v=parts3';
 
+const win = document.defaultView;
 const section = document.querySelector('#films');
 const figure = section.querySelector('figure');
 const video = figure.querySelector('video');
@@ -185,6 +187,34 @@ const standalone = {
     ['tubesSix', 'Six scattered test tubes into a rack', 518, [0,101,176,243,310,385,464]],
   ], 'Teacher policy in training · Update 798'),
 };
+// Close-ups are cropped live from the 4K film itself, so they stay in sync and add no download.
+const closeup = figure.querySelector('#closeup'), pen = closeup.getContext('2d');
+const toggleCloseup = figure.querySelector('[aria-controls="closeup"]');
+let hand, closeupOpen = true;
+function drawCloseup(time = video.currentTime) {
+  if (!hand || closeup.hidden || video.readyState < 2) return;
+  const {path,width} = hand, last = path.length/2 - 1;
+  const at = Math.min(last,time*media.fps/step), i = Math.min(last - 1,Math.floor(at));
+  const [x,y] = [0,1].map(k => (path[2*i+k] + (at-i)*(path[2*i+2+k] - path[2*i+k]))/1000);
+  const side = width*video.videoWidth;
+  const size = Math.round(Math.min(side,closeup.clientWidth*win.devicePixelRatio));
+  if (closeup.width !== size) closeup.width = closeup.height = size;
+  pen.drawImage(video,x*video.videoWidth-side/2,y*video.videoHeight-side/2,side,side,0,0,size,size);
+}
+function showCloseup() {
+  toggleCloseup.hidden = !hand;
+  closeup.hidden = !hand || !closeupOpen;
+  closeup.classList.toggle('left',Boolean(hand?.left));
+  toggleCloseup.setAttribute('aria-checked',String(closeupOpen));
+  drawCloseup();
+}
+toggleCloseup.onclick = () => { closeupOpen = !closeupOpen; showCloseup(); };
+if (video.requestVideoFrameCallback) {
+  const next = (now,{mediaTime}) => { drawCloseup(mediaTime); video.requestVideoFrameCallback(next); };
+  video.requestVideoFrameCallback(next);
+  // A frame can be presented just before it may be read, which matters while paused.
+  for (const event of ['loadeddata','seeked']) video.addEventListener(event,() => drawCloseup());
+}
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {
   run = episode.run;
@@ -193,7 +223,15 @@ const player = filmPlayer(figure, (episode, seconds) => {
   frame = Math.min(episode.end - 1, episode.start + Math.floor(seconds * media.fps + 1e-6));
   if (!twin.hidden) draw(run, frame);
 });
-const win = document.defaultView;
+figure.querySelector('.transport select').before(toggleCloseup);
+// A short stage has no room for its name under the bar. The name still shows above the bar while it plays.
+const labels = figure.querySelector('.phases');
+function fitLabels() {
+  for (const label of labels.children) label.classList.remove('tight');
+  const tight = [...labels.children].filter(label => label.scrollWidth > label.clientWidth || label.offsetHeight > 40);
+  for (const label of tight) label.classList.add('tight');
+}
+new ResizeObserver(fitLabels).observe(labels);
 const automatic = !win.matchMedia('(prefers-reduced-motion: reduce)').matches &&
   !win.navigator.connection?.saveData;
 
@@ -227,13 +265,21 @@ function load(episode, position, autoplay) {
   toggleTwin.hidden = !episode.run || !win.WebGL2RenderingContext;
   if (toggleTwin.hidden) showTwin(false);
   video.setAttribute('aria-label',`Play or pause: ${episode.title}`);
+  if (video.dataset.clip !== episode.src) {
+    pen.clearRect(0,0,closeup.width,closeup.height);
+    hand = video.requestVideoFrameCallback && hands[episode.src.split('/').pop().replace('.mp4','')];
+    showCloseup();
+  }
   for (const button of choices.children) {
     button.setAttribute('aria-pressed',String(button.dataset.clip === episode.src));
   }
   if (video.dataset.clip === episode.src) {
     player.seek(position);
     if (autoplay) player.play();
-  } else player.load(episode, position, autoplay);
+  } else {
+    player.load(episode, position, autoplay);
+    fitLabels();
+  }
 }
 
 function episodeButton(episode, index, task) {
@@ -251,29 +297,35 @@ function episodeButton(episode, index, task) {
   return button;
 }
 
-// Arrows and faded edges appear only when a group has more tasks than fit.
-for (const group of section.querySelectorAll('.film-group')) {
-  const strip = group.querySelector('div'), arrows = group.querySelector('nav');
-  const [back,on] = arrows.children;
-  const update = () => {
-    const end = strip.scrollWidth - strip.clientWidth;
-    arrows.hidden = end < 2;
-    back.disabled = strip.scrollLeft < 2;
-    on.disabled = strip.scrollLeft > end - 2;
-    strip.classList.toggle('more-before',!back.disabled);
-    strip.classList.toggle('more-after',!on.disabled);
+// One kind of task shows at a time, so every task fits without scrolling sideways. "All" shows them together.
+const groups = [...section.querySelectorAll('.film-group')];
+const kinds = section.querySelector('.film-kinds');
+const tasks = section.querySelector('.film-tabs');
+let everything = false;
+function showKind(group) {
+  for (const item of groups) item.hidden = !everything && item !== group;
+  tasks.classList.toggle('everything',everything);
+  for (const [i,button] of [...kinds.children].entries()) {
+    button.setAttribute('aria-pressed',String(everything ? i === groups.length : groups[i] === group));
+  }
+}
+for (const group of [...groups,null]) {
+  const button = document.createElement('button'), count = document.createElement('small');
+  button.type = 'button';
+  count.textContent = (group ?? tasks).querySelectorAll('[role=tab]').length;
+  button.append(group?.dataset.kind ?? 'All tasks',' ',count);
+  button.onclick = () => {
+    everything = !group;
+    const current = tasks.querySelector('[aria-selected=true]').closest('.film-group');
+    showKind(group ?? current);
+    if (group && group !== current) group.querySelector('[role=tab]').click();
   };
-  const turn = way => strip.scrollBy({left:way*strip.clientWidth*.8, behavior:automatic ? 'smooth' : 'auto'});
-  back.onclick = () => turn(-1);
-  on.onclick = () => turn(1);
-  strip.addEventListener('scroll',update,{passive:true});
-  new ResizeObserver(update).observe(strip);
+  kinds.append(button);
 }
 
 let initial = true, following = false;
 const select = taskTabs(section, tab => {
-  const strip = tab.parentElement; // On phones each group scrolls sideways.
-  strip.scrollLeft += tab.getBoundingClientRect().left - strip.getBoundingClientRect().left - (strip.clientWidth - tab.offsetWidth) / 2;
+  showKind(tab.closest('.film-group'));
   const run = tab.dataset.run;
   const film = media.runs[run];
   const single = film && {start:0, end:film.frames, src:tab.getAttribute('href'), title:tab.textContent.trim()};

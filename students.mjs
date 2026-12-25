@@ -19,7 +19,7 @@ export function taskTabs(section, change) {
     }
     change(tab);
   }
-  for (const [index,tab] of tabs.entries()) {
+  for (const tab of tabs) {
     tab.onclick = event => {
       if (tab.href && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
       event.preventDefault();
@@ -30,10 +30,11 @@ export function taskTabs(section, change) {
     // Manual activation lets keyboard users inspect tabs without fetching movies.
     tab.onkeydown = event => {
       if (tab.href && event.key === ' ') { event.preventDefault(); tab.click(); return; }
-      const target = {ArrowLeft:index-1, ArrowRight:index+1, ArrowUp:index-1, ArrowDown:index+1, Home:0, End:tabs.length-1}[event.key];
+      const shown = tabs.filter(item => item.offsetParent), here = shown.indexOf(tab);
+      const target = {ArrowLeft:here-1, ArrowRight:here+1, ArrowUp:here-1, ArrowDown:here+1, Home:0, End:shown.length-1}[event.key];
       if (target === undefined) return;
       event.preventDefault();
-      tabs[(target + tabs.length) % tabs.length].focus();
+      shown[(target + shown.length) % shown.length].focus();
     };
   }
   function follow() {

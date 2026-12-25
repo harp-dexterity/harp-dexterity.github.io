@@ -78,6 +78,9 @@ const standalone = {
     ['sweepLeft', 'Brush farther left, two strokes', 163, [0,47,50,66,115,134]],
     ['sweepOne', 'Brush near the robot, one stroke', 163, [0,64,70,82,108,118]],
   ], 'Teacher policy in training'),
+  gearbox: teacherFilms(['Placing the red gear','Placing the yellow gear','Placing the blue gear','Fitting the crank','Turning the crank','Moving away'], [
+    ['gearboxClean', 'Three gears and a crank, one full turn', 322, [0,61,116,164,224,251]],
+  ], 'Teacher policy in training · Update 794'),
   coffee: teacherFilms(['Reaching for the cup','Placing the cup','Opening the lever','Fetching the pod','Loading the pod','Closing the lever','Pressing the button','Moving away'], [
     ['coffeeRight', 'Cup placed, pod loaded, button pressed', 201, [0,35,58,76,116,140,150,157]],
   ]),

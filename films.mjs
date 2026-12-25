@@ -68,10 +68,10 @@ const standalone = {
     ['pourBack', 'Jug farther back', 137, [0,36,46,79,95]],
   ], 'Teacher policy in training'),
   pourmix: teacherFilms(['Reaching for the jug','Lifting the jug','Pouring','Setting the jug down','Picking up the spatula','Mixing','Laying the spatula down','Moving away'], [
-    ['pourMixAbove', 'Twelve balls poured, then mixed with a spatula', 385, [0,31,38,71,85,136,183,201]],
-    ['pourMixFront', 'The same episode, front view', 385, [0,31,38,71,85,136,183,201]],
-    ['pourMixSecondAbove', 'Another starting layout', 465, [0,39,44,79,95,147,193,213]],
-    ['pourMixSecondFront', 'The second episode, front view', 465, [0,39,44,79,95,147,193,213]],
+    ['pourMixFront', 'Twelve balls poured, then mixed with a spatula', 385, [0,31,38,71,85,136,183,201]],
+    ['pourMixAbove', 'The same episode, from above', 385, [0,31,38,71,85,136,183,201]],
+    ['pourMixSecondFront', 'Another starting layout', 465, [0,39,44,79,95,147,193,213]],
+    ['pourMixSecondAbove', 'The second episode, from above', 465, [0,39,44,79,95,147,193,213]],
   ], 'Teacher policy in training'),
   book: teacherFilms(['Reaching for the book','Picking up the top book','Turning it upright','Fitting it between the books','Pushing it in','Moving away'], [
     ['bookNear', 'Books near the robot', 159, [0,24,47,69,82,95]],
@@ -89,12 +89,12 @@ const standalone = {
     ['drawerBox', 'Box dropped in, drawer pushed shut', 97, [0,11,21,34,43,52,64]],
   ], 'Teacher policy in training'),
   battery: teacherFilms(['Reaching for the battery','Lifting the battery','Moving to the holder','Pressing against the spring','Letting go'], [
-    ['batteryDiagonalClose', 'Stiff spring, holder turned diagonally, close up', 172, [0,33,39,72,102]],
-    ['batteryDiagonal', 'The same episode, front view', 172, [0,33,39,72,102]],
-    ['batteryEndOnClose', 'Stiff spring, spring end facing the camera, close up', 176, [0,36,39,79,107]],
-    ['batteryEndOn', 'The second episode, front view', 176, [0,36,39,79,107]],
-    ['batterySideOnClose', 'Stiff spring, holder side-on, close up', 176, [0,40,44,81,112]],
-    ['batterySideOn', 'The third episode, front view', 176, [0,40,44,81,112]],
+    ['batteryDiagonal', 'Stiff spring, holder turned diagonally', 172, [0,33,39,72,102]],
+    ['batteryDiagonalClose', 'The same episode, close up', 172, [0,33,39,72,102]],
+    ['batteryEndOn', 'Stiff spring, spring end facing the camera', 176, [0,36,39,79,107]],
+    ['batteryEndOnClose', 'The second episode, close up', 176, [0,36,39,79,107]],
+    ['batterySideOn', 'Stiff spring, holder side-on', 176, [0,40,44,81,112]],
+    ['batterySideOnClose', 'The third episode, close up', 176, [0,40,44,81,112]],
   ], 'Teacher policy, fully trained'),
   sweep: teacherFilms(['Reaching for the brush','Lifting the brush','Moving behind the crumbs','Sweeping into the pan','Putting the brush down','Moving away'], [
     ['sweepGripLeft', 'Natural grip, handle pointing left', 221, [0,38,44,70,128,139]],
@@ -133,16 +133,16 @@ const standalone = {
     ['hanoiLetGo', 'All seven moves from the start, up to letting go of the last disc', 345, [0,154,203,330]],
   ], 'Teacher policy in training'),
   puzzle: teacherFilms(['Sliding tile 1 up','Sliding tile 2 right','Sliding tile 4 down','Sliding tile 1 left','Sliding tile 2 up','Sliding tile 5 up','Sliding tile 8 left','Moving away'], [
-    ['puzzleClose', 'Solved in seven moves, the fewest possible', 157, [0,31,44,57,69,82,97,110]],
-    ['puzzleFront', 'The same episode, front view', 157, [0,31,44,57,69,82,97,110]],
+    ['puzzleFront', 'Solved in seven moves, the fewest possible', 157, [0,31,44,57,69,82,97,110]],
+    ['puzzleClose', 'The same episode, close up', 157, [0,31,44,57,69,82,97,110]],
   ], 'Teacher policy in training'),
   usb: teacherFilms(['Reaching for the USB stick','Picking it up','Lining it up with the port','Pushing it in','Moving away'], [
-    ['usbClose', 'USB stick plugged into a hub, close up', 132, [0,37,52,63,78]],
-    ['usbFront', 'The same episode, front view', 132, [0,37,52,63,78]],
+    ['usbFront', 'USB stick plugged into a hub', 132, [0,37,52,63,78]],
+    ['usbClose', 'The same episode, close up', 132, [0,37,52,63,78]],
   ], 'Teacher policy in training'),
   powerstrip: teacherFilms(['Plugging in the charger','Plugging in the flat plug','Plugging in the round plug','Moving away'], [
-    ['powerStripClose', 'Three plugs into a loose power strip, close up', 384, [0,114,222,339]],
-    ['powerStripFront', 'The same episode, front view', 384, [0,114,222,339]],
+    ['powerStripFront', 'Three plugs into a loose power strip', 384, [0,114,222,339]],
+    ['powerStripClose', 'The same episode, close up', 384, [0,114,222,339]],
   ], 'Teacher policy in training · Update 1575'),
   letters: [
     ...teacherFilms(['Placing the T','Placing the second O','Placing the B','Placing the first O','Placing the R','Moving away'], [
@@ -174,8 +174,8 @@ const standalone = {
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
   soup: teacherFilms(['Taking the lid off','Taking the ladle','Filling the first bowl','Filling the second bowl','Putting the ladle back','Putting the lid back on','Moving away'], [
-    ['soupTop', 'Two bowls served, lid back on; the ladle tips over the rim of its holder when picked up', 398, [0,59,113,187,268,298,362]],
-    ['soupFront', 'The same episode, from the front', 398, [0,59,113,187,268,298,362]],
+    ['soupFront', 'Two bowls served, lid back on; the ladle tips over the rim of its holder when picked up', 398, [0,59,113,187,268,298,362]],
+    ['soupTop', 'The same episode, from above', 398, [0,59,113,187,268,298,362]],
   ], 'Teacher policy in training'),
   safe: teacherFilms(['Dialling the first number','Dialling the second number','Dialling the third number','Turning the handle','Opening the door','Moving away'], [
     ['safeFront', 'Three numbers dialled, door opened', 221, [0,49,82,111,125,155]],

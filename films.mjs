@@ -247,9 +247,11 @@ const standalone = {
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
   ], 'Teacher policy in training'),
-  harp: teacherFilms(['Reaching for the strings','Playing Ode to Joy','Moving away'], [
+  harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],
+    ['twinkleWide', 'Twinkle Twinkle, all 28 notes right', 645, [0,30,574]],
+    ['twinkleClose', 'The same episode, through the strings', 645, [0,30,574]],
   ]),
   table: teacherFilms(['Standing up the glass','Placing the plate','Placing the knife','Placing the spoon','Placing the fork','Moving away'], [
     ['tableWide', 'From a messy pile to a set table', 782, [0,92,294,450,592,706]],
@@ -365,7 +367,7 @@ if (video.requestVideoFrameCallback) {
   for (const event of ['loadeddata','seeked']) video.addEventListener(event,() => drawCloseup());
 }
 // Only the music films have sound. It starts off, because browsers don't let a page start with sound.
-const toggleSound = figure.querySelector('#sound'), musical = /\/(jingle|ode)(Wide|Close)\.mp4$/;
+const toggleSound = figure.querySelector('#sound'), musical = /\/(jingle|ode|twinkle)(Wide|Close)\.mp4$/;
 let soundOn = false;
 function showSound(src) {
   toggleSound.hidden = !musical.test(src);

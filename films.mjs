@@ -247,6 +247,18 @@ const standalone = {
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
   ], 'Teacher policy in training'),
+  table: teacherFilms(['Standing up the glass','Placing the plate','Placing the knife','Placing the spoon','Placing the fork','Moving away'], [
+    ['tableWide', 'From a messy pile to a set table', 782, [0,92,294,450,592,706]],
+    ['tableClose', 'The same episode, close up', 782, [0,92,294,450,592,706]],
+  ], 'Teacher policy in training'),
+  flowers: teacherFilms(['Tulip','Rose','Ranunculus','Gerbera','Daisy','Moving away'], [
+    ['flowersWide', 'Five flowers into a vase', 433, [0,72,133,195,255,318]],
+    ['flowersClose', 'The same episode, close up', 433, [0,72,133,195,255,318]],
+  ], 'Teacher policy in training'),
+  shirt: teacherFilms(['Folding the first sleeve','Folding the second sleeve','Folding up the hem','Moving away'], [
+    ['shirtWide', 'Two sleeves, then the hem', 169, [0,44,86,136]],
+    ['shirtClose', 'The same episode, close up', 169, [0,44,86,136]],
+  ], 'Teacher policy in training'),
   nist: teacherFilms(['Red rod','Blue peg','Yellow rod','Purple peg','Green rod','Teal peg','Orange plug','Moving away'], [
     ['nistWide', 'Seven parts in a row', 1575, [0,265,445,625,860,1010,1285,1515]],
     ['nistSide', 'The same run, from the side', 1575, [0,265,445,625,860,1010,1285,1515]],

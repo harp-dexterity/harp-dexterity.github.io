@@ -239,6 +239,14 @@ const standalone = {
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
+  domino: teacherFilms(['Standing up three dominoes','Tipping the first one','The run falls','Moving away'], [
+    ['dominoWide', 'Three gaps filled, then the whole run falls', 525, [0,435,446,468]],
+    ['dominoClose', 'The same episode, close up', 525, [0,435,446,468]],
+  ], 'Teacher policy in training'),
+  xylophone: teacherFilms(['Picking up the mallet','Playing Jingle Bells','Putting the mallet back'], [
+    ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
+    ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
+  ], 'Teacher policy in training'),
   cucumber: teacherFilms(['Picking up the knife','Moving over the cucumber','Cutting eight slices','Carrying the knife back','Docking the knife','Moving away'], [
     ['cucumberWide', 'Eight slices, then the knife goes back', 241, [0,26,51,172,186,200]],
     ['cucumberClose', 'The same episode, close up', 241, [0,26,51,172,186,200]],

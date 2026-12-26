@@ -263,6 +263,11 @@ const standalone = {
     ['nistWide', 'Seven parts in a row', 1575, [0,265,445,625,860,1010,1285,1515]],
     ['nistSide', 'The same run, from the side', 1575, [0,265,445,625,860,1010,1285,1515]],
   ], 'Teacher policy in training'),
+  catch: teacherFilms(['Getting ready','Catching the ball','Carrying it to the bowl','Moving away'], [
+    ['catchLeft', 'Thrown from the robot’s left', 149, [0,60,82,98]],
+    ['catchRight', 'Thrown from the robot’s right', 150, [0,59,80,97]],
+    ['catchFront', 'Thrown from straight ahead', 142, [0,53,75,89]],
+  ]),
   baoding: teacherFilms(['Picking up both balls','Turning the palm up','Swapping the balls in the palm','Moving over the dish','Putting them back','Moving away'], [
     ['baodingWide', 'Two balls swap places in the palm', 169, [0,38,69,101,112,126]],
     ['baodingClose', 'The same episode, close up', 169, [0,38,69,101,112,126]],
@@ -306,10 +311,13 @@ const standalone = {
     ['safeEarlier', 'Another combination, earlier in training', 263, [0,67,112,133,161,188]],
     ['safeEarlierClose', 'The earlier episode, close up', 263, [0,67,112,133,161,188]],
   ], 'Teacher policy in training'),
-  tongs: teacherFilms(['Reaching for the tongs','Picking up the tongs','Serving the first dumpling','Serving the second dumpling','Serving the third dumpling','Laying the tongs down','Moving away'], [
-    ['tongsFront', 'Three dumplings from the steamer to the plate', 228, [0,30,46,67,106,145,159]],
-    ['tongsClose', 'The same episode, close up', 228, [0,30,46,67,106,145,159]],
-  ], 'Teacher policy in training'),
+  tongs: withFinal(['Reaching for the tongs','Picking up the tongs','Serving the first dumpling','Serving the second dumpling','Serving the third dumpling','Laying the tongs down','Moving away'], [
+    ['tongsFinalFront', 'Three dumplings from the steamer to the plate', 322, [0,48,55,100,138,186,198]],
+    ['tongsFinalClose', 'The same episode, close up', 322, [0,48,55,100,138,186,198]],
+  ], [
+    ['tongsFront', 'An earlier version of the policy', 228, [0,30,46,67,106,145,159]],
+    ['tongsClose', 'The earlier version, close up', 228, [0,30,46,67,106,145,159]],
+  ]),
   vinyl: teacherFilms(['Reaching for the record','Lifting the record','Lowering it onto the spindle','Reaching for the tonearm','Setting the needle down','Moving away'], [
     ['vinylFront', 'Record on, needle down', 125, [0,21,36,50,57,72]],
     ['vinylClose', 'The same episode, close up', 125, [0,21,36,50,57,72]],

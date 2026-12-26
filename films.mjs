@@ -364,6 +364,20 @@ if (video.requestVideoFrameCallback) {
   // A frame can be presented just before it may be read, which matters while paused.
   for (const event of ['loadeddata','seeked']) video.addEventListener(event,() => drawCloseup());
 }
+// Only the music films have sound. It starts off, because browsers don't let a page start with sound.
+const toggleSound = figure.querySelector('#sound'), musical = /\/(jingle|ode)(Wide|Close)\.mp4$/;
+let soundOn = false;
+function showSound(src) {
+  toggleSound.hidden = !musical.test(src);
+  video.muted = toggleSound.hidden || !soundOn;
+  toggleSound.textContent = soundOn ? 'Sound on' : 'Turn sound on';
+  toggleSound.setAttribute('aria-pressed',String(soundOn));
+}
+toggleSound.onclick = () => {
+  soundOn = !soundOn;
+  showSound(video.dataset.clip);
+  if (soundOn && video.paused) player.play();
+};
 let draw, run, frame, episodes;
 const player = filmPlayer(figure, (episode, seconds) => {
   run = episode.run;
@@ -414,6 +428,7 @@ function load(episode, position, autoplay) {
   toggleTwin.hidden = !episode.run || !win.WebGL2RenderingContext;
   if (toggleTwin.hidden) showTwin(false);
   video.setAttribute('aria-label',`Play or pause: ${episode.title}`);
+  showSound(episode.src);
   if (video.dataset.clip !== episode.src) {
     pen.clearRect(0,0,closeup.width,closeup.height);
     hand = video.requestVideoFrameCallback && hands[episode.src.split('/').pop().replace('.mp4','')];

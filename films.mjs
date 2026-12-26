@@ -327,6 +327,14 @@ const standalone = {
     ['dollsWide', 'Three dolls closed one inside another', 178, [0,41,78,107,146]],
     ['dollsClose', 'The same episode, close up', 178, [0,41,78,107,146]],
   ], 'Teacher policy in training'),
+  window: teacherFilms(['Taking the squeegee','Three strokes','Putting it back','Moving away'], [
+    ['windowWide', 'A foam-covered window cleared in three strokes', 174, [0,39,99,131]],
+    ['windowClose', 'The same episode, close up', 174, [0,39,99,131]],
+  ]),
+  water: teacherFilms(['Potting the plant','Taking the can','Watering','Setting it down'], [
+    ['waterWide', 'A plant set in a planter, then watered', 173, [0,37,56,121]],
+    ['waterClose', 'The same episode, close up', 173, [0,37,56,121]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

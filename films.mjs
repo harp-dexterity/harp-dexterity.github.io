@@ -209,6 +209,12 @@ const standalone = {
   ],
   hangers: [
     ...teacherFilms(['Hanging the red hanger','Hanging the blue hanger','Hanging the yellow hanger','Hanging the green hanger','Moving away'], [
+      ['hangersFinalOne', 'Four scattered hangers onto the rail', 375, [0,80,162,237,315]],
+      ['hangersFinalOneClose', 'The same episode, from the side', 375, [0,80,162,237,315]],
+      ['hangersFinalTwo', 'Another scattered start', 398, [0,110,176,253,333]],
+      ['hangersFinalTwoClose', 'The second episode, from the side', 398, [0,110,176,253,333]],
+    ]),
+    ...teacherFilms(['Hanging the red hanger','Hanging the blue hanger','Hanging the yellow hanger','Hanging the green hanger','Moving away'], [
       ['hangersScatteredOne', 'Four scattered hangers onto the rail', 314, [0,45,106,196,253]],
       ['hangersScatteredTwo', 'Another scattered start', 313, [0,62,140,199,253]],
       ['hangersScatteredThree', 'A third scattered start, hangers overlapping', 401, [0,68,145,216,284]],

@@ -247,6 +247,10 @@ const standalone = {
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
   ], 'Teacher policy in training'),
+  harp: teacherFilms(['Reaching for the strings','Playing Ode to Joy','Moving away'], [
+    ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
+    ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],
+  ]),
   table: teacherFilms(['Standing up the glass','Placing the plate','Placing the knife','Placing the spoon','Placing the fork','Moving away'], [
     ['tableWide', 'From a messy pile to a set table', 782, [0,92,294,450,592,706]],
     ['tableClose', 'The same episode, close up', 782, [0,92,294,450,592,706]],

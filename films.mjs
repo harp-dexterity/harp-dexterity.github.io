@@ -298,10 +298,10 @@ const standalone = {
     ['harpJingleWide', 'Jingle Bells, all 26 notes right', 638, [0,18,566]],
     ['harpJingleClose', 'The same episode, through the strings', 638, [0,18,566]],
   ]),
-  table: teacherFilms(['Standing up the glass','Placing the plate','Placing the knife','Placing the spoon','Placing the fork','Moving away'], [
-    ['tableWide', 'From a messy pile to a set table', 782, [0,92,294,450,592,706]],
-    ['tableClose', 'The same episode, close up', 782, [0,92,294,450,592,706]],
-  ], 'Teacher policy in training'),
+  table: teacherFilms(['Glass aside','Plate','Fork turned','Knife','Spoon','Fork','Glass','Moving away'], [
+    ['tableFinalWide', 'From a messy table to a set place', 570, [0,54,117,222,311,396,462,514]],
+    ['tableFinalClose', 'The same episode, close up', 570, [0,54,117,222,311,396,462,514]],
+  ]),
   flowers: teacherFilms(['Tulip','Rose','Ranunculus','Gerbera','Daisy','Moving away'], [
     ['flowersWide', 'Five flowers into a vase', 433, [0,72,133,195,255,318]],
     ['flowersClose', 'The same episode, close up', 433, [0,72,133,195,255,318]],

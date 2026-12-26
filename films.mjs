@@ -259,6 +259,14 @@ const standalone = {
     ['cubeCradleWide', 'A three-turn scramble, solved in a cradle', 254, [0,51,74,107,127,167,202]],
     ['cubeCradleClose', 'The same episode, close up', 254, [0,51,74,107,127,167,202]],
   ]),
+  bulb: teacherFilms(['Picking up the bulb','Moving to the socket','Starting the thread','Screwing it in','Letting go'], [
+    ['bulbWide', 'A bulb screwed into a lamp', 214, [0,39,74,82,124]],
+    ['bulbClose', 'The same episode, close up', 214, [0,39,74,82,124]],
+  ], 'Teacher policy in training'),
+  pages: teacherFilms(['Reaching for the book','First page','Second page','Third page','Moving away'], [
+    ['pagesWide', 'Three pages, one at a time', 107, [0,21,40,61,74]],
+    ['pagesClose', 'The same episode, close up', 107, [0,21,40,61,74]],
+  ], 'Teacher policy in training'),
   pencil: teacherFilms(['Picking up the pencil','Lining it up','Pushing it in','Turning it','Pulling it out','Laying it down','Moving away'], [
     ['pencilWide', 'Five turns in the sharpener', 328, [0,62,77,84,255,264,276]],
     ['pencilClose', 'The same episode, close up', 328, [0,62,77,84,255,264,276]],
@@ -268,6 +276,8 @@ const standalone = {
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],
     ['twinkleWide', 'Twinkle Twinkle, all 28 notes right', 645, [0,30,574]],
     ['twinkleClose', 'The same episode, through the strings', 645, [0,30,574]],
+    ['harpJingleWide', 'Jingle Bells, all 26 notes right', 638, [0,18,566]],
+    ['harpJingleClose', 'The same episode, through the strings', 638, [0,18,566]],
   ]),
   table: teacherFilms(['Standing up the glass','Placing the plate','Placing the knife','Placing the spoon','Placing the fork','Moving away'], [
     ['tableWide', 'From a messy pile to a set table', 782, [0,92,294,450,592,706]],
@@ -383,7 +393,7 @@ if (video.requestVideoFrameCallback) {
   for (const event of ['loadeddata','seeked']) video.addEventListener(event,() => drawCloseup());
 }
 // Only the music films have sound. It starts off, because browsers don't let a page start with sound.
-const toggleSound = figure.querySelector('#sound'), musical = /\/(jingle|ode|twinkle)(Wide|Close)\.mp4$/;
+const toggleSound = figure.querySelector('#sound'), musical = /\/(jingle|ode|twinkle|harpJingle)(Wide|Close)\.mp4$/;
 let soundOn = false;
 function showSound(src) {
   toggleSound.hidden = !musical.test(src);

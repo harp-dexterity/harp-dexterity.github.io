@@ -23,7 +23,7 @@
     "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
   }}</script>
   <script type="module" src="contents.mjs?v=contents6"></script>
-  <script type="module" src="films.mjs?v=75"></script>
+  <script type="module" src="films.mjs?v=76"></script>
   <script type="module" src="benefits.mjs?v=2"></script>
   <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
   <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
@@ -157,7 +157,9 @@
         <a role="tab" id="film-powerstrip" aria-controls="featured" aria-selected="false" data-run="powerstrip" href="media/films/powerStripFinalFront.mp4"><img src="media/films/tabs/powerstrip.webp?v=final" width="480" height="270" alt="">Power strip</a>
         <a role="tab" id="film-ethernet" aria-controls="featured" aria-selected="false" data-run="ethernet" href="media/films/ethernetWide.mp4"><img src="media/films/tabs/ethernet.webp" width="480" height="270" alt="">Ethernet cable</a>
         <a role="tab" id="film-battery" aria-controls="featured" aria-selected="false" data-run="battery" href="media/films/batteryDiagonal.mp4"><img src="media/films/tabs/battery.webp?v=front" width="480" height="270" alt="">Battery loading</a>
+        <a role="tab" id="film-bulb" aria-controls="featured" aria-selected="false" data-run="bulb" href="media/films/bulbWide.mp4"><img src="media/films/tabs/bulb.webp" width="480" height="270" alt="">Light bulb</a>
         <a role="tab" id="film-pencil" aria-controls="featured" aria-selected="false" data-run="pencil" href="media/films/pencilWide.mp4"><img src="media/films/tabs/pencil.webp" width="480" height="270" alt="">Pencil sharpening</a>
+        <a role="tab" id="film-pages" aria-controls="featured" aria-selected="false" data-run="pages" href="media/films/pagesWide.mp4"><img src="media/films/tabs/pages.webp" width="480" height="270" alt="">Page turning</a>
         <a role="tab" id="film-tubes" aria-controls="featured" aria-selected="false" data-run="tubes" href="media/films/tubesSix.mp4"><img src="media/films/tabs/tubes.webp" width="480" height="270" alt="">Test tube racking</a>
         <a role="tab" id="film-centrifuge" aria-controls="featured" aria-selected="false" data-run="centrifuge" href="media/films/centrifugeFront.mp4"><img src="media/films/tabs/centrifuge.webp" width="480" height="270" alt="">Centrifuge loading</a>
         <a role="tab" id="film-labbottle" aria-controls="featured" aria-selected="false" data-run="labbottle" href="media/films/labBottleWide.mp4"><img src="media/films/tabs/labbottle.webp" width="480" height="270" alt="">Lab bottle</a>
@@ -594,10 +596,12 @@
   <p class="note">The flowers and vase are our own models. Each flower is one stiff piece, so its petals and stem do not bend.</p>
   <p class="note">The T-shirt is our own model, baby-sized, with its front and back simulated as one sheet of cloth.</p>
   <p class="note">In the ball catching films, the ball is held in the air by the simulator until it is thrown. The ball and bowl are our own models.</p>
-  <p class="note">The harp is our own model, with strings simulated as flexible cables. The policy trained only on random melodies, never on these tunes, and is told which string comes next. The films show some of its cleanest takes: in 256 tries each, 88% of Ode to Joy and 90% of Twinkle Twinkle got at least 90% of the notes right. The sound is computed from the simulated plucks.</p>
+  <p class="note">The harp is our own model, with strings simulated as flexible cables. The policy trained only on random melodies, never on these tunes, and is told which string comes next. The films show some of its cleanest takes: in 256 tries each, 88% of Ode to Joy, 90% of Twinkle Twinkle and 68% of Jingle Bells got at least 90% of the notes right with few wrong sounds. The sound is computed from the simulated plucks.</p>
   <p class="note">In the robot hand film, the finger and palm shapes are those of the Sharpa hand. The plugs, stand and rack are our own, and the finished hand is a model with stiff joints and no motors. The policy completes 92% of 512 tries.</p>
   <p class="note">In both cube films, a standard solver picks the turns and the policy never sees the colours. The scrambles are six turns in the hand and three turns in the cradle, not full scrambles. The filmed policies solve 85% of 512 six-turn scrambles in the hand and 78% of 1,024 three-turn scrambles in the cradle. The cubes are our own models.</p>
   <p class="note">In the pencil film, turning the pencil in the sharpener is simulated but no wood is cut. The pencil and sharpener are our own models.</p>
+  <p class="note">The light bulb, lamp and their sizes and weights are our own models. The thread is coarser than on a real bulb.</p>
+  <p class="note">The book is a children's board book, so its pages are stiff and do not bend. The filmed policy turns all three pages in 66% of its tries, and a later one in 72%. The book is our own model.</p>
 </footer>
 <template id="transport">
   <div class="timeline">

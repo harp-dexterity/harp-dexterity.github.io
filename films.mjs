@@ -247,6 +247,10 @@ const standalone = {
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
   ], 'Teacher policy in training'),
+  nist: teacherFilms(['Red rod','Blue peg','Yellow rod','Purple peg','Green rod','Teal peg','Orange plug','Moving away'], [
+    ['nistWide', 'Seven parts in a row', 1575, [0,265,445,625,860,1010,1285,1515]],
+    ['nistSide', 'The same run, from the side', 1575, [0,265,445,625,860,1010,1285,1515]],
+  ], 'Teacher policy in training'),
   baoding: teacherFilms(['Picking up both balls','Turning the palm up','Swapping the balls in the palm','Moving over the dish','Putting them back','Moving away'], [
     ['baodingWide', 'Two balls swap places in the palm', 169, [0,38,69,101,112,126]],
     ['baodingClose', 'The same episode, close up', 169, [0,38,69,101,112,126]],

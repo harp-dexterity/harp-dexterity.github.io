@@ -247,6 +247,14 @@ const standalone = {
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
   ], 'Teacher policy in training'),
+  baoding: teacherFilms(['Picking up both balls','Turning the palm up','Swapping the balls in the palm','Moving over the dish','Putting them back','Moving away'], [
+    ['baodingWide', 'Two balls swap places in the palm', 169, [0,38,69,101,112,126]],
+    ['baodingClose', 'The same episode, close up', 169, [0,38,69,101,112,126]],
+  ]),
+  pipette: teacherFilms(['Picking up the pipette','Drawing up the liquid','Filling three wells','Carrying the pipette back','Hanging it on the stand','Moving away'], [
+    ['pipetteWide', 'Three wells filled, then the pipette goes back', 215, [0,42,57,132,152,172]],
+    ['pipetteClose', 'The same episode, close up', 215, [0,42,57,132,152,172]],
+  ]),
   cucumber: teacherFilms(['Picking up the knife','Moving over the cucumber','Cutting eight slices','Carrying the knife back','Docking the knife','Moving away'], [
     ['cucumberWide', 'Eight slices, then the knife goes back', 241, [0,26,51,172,186,200]],
     ['cucumberClose', 'The same episode, close up', 241, [0,26,51,172,186,200]],

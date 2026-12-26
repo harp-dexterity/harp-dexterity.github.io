@@ -23,7 +23,7 @@
     "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
   }}</script>
   <script type="module" src="contents.mjs?v=contents6"></script>
-  <script type="module" src="films.mjs?v=66"></script>
+  <script type="module" src="films.mjs?v=67"></script>
   <script type="module" src="benefits.mjs?v=2"></script>
   <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
   <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
@@ -155,6 +155,7 @@
         <a role="tab" id="film-centrifuge" aria-controls="featured" aria-selected="false" data-run="centrifuge" href="media/films/centrifugeFront.mp4"><img src="media/films/tabs/centrifuge.webp" width="480" height="270" alt="">Centrifuge loading</a>
         <a role="tab" id="film-labbottle" aria-controls="featured" aria-selected="false" data-run="labbottle" href="media/films/labBottleWide.mp4"><img src="media/films/tabs/labbottle.webp" width="480" height="270" alt="">Lab bottle</a>
         <a role="tab" id="film-satellite" aria-controls="featured" aria-selected="false" data-run="satellite" href="media/films/satelliteWide.mp4"><img src="media/films/tabs/satellite.webp" width="480" height="270" alt="">Satellite docking</a>
+        <a role="tab" id="film-pipette" aria-controls="featured" aria-selected="false" data-run="pipette" href="media/films/pipetteWide.mp4"><img src="media/films/tabs/pipette.webp" width="480" height="270" alt="">Pipetting</a>
         <a role="tab" id="film-coffee" aria-controls="featured" aria-selected="false" data-run="coffee" href="media/films/coffeeRight.mp4"><img src="media/films/tabs/coffee.webp" width="480" height="270" alt="">Coffee making</a>
         <a role="tab" id="film-vinyl" aria-controls="featured" aria-selected="false" data-run="vinyl" href="media/films/vinylFront.mp4"><img src="media/films/tabs/vinyl.webp" width="480" height="270" alt="">Record playing</a>
         <a role="tab" id="film-safe" aria-controls="featured" aria-selected="false" data-run="safe" href="media/films/safeFront.mp4"><img src="media/films/tabs/safe.webp" width="480" height="270" alt="">Safe cracking</a>
@@ -165,6 +166,7 @@
         <a role="tab" id="film-sorter" aria-controls="featured" aria-selected="false" data-run="sorter" href="media/films/sorterBothSides.mp4"><img src="media/films/tabs/sorter.webp" width="480" height="270" alt="">Shape sorting</a>
         <a role="tab" id="film-letters" aria-controls="featured" aria-selected="false" data-run="letters" href="media/films/lettersOrder.mp4"><img src="media/films/tabs/letters.webp" width="480" height="270" alt="">Letter blocks</a>
         <a role="tab" id="film-domino" aria-controls="featured" aria-selected="false" data-run="domino" href="media/films/dominoWide.mp4"><img src="media/films/tabs/domino.webp" width="480" height="270" alt="">Domino run</a>
+        <a role="tab" id="film-baoding" aria-controls="featured" aria-selected="false" data-run="baoding" href="media/films/baodingWide.mp4"><img src="media/films/tabs/baoding.webp" width="480" height="270" alt="">Baoding balls</a>
         <a role="tab" id="film-xylophone" aria-controls="featured" aria-selected="false" data-run="xylophone" href="media/films/jingleWide.mp4"><img src="media/films/tabs/xylophone.webp" width="480" height="270" alt="">Xylophone</a>
         <a role="tab" id="film-spintop" aria-controls="featured" aria-selected="false" data-run="spintop" href="media/films/spinTopMetalFront.mp4"><img src="media/films/tabs/spintop.webp" width="480" height="270" alt="">Spinning top</a>
       </div>
@@ -573,6 +575,8 @@
   <p class="note">The cucumber is held by a steel plate with spikes, and a cutting model makes every slice, always square to the cucumber. The knife, cucumber and cutting board are adapted from NVIDIA <a href="https://huggingface.co/datasets/nvidia/simready-assets">SimReady assets</a> (CC BY 4.0). The cut faces use the photo “Cucumber1” by viZZZual.com (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>), adapted.</p>
   <p class="note">The dominoes, stand and bell are our own models. The dominoes are large, 150 × 75 × 15 mm.</p>
   <p class="note">The xylophone and mallet are our own models, and the xylophone is four times heavier than a real one. The arm’s movements were scaled down by hand during playing to keep it calm.</p>
+  <p class="note">The pipette, stand, well plate and pool are our own models. The liquid is counted and drawn, not simulated as a fluid, and the tip is part of the pipette.</p>
+  <p class="note">The Baoding balls and dish are our own models. Both balls are the same steel ball in the simulation; one is drawn in brass so the swap is easy to follow.</p>
 </footer>
 <template id="transport">
   <div class="timeline">

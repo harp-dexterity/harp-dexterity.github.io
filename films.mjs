@@ -247,6 +247,22 @@ const standalone = {
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],
   ], 'Teacher policy in training'),
+  robothand: teacherFilms(['Little finger','Ring finger','Middle finger','Index finger','Thumb','Moving away'], [
+    ['robotHandWide', 'Five fingers plugged into a palm', 309, [0,77,129,171,209,257]],
+    ['robotHandClose', 'The same episode, close up', 309, [0,77,129,171,209,257]],
+  ]),
+  cubeinhand: teacherFilms(['Picking it up, first turn','Second turn','Third turn','Fourth turn','Fifth turn','Sixth turn','Putting it down'], [
+    ['cubeInHandWide', 'Six turns in the air', 194, [0,47,68,87,106,131,147]],
+    ['cubeInHandClose', 'The same episode, close up', 194, [0,47,68,87,106,131,147]],
+  ]),
+  rubiks: teacherFilms(['Turning the cube','First twist','Turning the cube over','Second twist','Turning it over again','Third twist','Moving away'], [
+    ['cubeCradleWide', 'A three-turn scramble, solved in a cradle', 254, [0,51,74,107,127,167,202]],
+    ['cubeCradleClose', 'The same episode, close up', 254, [0,51,74,107,127,167,202]],
+  ]),
+  pencil: teacherFilms(['Picking up the pencil','Lining it up','Pushing it in','Turning it','Pulling it out','Laying it down','Moving away'], [
+    ['pencilWide', 'Five turns in the sharpener', 328, [0,62,77,84,255,264,276]],
+    ['pencilClose', 'The same episode, close up', 328, [0,62,77,84,255,264,276]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

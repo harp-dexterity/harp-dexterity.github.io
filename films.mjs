@@ -355,6 +355,10 @@ const standalone = {
     ['curvesWide', 'Scattered crumbs swept into a dustpan, one sweep curved', 303, [0,45,117,214,251]],
     ['curvesClose', 'The same episode, close up', 303, [0,45,117,214,251]],
   ], 'Teacher policy in training'),
+  microscope: teacherFilms(['Taking the slide','Carrying it','Placing it','Focusing','Moving away'], [
+    ['microscopeWide', 'A glass slide laid under a microscope, then focused', 159, [0,25,53,79,113]],
+    ['microscopeClose', 'The same episode, close up', 159, [0,25,53,79,113]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

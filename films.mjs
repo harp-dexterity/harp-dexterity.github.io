@@ -351,6 +351,10 @@ const standalone = {
     ['screwWide', 'A screw turned in with a screwdriver until it sits flush', 216, [0,21,49,127,161]],
     ['screwClose', 'The same episode, close up', 216, [0,21,49,127,161]],
   ], 'Teacher policy in training'),
+  curves: teacherFilms(['Taking the brush','First sweep','Curved sweep','Third sweep','Moving away'], [
+    ['curvesWide', 'Scattered crumbs swept into a dustpan, one sweep curved', 303, [0,45,117,214,251]],
+    ['curvesClose', 'The same episode, close up', 303, [0,45,117,214,251]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

@@ -251,6 +251,7 @@ const standalone = {
   ], 'Teacher policy in training'),
   marble: teacherFilms(['First ramp','Second ramp','Third ramp','Dropping the marble','Rolling to the bell'], [
     ['marbleWide', 'Three ramps hung on a board, then the marble rolls to the bell', 426, [0,87,161,239,308]],
+    ['marbleClose', 'The same episode, from another angle', 426, [0,87,161,239,308]],
   ]),
   xylophone: teacherFilms(['Picking up the mallet','Playing Jingle Bells','Putting the mallet back'], [
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],

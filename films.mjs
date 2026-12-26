@@ -332,9 +332,9 @@ const standalone = {
     ['windowClose', 'The same episode, close up', 174, [0,39,99,131]],
   ]),
   water: teacherFilms(['Potting the plant','Taking the can','Watering','Setting it down'], [
-    ['waterWide', 'A plant set in a planter, then watered', 173, [0,37,56,121]],
-    ['waterClose', 'The same episode, close up', 173, [0,37,56,121]],
-  ], 'Teacher policy in training'),
+    ['waterFinalWide', 'A plant set in a planter, then watered', 192, [0,47,66,136]],
+    ['waterFinalClose', 'The same episode, close up', 192, [0,47,66,136]],
+  ]),
   computer: teacherFilms(['First memory stick','Second memory stick','Graphics card','Power button','Lights on'], [
     ['computerWide', 'Memory and a graphics card fitted, then the power button', 229, [0,39,83,150,186]],
     ['computerClose', 'The same episode, close up', 229, [0,39,83,150,186]],

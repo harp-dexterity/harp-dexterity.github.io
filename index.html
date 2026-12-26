@@ -23,7 +23,7 @@
     "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
   }}</script>
   <script type="module" src="contents.mjs?v=contents6"></script>
-  <script type="module" src="films.mjs?v=76"></script>
+  <script type="module" src="films.mjs?v=77"></script>
   <script type="module" src="benefits.mjs?v=2"></script>
   <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
   <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
@@ -181,6 +181,7 @@
         <a role="tab" id="film-baoding" aria-controls="featured" aria-selected="false" data-run="baoding" href="media/films/baodingWide.mp4"><img src="media/films/tabs/baoding.webp" width="480" height="270" alt="">Baoding balls</a>
         <a role="tab" id="film-xylophone" aria-controls="featured" aria-selected="false" data-run="xylophone" href="media/films/jingleWide.mp4"><img src="media/films/tabs/xylophone.webp" width="480" height="270" alt="">Xylophone</a>
         <a role="tab" id="film-harp" aria-controls="featured" aria-selected="false" data-run="harp" href="media/films/odeWide.mp4"><img src="media/films/tabs/harp.webp" width="480" height="270" alt="">Harp</a>
+        <a role="tab" id="film-pottery" aria-controls="featured" aria-selected="false" data-run="pottery" href="media/films/potteryNeckWide.mp4"><img src="media/films/tabs/pottery.webp" width="480" height="270" alt="">Pottery</a>
         <a role="tab" id="film-spintop" aria-controls="featured" aria-selected="false" data-run="spintop" href="media/films/spinTopMetalFront.mp4"><img src="media/films/tabs/spintop.webp" width="480" height="270" alt="">Spinning top</a>
       </div>
     </div>
@@ -600,7 +601,8 @@
   <p class="note">In the robot hand film, the finger and palm shapes are those of the Sharpa hand. The plugs, stand and rack are our own, and the finished hand is a model with stiff joints and no motors. The policy completes 92% of 512 tries.</p>
   <p class="note">In both cube films, a standard solver picks the turns and the policy never sees the colours. The scrambles are six turns in the hand and three turns in the cradle, not full scrambles. The filmed policies solve 85% of 512 six-turn scrambles in the hand and 78% of 1,024 three-turn scrambles in the cradle. The cubes are our own models.</p>
   <p class="note">In the pencil film, turning the pencil in the sharpener is simulated but no wood is cut. The pencil and sharpener are our own models.</p>
-  <p class="note">The light bulb, lamp and their sizes and weights are our own models. The thread is coarser than on a real bulb.</p>
+  <p class="note">The light bulb, lamp and their sizes and weights are our own models. The thread is coarser than on a real bulb. The finished policy completes 81% of 512 tries.</p>
+  <p class="note">In the pottery films, the clay is a simplified model that always stays round, not a full soft body, and it starts as a hollow cylinder. The finger lines and wet look are drawn. The policy completes 81% of 3,072 tries. The wheel is our own model.</p>
   <p class="note">The book is a children's board book, so its pages are stiff and do not bend. The filmed policy turns all three pages in 66% of its tries, and a later one in 72%. The book is our own model.</p>
 </footer>
 <template id="transport">

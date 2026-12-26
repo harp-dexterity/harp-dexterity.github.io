@@ -271,6 +271,14 @@ const standalone = {
     ['pencilWide', 'Five turns in the sharpener', 328, [0,62,77,84,255,264,276]],
     ['pencilClose', 'The same episode, close up', 328, [0,62,77,84,255,264,276]],
   ], 'Teacher policy in training'),
+  pottery: teacherFilms(['Reaching for the clay','Shaping the pot','Moving away'], [
+    ['potteryNeckWide', 'A vase with a narrow neck', 184, [0,9,149]],
+    ['potteryNeckClose', 'The same episode, close up', 184, [0,9,149]],
+    ['potteryWaistWide', 'A vase with a slim waist', 177, [0,8,140]],
+    ['potteryWaistClose', 'The same episode, close up', 177, [0,8,140]],
+    ['potteryCurveWide', 'A gently curved vase', 136, [0,9,100]],
+    ['potteryCurveClose', 'The same episode, close up', 136, [0,9,100]],
+  ]),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

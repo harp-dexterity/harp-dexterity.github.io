@@ -249,6 +249,9 @@ const standalone = {
     ['dominoWide', 'Three gaps filled, then the whole run falls', 525, [0,435,446,468]],
     ['dominoClose', 'The same episode, close up', 525, [0,435,446,468]],
   ], 'Teacher policy in training'),
+  marble: teacherFilms(['First ramp','Second ramp','Third ramp','Dropping the marble','Rolling to the bell'], [
+    ['marbleWide', 'Three ramps hung on a board, then the marble rolls to the bell', 426, [0,87,161,239,308]],
+  ]),
   xylophone: teacherFilms(['Picking up the mallet','Playing Jingle Bells','Putting the mallet back'], [
     ['jingleWide', 'Jingle Bells, all 26 notes right', 820, [0,82,760]],
     ['jingleClose', 'The same episode, close up', 820, [0,82,760]],

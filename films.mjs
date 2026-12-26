@@ -369,6 +369,10 @@ const standalone = {
     ['swipeWide', 'A card picked up, swiped through a terminal and laid down', 110, [0,20,32,46,61,77]],
     ['swipeClose', 'The same episode, close up', 110, [0,20,32,46,61,77]],
   ], 'Teacher policy in training'),
+  bowling: teacherFilms(['Picking up the ball','Bowling it','Hitting the pins','All ten down'], [
+    ['bowlingWide', 'A strike on a small tabletop bowling lane', 191, [0,51,75,112]],
+    ['bowlingClose', 'The same episode, close up', 191, [0,51,75,112]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

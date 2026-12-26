@@ -300,8 +300,10 @@ const standalone = {
     ['throwClose', 'The same episode, from the side', 150, [0,53,97]],
   ], 'Teacher policy in training'),
   pegboard: teacherFilms(['Ratchet','Hammer','Spanner','Hatchet','Moving away'], [
+    ['pegboardScatterWide', 'Four tools from the table onto a pegboard', 670, [0,231,376,516,616]],
+    ['pegboardScatterClose', 'The same episode, close up', 670, [0,231,376,516,616]],
     ['pegboardWide', 'Four tools from a rack onto a pegboard', 274, [0,73,124,183,237]],
-    ['pegboardClose', 'The same episode, close up', 274, [0,73,124,183,237]],
+    ['pegboardClose', 'The second episode, close up', 274, [0,73,124,183,237]],
   ], 'Teacher policy in training'),
   solar: teacherFilms(['Earth','Mars','Jupiter','Saturn','Moving away'], [
     ['solarWide', 'Four planets placed in order from the sun', 277, [0,48,95,154,197]],
@@ -358,6 +360,10 @@ const standalone = {
   microscope: teacherFilms(['Taking the slide','Carrying it','Placing it','Focusing','Moving away'], [
     ['microscopeWide', 'A glass slide laid under a microscope, then focused', 159, [0,25,53,79,113]],
     ['microscopeClose', 'The same episode, close up', 159, [0,25,53,79,113]],
+  ], 'Teacher policy in training'),
+  windup: teacherFilms(['Reaching','Winding','Letting go','Driving off'], [
+    ['windupWide', 'A toy car wound up by its key, then driving off by itself', 269, [0,18,92,110]],
+    ['windupClose', 'The same episode, close up', 269, [0,18,92,110]],
   ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],

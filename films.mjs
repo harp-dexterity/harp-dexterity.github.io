@@ -255,6 +255,9 @@ const standalone = {
     ['flowersWide', 'Five flowers into a vase', 433, [0,72,133,195,255,318]],
     ['flowersClose', 'The same episode, close up', 433, [0,72,133,195,255,318]],
   ], 'Teacher policy in training'),
+  pliers: teacherFilms(['Picking up the pliers','First screw','Second screw','Third screw','Fourth screw','Fifth screw','Sixth screw'], [
+    ['pliersWide', 'Six screws picked up with pliers and dropped in a box', 270, [0,29,78,111,139,171,222]],
+  ], 'Teacher policy in training'),
   shirt: teacherFilms(['Folding the first sleeve','Folding the second sleeve','Folding up the hem','Moving away'], [
     ['shirtWide', 'Two sleeves, then the hem', 169, [0,44,86,136]],
     ['shirtClose', 'The same episode, close up', 169, [0,44,86,136]],

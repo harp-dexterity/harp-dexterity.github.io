@@ -273,6 +273,12 @@ const standalone = {
     ['pencilWide', 'Five turns in the sharpener', 328, [0,62,77,84,255,264,276]],
     ['pencilClose', 'The same episode, close up', 328, [0,62,77,84,255,264,276]],
   ], 'Teacher policy in training'),
+  snowman: teacherFilms(['Picking up the carrot','Carrying it','Inserting','Moving away'], [
+    ['snowmanWalk', 'A carrot nose for a walking snowman', 129, [0,29,51,61]],
+    ['snowmanWalkClose', 'The same episode, close up', 129, [0,29,51,61]],
+    ['snowmanStand', 'A carrot nose for a standing snowman', 146, [0,36,64,73]],
+    ['snowmanStandClose', 'The second episode, close up', 146, [0,36,64,73]],
+  ]),
   pottery: teacherFilms(['Reaching for the clay','Shaping the pot','Moving away'], [
     ['potteryNeckWide', 'A vase with a narrow neck', 184, [0,9,149]],
     ['potteryNeckClose', 'The same episode, close up', 184, [0,9,149]],

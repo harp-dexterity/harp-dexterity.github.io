@@ -239,6 +239,10 @@ const standalone = {
   pancake: teacherFilms(['Reaching for the pan','Lifting the pan','Tossing and catching','Moving to the plate','Tipping it onto the plate','Setting the pan down'], [
     ['pancakeFlip', 'Pancake tossed, caught and served; not yet letting go of the pan', 171, [0,29,37,52,71,96]],
   ], 'Teacher policy in training'),
+  cucumber: teacherFilms(['Picking up the knife','Moving over the cucumber','Cutting eight slices','Carrying the knife back','Docking the knife','Moving away'], [
+    ['cucumberWide', 'Eight slices, then the knife goes back', 241, [0,26,51,172,186,200]],
+    ['cucumberClose', 'The same episode, close up', 241, [0,26,51,172,186,200]],
+  ]),
   satellite: teacherFilms(['Catching the satellite','Turning it to the port','Docking','Moving away'], [
     ['satelliteWide', 'Caught in the air and docked', 109, [0,31,45,55]],
     ['satelliteClose', 'The same episode, close up', 109, [0,31,45,55]],

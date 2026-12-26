@@ -255,10 +255,6 @@ const standalone = {
     ['cubeInHandWide', 'Six turns in the air', 194, [0,47,68,87,106,131,147]],
     ['cubeInHandClose', 'The same episode, close up', 194, [0,47,68,87,106,131,147]],
   ]),
-  rubiks: teacherFilms(['Turning the cube','First twist','Turning the cube over','Second twist','Turning it over again','Third twist','Moving away'], [
-    ['cubeCradleWide', 'A three-turn scramble, solved in a cradle', 254, [0,51,74,107,127,167,202]],
-    ['cubeCradleClose', 'The same episode, close up', 254, [0,51,74,107,127,167,202]],
-  ]),
   bulb: teacherFilms(['Picking up the bulb','Moving to the socket','Starting the thread','Screwing it in','Letting go'], [
     ['bulbWide', 'A bulb screwed into a lamp', 214, [0,39,74,82,124]],
     ['bulbClose', 'The same episode, close up', 214, [0,39,74,82,124]],

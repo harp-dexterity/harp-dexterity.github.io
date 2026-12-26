@@ -23,7 +23,7 @@
     "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
   }}</script>
   <script type="module" src="contents.mjs?v=contents6"></script>
-  <script type="module" src="films.mjs?v=77"></script>
+  <script type="module" src="films.mjs?v=78"></script>
   <script type="module" src="benefits.mjs?v=2"></script>
   <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
   <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
@@ -173,7 +173,6 @@
         <a role="tab" id="film-hanoi" aria-controls="featured" aria-selected="false" data-run="hanoi" href="media/films/hanoiLetGo.mp4"><img src="media/films/tabs/hanoi.webp" width="480" height="270" alt="">Tower of Hanoi</a>
         <a role="tab" id="film-puzzle" aria-controls="featured" aria-selected="false" data-run="puzzle" href="media/films/puzzleFront.mp4"><img src="media/films/tabs/puzzle.webp?v=front" width="480" height="270" alt="">Slide puzzle</a>
         <a role="tab" id="film-cubeinhand" aria-controls="featured" aria-selected="false" data-run="cubeinhand" href="media/films/cubeInHandWide.mp4"><img src="media/films/tabs/cubeinhand.webp" width="480" height="270" alt="">Cube in hand</a>
-        <a role="tab" id="film-rubiks" aria-controls="featured" aria-selected="false" data-run="rubiks" href="media/films/cubeCradleWide.mp4"><img src="media/films/tabs/rubiks.webp" width="480" height="270" alt="">Cube in cradle</a>
         <a role="tab" id="film-sorter" aria-controls="featured" aria-selected="false" data-run="sorter" href="media/films/sorterBothSides.mp4"><img src="media/films/tabs/sorter.webp" width="480" height="270" alt="">Shape sorting</a>
         <a role="tab" id="film-letters" aria-controls="featured" aria-selected="false" data-run="letters" href="media/films/lettersOrder.mp4"><img src="media/films/tabs/letters.webp" width="480" height="270" alt="">Letter blocks</a>
         <a role="tab" id="film-domino" aria-controls="featured" aria-selected="false" data-run="domino" href="media/films/dominoWide.mp4"><img src="media/films/tabs/domino.webp" width="480" height="270" alt="">Domino run</a>
@@ -599,7 +598,7 @@
   <p class="note">In the ball catching films, the ball is held in the air by the simulator until it is thrown. The ball and bowl are our own models.</p>
   <p class="note">The harp is our own model, with strings simulated as flexible cables. The policy trained only on random melodies, never on these tunes, and is told which string comes next. The films show some of its cleanest takes: in 256 tries each, 88% of Ode to Joy, 90% of Twinkle Twinkle and 68% of Jingle Bells got at least 90% of the notes right with few wrong sounds. The sound is computed from the simulated plucks.</p>
   <p class="note">In the robot hand film, the finger and palm shapes are those of the Sharpa hand. The plugs, stand and rack are our own, and the finished hand is a model with stiff joints and no motors. The policy completes 92% of 512 tries.</p>
-  <p class="note">In both cube films, a standard solver picks the turns and the policy never sees the colours. The scrambles are six turns in the hand and three turns in the cradle, not full scrambles. The filmed policies solve 85% of 512 six-turn scrambles in the hand and 78% of 1,024 three-turn scrambles in the cradle. The cubes are our own models.</p>
+  <p class="note">In the Rubik's cube film, a standard solver picks the turns and the policy never sees the colours. The scramble is six turns, not a full one. The filmed policy solves 85% of 512 six-turn scrambles. The cube is our own model.</p>
   <p class="note">In the pencil film, turning the pencil in the sharpener is simulated but no wood is cut. The pencil and sharpener are our own models.</p>
   <p class="note">The light bulb, lamp and their sizes and weights are our own models. The thread is coarser than on a real bulb. The finished policy completes 81% of 512 tries.</p>
   <p class="note">In the pottery films, the clay is a simplified model that always stays round, not a full soft body, and it starts as a hollow cylinder. The finger lines and wet look are drawn. The policy completes 81% of 3,072 tries. The wheel is our own model.</p>

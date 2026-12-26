@@ -365,6 +365,10 @@ const standalone = {
     ['windupWide', 'A toy car wound up by its key, then driving off by itself', 269, [0,18,92,110]],
     ['windupClose', 'The same episode, close up', 269, [0,18,92,110]],
   ], 'Teacher policy in training'),
+  swipe: teacherFilms(['Sliding the card out','Picking it up','To the terminal','Swiping','Laying it down','Moving away'], [
+    ['swipeWide', 'A card picked up, swiped through a terminal and laid down', 110, [0,20,32,46,61,77]],
+    ['swipeClose', 'The same episode, close up', 110, [0,20,32,46,61,77]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

@@ -347,6 +347,10 @@ const standalone = {
     ['chessWide', 'The moves of a four-move checkmate, made on a chess board', 268, [0,53,99,143,188,220]],
     ['chessClose', 'The same episode, close up', 268, [0,53,99,143,188,220]],
   ], 'Teacher policy in training'),
+  screw: teacherFilms(['Pick up','To the screw','Turning','Laying it down','Moving away'], [
+    ['screwWide', 'A screw turned in with a screwdriver until it sits flush', 216, [0,21,49,127,161]],
+    ['screwClose', 'The same episode, close up', 216, [0,21,49,127,161]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

@@ -361,10 +361,10 @@ const standalone = {
     ['microscopeWide', 'A glass slide laid under a microscope, then focused', 159, [0,25,53,79,113]],
     ['microscopeClose', 'The same episode, close up', 159, [0,25,53,79,113]],
   ], 'Teacher policy in training'),
-  windup: teacherFilms(['Reaching','Winding','Letting go','Driving off'], [
-    ['windupWide', 'A toy car wound up by its key, then driving off by itself', 269, [0,18,92,110]],
-    ['windupClose', 'The same episode, close up', 269, [0,18,92,110]],
-  ], 'Teacher policy in training'),
+  windup: teacherFilms(['Reaching','Winding','Letting go','Driving off','Stopped'], [
+    ['windupFinalWide', 'A toy car wound up by its key, then driving off by itself', 271, [0,32,99,116,207]],
+    ['windupFinalClose', 'The same episode, close up', 271, [0,32,99,116,207]],
+  ]),
   swipe: teacherFilms(['Sliding the card out','Picking it up','To the terminal','Swiping','Laying it down','Moving away'], [
     ['swipeWide', 'A card picked up, swiped through a terminal and laid down', 110, [0,20,32,46,61,77]],
     ['swipeClose', 'The same episode, close up', 110, [0,20,32,46,61,77]],

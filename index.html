@@ -23,7 +23,7 @@
     "./media/longhorizon-3d/hammer.mjs":"./media/longhorizon-3d/hammer.mjs?v=h689"
   }}</script>
   <script type="module" src="contents.mjs?v=contents6"></script>
-  <script type="module" src="films.mjs?v=107"></script>
+  <script type="module" src="films.mjs?v=110"></script>
   <script type="module" src="benefits.mjs?v=2"></script>
   <script type="module" src="project.js?v=inset2&amp;copy=1&amp;frames=1&amp;socket=2&amp;students=5&amp;orbit=20&amp;spin=2"></script>
   <script type="module" src="carry.mjs?v=wide60&amp;frames=2&amp;studio=5&amp;rig=3&amp;tabs=1" onerror="document.querySelector('#carry [role=status]').textContent='Could not load the replay. Open the HTTP preview and reload.'"></script>
@@ -170,6 +170,7 @@
         <a role="tab" id="film-vinyl" aria-controls="featured" aria-selected="false" data-run="vinyl" href="media/films/vinylFront.mp4"><img src="media/films/tabs/vinyl.webp" width="480" height="270" alt="">Record playing</a>
         <a role="tab" id="film-safe" aria-controls="featured" aria-selected="false" data-run="safe" href="media/films/safeFront.mp4"><img src="media/films/tabs/safe.webp" width="480" height="270" alt="">Safe cracking</a>
         <a role="tab" id="film-satellite" aria-controls="featured" aria-selected="false" data-run="satellite" href="media/films/satelliteWide.mp4"><img src="media/films/tabs/satellite.webp" width="480" height="270" alt="">Satellite docking</a>
+        <a role="tab" id="film-car" aria-controls="featured" aria-selected="false" data-run="car" href="media/films/carWide.mp4"><img src="media/films/tabs/car.webp" width="480" height="270" alt="">Car charging</a>
       </div>
       <div class="film-group" role="presentation" data-kind="Lab">
         <a role="tab" id="film-tubes" aria-controls="featured" aria-selected="false" data-run="tubes" href="media/films/tubesSix.mp4"><img src="media/films/tabs/tubes.webp" width="480" height="270" alt="">Test tube racking</a>
@@ -200,6 +201,7 @@
         <a role="tab" id="film-baoding" aria-controls="featured" aria-selected="false" data-run="baoding" href="media/films/baodingWide.mp4"><img src="media/films/tabs/baoding.webp" width="480" height="270" alt="">Baoding balls</a>
         <a role="tab" id="film-spintop" aria-controls="featured" aria-selected="false" data-run="spintop" href="media/films/spinTopMetalFront.mp4"><img src="media/films/tabs/spintop.webp" width="480" height="270" alt="">Spinning top</a>
         <a role="tab" id="film-four" aria-controls="featured" aria-selected="false" data-run="four" href="media/films/fourWide.mp4"><img src="media/films/tabs/four.webp" width="480" height="270" alt="">Four in a row</a>
+        <a role="tab" id="film-chess" aria-controls="featured" aria-selected="false" data-run="chess" href="media/films/chessWide.mp4"><img src="media/films/tabs/chess.webp" width="480" height="270" alt="">Chess</a>
       </div>
       <div class="film-group" role="presentation" data-kind="Music and craft">
         <a role="tab" id="film-xylophone" aria-controls="featured" aria-selected="false" data-run="xylophone" href="media/films/jingleWide.mp4"><img src="media/films/tabs/xylophone.webp" width="480" height="270" alt="">Xylophone</a>
@@ -642,6 +644,8 @@
   <p class="note">In the nesting doll film, the snap that holds each top in place is a rule in the simulator. The dolls and tray are our own models.</p>
   <p class="note">In the plant watering film, the water is counted by a rule and drawn, not simulated. The leaves are drawn leaning out of the way. The watering can, plant and clay pot are adapted from <a href="https://polyhaven.com/" target="_blank" rel="noopener">Poly Haven</a> models (CC0), and the planter is our own.</p>
   <p class="note">In the computer film, the lights and fans start by a rule when the button is pressed with all three parts in; it is not a working computer. The processor and cooler are already mounted. Small connectors, chips and capacitors: <a href="https://gitlab.com/kicad/libraries/kicad-packages3D" target="_blank" rel="noopener">KiCad packages3D library</a>, KiCad Library contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> with the KiCad library exception. The rest is our own model.</p>
+  <p class="note">In the car charging film, nothing is charged: the green ring only shows that the connector has locked. Car: <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept" target="_blank" rel="noopener">Car Concept</a>, Darmstadt Graphics Group / Khronos, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, scaled to 75%, cut to the rear left corner, with a charge port added.</p>
+  <p class="note">In the chess film, the robot was trained on this one fixed game and does not choose the moves. The other side is scripted: its pieces move by themselves. Chess set: <a href="https://sketchfab.com/3d-models/c0d84a2d451a42709e19ce415f928140" target="_blank" rel="noopener">Classic wooden chess set</a> by Numbian, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>, split into pieces and scaled.</p>
 </footer>
 <template id="transport">
   <div class="timeline">

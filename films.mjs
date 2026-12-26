@@ -339,6 +339,14 @@ const standalone = {
     ['computerWide', 'Memory and a graphics card fitted, then the power button', 229, [0,39,83,150,186]],
     ['computerClose', 'The same episode, close up', 229, [0,39,83,150,186]],
   ], 'Teacher policy in training'),
+  car: teacherFilms(['Flap','Taking the connector','Plugging in','Moving away'], [
+    ['carWide', 'A flap opened and a charging connector plugged into a car', 102, [0,10,36,64]],
+    ['carClose', 'The same episode, close up', 102, [0,10,36,64]],
+  ], 'Teacher policy in training'),
+  chess: teacherFilms(['Pawn','Bishop','Queen','Clearing a pawn','Checkmate','Moving away'], [
+    ['chessWide', 'The moves of a four-move checkmate, made on a chess board', 268, [0,53,99,143,188,220]],
+    ['chessClose', 'The same episode, close up', 268, [0,53,99,143,188,220]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

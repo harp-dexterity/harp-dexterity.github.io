@@ -377,6 +377,10 @@ const standalone = {
     ['tomatoesWide', 'Three ripe tomatoes picked and dropped into a basket', 152, [0,19,51,97]],
     ['tomatoesClose', 'The same episode, close up', 152, [0,19,51,97]],
   ], 'Teacher policy in training'),
+  orange: teacherFilms(['Taking the orange','Over the juicer','Squeezing','Into the bowl','Moving away'], [
+    ['orangeWide', 'Half an orange squeezed on a hand juicer', 179, [0,34,48,115,138]],
+    ['orangeClose', 'The same episode, close up', 179, [0,34,48,115,138]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],

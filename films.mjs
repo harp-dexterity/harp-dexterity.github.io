@@ -291,6 +291,42 @@ const standalone = {
     ['potteryCurveWide', 'A gently curved vase', 136, [0,9,100]],
     ['potteryCurveClose', 'The same episode, close up', 136, [0,9,100]],
   ]),
+  piggy: teacherFilms(['First coin','Second coin','Third coin','Moving away'], [
+    ['piggyWide', 'Three coins into a piggy bank', 276, [0,67,139,235]],
+    ['piggyClose', 'The same episode, close up', 276, [0,67,139,235]],
+  ], 'Teacher policy in training'),
+  throw: teacherFilms(['Picking up the ball','Throwing it','Moving away'], [
+    ['throwWide', 'A ball thrown into a cup', 150, [0,53,97]],
+    ['throwClose', 'The same episode, from the side', 150, [0,53,97]],
+  ], 'Teacher policy in training'),
+  pegboard: teacherFilms(['Ratchet','Hammer','Spanner','Hatchet','Moving away'], [
+    ['pegboardWide', 'Four tools from a rack onto a pegboard', 274, [0,73,124,183,237]],
+    ['pegboardClose', 'The same episode, close up', 274, [0,73,124,183,237]],
+  ], 'Teacher policy in training'),
+  solar: teacherFilms(['Earth','Mars','Jupiter','Saturn','Moving away'], [
+    ['solarWide', 'Four planets placed in order from the sun', 277, [0,48,95,154,197]],
+    ['solarClose', 'The same episode, close up', 277, [0,48,95,154,197]],
+  ], 'Teacher policy in training'),
+  lens: teacherFilms(['Picking up the lens','Fitting it','Moving away'], [
+    ['lensWide', 'A lens turned until it locks onto a camera', 150, [0,28,47]],
+    ['lensClose', 'The same episode, close up', 150, [0,28,47]],
+  ], 'Teacher policy in training'),
+  four: teacherFilms(['First disc','Second disc','Third disc','Four in a row'], [
+    ['fourWide', 'Three discs dropped into named columns to finish a row of four', 207, [0,38,88,142]],
+    ['fourClose', 'The same episode, close up', 207, [0,38,88,142]],
+  ], 'Teacher policy in training'),
+  burger: teacherFilms(['Bottom bun','Patty','Cheese','Tomato','Lettuce','Top bun','Moving away'], [
+    ['burgerWide', 'A burger stacked on a plate, layer by layer', 333, [0,52,96,136,199,251,291]],
+    ['burgerClose', 'The same episode, close up', 333, [0,52,96,136,199,251,291]],
+  ], 'Teacher policy in training'),
+  candles: teacherFilms(['Red','Yellow','Green','Blue','Pink','Moving away'], [
+    ['candlesWide', 'Five candles stood in a birthday cake', 265, [0,45,88,137,174,221]],
+    ['candlesClose', 'The same episode, close up', 265, [0,45,88,137,174,221]],
+  ], 'Teacher policy in training'),
+  dolls: teacherFilms(['Small doll','Medium top','Medium doll','Large top','Moving away'], [
+    ['dollsWide', 'Three dolls closed one inside another', 178, [0,41,78,107,146]],
+    ['dollsClose', 'The same episode, close up', 178, [0,41,78,107,146]],
+  ], 'Teacher policy in training'),
   harp: teacherFilms(['Reaching for the strings','Playing the tune','Moving away'], [
     ['odeWide', 'Ode to Joy, all 30 notes right', 664, [0,19,573]],
     ['odeClose', 'The same episode, through the strings', 664, [0,19,573]],
